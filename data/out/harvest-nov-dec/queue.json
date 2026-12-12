@@ -1128,7 +1128,7 @@
       "tf": "M1",
       "replay_start": "2026-10-30 00:00:00",
       "tester_end": "2026-12-12 00:00:00",
-      "status": "running",
+      "status": "complete",
       "attempts": [
         {
           "tag": "btm-e97c5db006e948ef95f1ddea26b2cf42",
@@ -1137,7 +1137,26 @@
             "20261212.log": 37206,
             "20261213.log": 95632
           },
-          "pid": 11992
+          "pid": 11992,
+          "exit_code": 0,
+          "finished": "2026-12-13T03:06:01",
+          "journal": "observations_DowJones.st_M1_btm-e97c5db006e948ef95f1ddea26b2cf42_12345_2081488593_237.jsonl",
+          "sha256": "802b3f4e0e0f9cae068e6e59c2b77bd54467bb86bef79d55c7b8fb25f2054b1f",
+          "summary": {
+            "observed_start": "2026-10-30 01:05:00",
+            "observed_end": "2026-12-11 23:54:59",
+            "ticks": 2620721,
+            "broker_ticks": 2620721,
+            "gaps": 31,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2081488593_237",
+            "anchors": 1057,
+            "ready": 1057,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-e97c5db006e948ef95f1ddea26b2cf42.htm"
         }
       ]
     },
@@ -1146,16 +1165,74 @@
       "tf": "M5",
       "replay_start": "2026-10-29 00:00:00",
       "tester_end": "2026-12-12 00:00:00",
-      "status": "pending",
-      "attempts": []
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-80fa0e2aaf104ced9de020cb9b31be32",
+          "started": "2026-12-13T03:06:32",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 99900
+          },
+          "pid": 8268,
+          "exit_code": 0,
+          "finished": "2026-12-13T03:09:38",
+          "journal": "observations_DowJones.st_M5_btm-80fa0e2aaf104ced9de020cb9b31be32_12345_2081759812_179.jsonl",
+          "sha256": "5f1eff6dec0d2086a95d2622dab88cf3abb833f17c46a9acad3caf069306a6bb",
+          "summary": {
+            "observed_start": "2026-10-29 01:05:00",
+            "observed_end": "2026-12-11 23:54:59",
+            "ticks": 2704755,
+            "broker_ticks": 2704755,
+            "gaps": 32,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2081759812_179",
+            "anchors": 211,
+            "ready": 211,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-80fa0e2aaf104ced9de020cb9b31be32.htm"
+        }
+      ]
     },
     {
       "symbol": "DowJones.st",
       "tf": "M15",
       "replay_start": "2026-10-27 00:00:00",
       "tester_end": "2026-12-12 00:00:00",
-      "status": "pending",
-      "attempts": []
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-2fdaeab743264ceb812d616812814712",
+          "started": "2026-12-13T03:10:11",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 102404
+          },
+          "pid": 23908,
+          "exit_code": 0,
+          "finished": "2026-12-13T03:12:42",
+          "journal": "observations_DowJones.st_M15_btm-2fdaeab743264ceb812d616812814712_12345_2081977546_250.jsonl",
+          "sha256": "71ff9dbec3ae633690c04d5fbd737e0dd1ad48c4c5ba8b37c34bc24016ac1089",
+          "summary": {
+            "observed_start": "2026-10-27 01:05:02",
+            "observed_end": "2026-12-11 23:54:59",
+            "ticks": 2840818,
+            "broker_ticks": 2840818,
+            "gaps": 34,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2081977546_250",
+            "anchors": 65,
+            "ready": 65,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-2fdaeab743264ceb812d616812814712.htm"
+        }
+      ]
     }
   ]
 }
