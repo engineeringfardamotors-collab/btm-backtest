@@ -1,0 +1,190 @@
+{
+ "schema_version": 1,
+ "engine": "2",
+ "config": "cf03ea4c15cbde30",
+ "base_config": "02b330c54677e42d",
+ "batch": "C:\\Users\\Ehsan\\.zcode\\workspace\\draft-8b886d42-9661-4e42-a77d-b20705802a09\\btm-backtest\\data\\out\\harvest-nov-dec",
+ "server": "ePlanet-MT5",
+ "start": "2026-11-01 00:00:00",
+ "until": "2026-12-12 00:00:00",
+ "symbols": [
+  "EURUSD.st",
+  "GBPUSD.st",
+  "USDCAD.st",
+  "USDCHF.st",
+  "USDJPY.st"
+ ],
+ "timeframes": [
+  "M1",
+  "M5",
+  "M15"
+ ],
+ "correlation_groups": {},
+ "session_windows": {},
+ "default_window": [
+  "23:30",
+  "00:30"
+ ],
+ "strategies": {
+  "BASE": [
+   "BASE"
+  ],
+  "BASE_RO_CLOSE": [
+   "BASE",
+   "RO_CLOSE"
+  ],
+  "BASE_RO_BE": [
+   "BASE",
+   "RO_BE"
+  ],
+  "CORE": [
+   "A1",
+   "A3",
+   "B1",
+   "B5",
+   "RO_BE"
+  ],
+  "FULL": [
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "RO_BE"
+  ],
+  "TK_ONLY": [
+   "TK_ONLY"
+  ],
+  "TP1_FULL": [
+   "TP1"
+  ],
+  "TP2_FULL": [
+   "TP2"
+  ],
+  "TP3_FULL": [
+   "TP3"
+  ],
+  "TP1_FULL_RO_BE": [
+   "TP1",
+   "RO_BE"
+  ],
+  "TP2_FULL_RO_BE": [
+   "TP2",
+   "RO_BE"
+  ],
+  "TP3_FULL_RO_BE": [
+   "TP3",
+   "RO_BE"
+  ]
+ },
+ "final_tp": 3,
+ "ichimoku": {
+  "tenkan": 9,
+  "kijun": 26,
+  "senkou_b": 52,
+  "displacement": 26
+ },
+ "intrabar_rule": "pessimistic",
+ "late_policy": null,
+ "holding_hours": 48.0,
+ "confirmation_minutes": 15,
+ "cluster_minutes": 60,
+ "accepted": {
+  "ALL_BTM": 6556,
+  "CORE_4_ONLY": 2736,
+  "CORE_4_PLUS_BASE": 1482,
+  "CORE_4_PLUS_M15": 746
+ },
+ "groups": [
+  {
+   "symbol": "EURUSD.st",
+   "tf": "M1",
+   "journal": "observations_EURUSD.st_M1_btm-b5f144b1028f4273bd6bc979309f6c2e_12345_2068884890_132.jsonl",
+   "fingerprint": "96a046ff6f1c67c1"
+  },
+  {
+   "symbol": "EURUSD.st",
+   "tf": "M5",
+   "journal": "observations_EURUSD.st_M5_btm-93114e7f44284916b580769289e0335c_12345_2070612453_157.jsonl",
+   "fingerprint": "5b09dc196654886d"
+  },
+  {
+   "symbol": "EURUSD.st",
+   "tf": "M15",
+   "journal": "observations_EURUSD.st_M15_btm-95723ded531c403392102f40414b1fba_12345_2070994203_192.jsonl",
+   "fingerprint": "66ab696ed1ba5001"
+  },
+  {
+   "symbol": "GBPUSD.st",
+   "tf": "M1",
+   "journal": "observations_GBPUSD.st_M1_btm-4686d04454e54e39a191742fe0b6b90c_12345_2071183359_206.jsonl",
+   "fingerprint": "140279bcb1a0626a"
+  },
+  {
+   "symbol": "GBPUSD.st",
+   "tf": "M5",
+   "journal": "observations_GBPUSD.st_M5_btm-861da56bfc764416ad76e224c4026261_12345_2071561781_337.jsonl",
+   "fingerprint": "20cc89784e4c293d"
+  },
+  {
+   "symbol": "GBPUSD.st",
+   "tf": "M15",
+   "journal": "observations_GBPUSD.st_M15_btm-990fae35a16042e4aabc383de68cb1be_12345_2071854500_253.jsonl",
+   "fingerprint": "ee3eeac2d2ffd568"
+  },
+  {
+   "symbol": "USDCAD.st",
+   "tf": "M1",
+   "journal": "observations_USDCAD.st_M1_btm-6a8a9b1e0bce4f368b2ad1715984978d_12345_2074593671_560.jsonl",
+   "fingerprint": "38025087d756d74c"
+  },
+  {
+   "symbol": "USDCAD.st",
+   "tf": "M5",
+   "journal": "observations_USDCAD.st_M5_btm-b78e77eabe8a405496ef99e1a173b879_12345_2074988296_695.jsonl",
+   "fingerprint": "0fa9349078a1ff9f"
+  },
+  {
+   "symbol": "USDCHF.st",
+   "tf": "M1",
+   "journal": "observations_USDCHF.st_M1_btm-b4c8a26741494d52af61179ba4a77497_12345_2073469375_369.jsonl",
+   "fingerprint": "7c0dfb1a158b14f0"
+  },
+  {
+   "symbol": "USDCHF.st",
+   "tf": "M5",
+   "journal": "observations_USDCHF.st_M5_btm-f0f937f65b0b4d56b777d0814facbf37_12345_2073918234_319.jsonl",
+   "fingerprint": "b4a02d781af40ed4"
+  },
+  {
+   "symbol": "USDCHF.st",
+   "tf": "M15",
+   "journal": "observations_USDCHF.st_M15_btm-b7bea9643e8a4c8f89d3c98f453f1c79_12345_2074291734_437.jsonl",
+   "fingerprint": "d7674da19d9c7902"
+  },
+  {
+   "symbol": "USDJPY.st",
+   "tf": "M1",
+   "journal": "observations_USDJPY.st_M1_btm-2643e3661ede4450b6aa7a64023c0dfc_12345_2072197859_375.jsonl",
+   "fingerprint": "bc1c609010fc49a6"
+  },
+  {
+   "symbol": "USDJPY.st",
+   "tf": "M5",
+   "journal": "observations_USDJPY.st_M5_btm-7e84d39ed145441691b15ad43c4ecff8_12345_2072646421_239.jsonl",
+   "fingerprint": "3952477dcc7f3f29"
+  },
+  {
+   "symbol": "USDJPY.st",
+   "tf": "M15",
+   "journal": "observations_USDJPY.st_M15_btm-58c97e6e2bc54ca4a6c4b875e9d85e0b_12345_2073045734_357.jsonl",
+   "fingerprint": "b76cb434c78418e3"
+  }
+ ],
+ "built": "2026-12-13T01:35:45"
+}

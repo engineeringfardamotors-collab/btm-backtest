@@ -25,7 +25,7 @@ import pandas as pd
 from btm.analytics.metrics import max_drawdown
 from btm.data.loaders import load_symbol, load_symbol_specs
 from btm.review.evaluator import PROFILES, compare_m15
-from btm.review.study import ORDER, publish
+from btm.review.study import ORDER, RAW, find_folder, publish
 
 TEMPLATES = Path(__file__).with_name('templates')
 MINUTES = {'M1': 1, 'M5': 5, 'M15': 15}
@@ -284,12 +284,18 @@ def page(template: str, payload, compressed=False) -> str:
     return text.replace('__DATA__', data)
 
 
+def batch_of(study: Path, header):
+    """The batch a study was built from, also after the project moved to another machine."""
+    return find_folder(header['batch'], study.parent, study.name.replace('study', 'harvest', 1))
+
+
 def build(args):
     study = args.study.resolve()
     header, profiles, groups = load(study)
-    coverage = coverage_rows(Path(header['batch']))
-    queue = json.loads((Path(header['batch']) / 'queue.json').read_text(encoding='utf-8'))
-    prices = args.prices or Path(queue['prices'])
+    batch = batch_of(study, header)
+    coverage = coverage_rows(batch)
+    queue = json.loads((batch / 'queue.json').read_text(encoding='utf-8'))
+    prices = args.prices or find_folder(queue['prices'], RAW, header.get('prices', Path(queue['prices']).name))
     specs = load_symbol_specs(prices)
     origin = pd.Timestamp(header['start'])
     out = args.out or study.parent / 'dashboards' / study.name.removeprefix('study-')

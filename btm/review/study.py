@@ -32,10 +32,22 @@ from btm.review.outcome import outcome
 
 # Bump when the engine changes what a cached result would hold.
 ENGINE = '2'
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / 'data' / 'raw'
 FIELDS = ('id', 'symbol', 'tf', 'signal_bar_open', 'first_seen_time', 'ready_time', 'direction', 'score',
           'entry', 'sl', 'tps', 'source', 'evidence_kind')
 ORDER = {'M1': 1, 'M5': 5, 'M15': 15}
 _WORK: dict = {}
+
+
+def find_folder(recorded, root: Path, name: str) -> Path:
+    """A folder where the harvesting machine recorded it, else by name under `root`.
+
+    Queues and studies are moved between machines, so a recorded absolute path
+    is only a hint; the repository layout is what holds.
+    """
+    path = Path(recorded)
+    return path if path.is_dir() else root / name
 
 
 def scoped_config(cfg: Config, symbols) -> Config:
@@ -200,7 +212,7 @@ def build(args):
     queue, items = complete_jobs(folder)
     if not items:
         raise ValueError('The batch has no completed capture yet')
-    prices = args.prices or Path(queue['prices'])
+    prices = args.prices or find_folder(queue['prices'], RAW, Path(queue['prices']).name)
     identity = folder_digest(prices)
     base = load_config()
     symbols = {item['job']['symbol'] for item in items}

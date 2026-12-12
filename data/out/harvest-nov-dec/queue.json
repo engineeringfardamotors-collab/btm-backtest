@@ -832,7 +832,7 @@
       "tf": "M5",
       "replay_start": "2026-10-29 00:00:00",
       "tester_end": "2026-12-12 00:00:00",
-      "status": "running",
+      "status": "complete",
       "attempts": [
         {
           "tag": "btm-186623e07ebe4ee4b9bb7a35a7635919",
@@ -841,7 +841,26 @@
             "20261212.log": 37206,
             "20261213.log": 74382
           },
-          "pid": 17916
+          "pid": 17916,
+          "exit_code": 0,
+          "finished": "2026-12-13T02:14:59",
+          "journal": "observations_XAUUSD.st_M5_btm-186623e07ebe4ee4b9bb7a35a7635919_12345_2077935062_287.jsonl",
+          "sha256": "9be1a7bfd24d0883eaa374775e0026cd89c0f620a36c2455d8b0cd02d646aa39",
+          "summary": {
+            "observed_start": "2026-10-29 01:05:00",
+            "observed_end": "2026-12-11 23:54:59",
+            "ticks": 10895587,
+            "broker_ticks": 10895587,
+            "gaps": 31,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2077935062_287",
+            "anchors": 191,
+            "ready": 191,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-186623e07ebe4ee4b9bb7a35a7635919.htm"
         }
       ]
     },
@@ -850,16 +869,55 @@
       "tf": "M15",
       "replay_start": "2026-10-27 00:00:00",
       "tester_end": "2026-12-12 00:00:00",
-      "status": "pending",
-      "attempts": []
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-29801adeac854694933e3de949956b08",
+          "started": "2026-12-13T02:15:50",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 77428
+          },
+          "pid": 13420,
+          "exit_code": 0,
+          "finished": "2026-12-13T02:29:56",
+          "journal": "observations_XAUUSD.st_M15_btm-29801adeac854694933e3de949956b08_12345_2078719921_275.jsonl",
+          "sha256": "c55e20817c86c2de4acb9e0d9c175b5db5ce4daa1946a90d521bee937084b46f",
+          "summary": {
+            "observed_start": "2026-10-27 01:05:00",
+            "observed_end": "2026-12-11 23:54:59",
+            "ticks": 11599931,
+            "broker_ticks": 11599931,
+            "gaps": 33,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2078719921_275",
+            "anchors": 64,
+            "ready": 64,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-29801adeac854694933e3de949956b08.htm"
+        }
+      ]
     },
     {
       "symbol": "WTISPOT.st",
       "tf": "M1",
       "replay_start": "2026-10-30 00:00:00",
       "tester_end": "2026-12-12 00:00:00",
-      "status": "pending",
-      "attempts": []
+      "status": "running",
+      "attempts": [
+        {
+          "tag": "btm-032aec2a55124c3b9c90c211431bd48c",
+          "started": "2026-12-13T02:30:43",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 80476
+          },
+          "pid": 22404
+        }
+      ]
     },
     {
       "symbol": "WTISPOT.st",

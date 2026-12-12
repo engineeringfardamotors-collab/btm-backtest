@@ -3,6 +3,7 @@ import base64
 import gzip
 import hashlib
 import json
+import re
 from datetime import time
 from types import SimpleNamespace
 
@@ -12,6 +13,7 @@ import pytest
 from btm.config import load_config
 from btm.review import study
 from btm.review import study_dash as dash
+from btm.review import study_report as report
 from btm.review.archive import digest, load_archive, pack
 
 SERVER = 'ePlanet-MT5'
@@ -155,6 +157,35 @@ def test_the_price_folder_is_identified_by_its_content_not_its_location(tmp_path
     assert study.folder_digest(left.parent) == study.folder_digest(right.parent)
     right.write_bytes(b'time,open\n2026.11.03 10:00,1.2\n')
     assert study.folder_digest(left.parent) != study.folder_digest(right.parent)
+
+
+def test_a_folder_is_found_by_name_where_the_repository_keeps_it(tmp_path):
+    (tmp_path / 'out' / 'study-test').mkdir(parents=True)
+    (tmp_path / 'raw' / 'eplanet-test').mkdir(parents=True)
+    # The path another machine recorded is only a hint; the layout of the project is what holds.
+    assert study.find_folder('Z:/elsewhere/eplanet-test', tmp_path / 'raw', 'eplanet-test') == tmp_path / 'raw' / 'eplanet-test'
+    assert study.find_folder(str(tmp_path / 'raw' / 'eplanet-test'), tmp_path / 'raw', 'other') == tmp_path / 'raw' / 'eplanet-test'
+    assert dash.batch_of(tmp_path / 'out' / 'study-test', {'batch': 'Z:/elsewhere/harvest-test'}) == tmp_path / 'out' / 'harvest-test'
+
+
+def test_report_tables_carry_the_numbers_of_the_overview(evaluated):
+    out = evaluated.study.parent / 'reports'
+    report.build(SimpleNamespace(study=evaluated.study, out=out))
+    text = (out / 'tables.md').read_text(encoding='utf-8')
+    numbers = json.loads((out / 'numbers.json').read_text(encoding='utf-8'))
+    stats = numbers['groups']['EURUSD.st|M5']['stats']['CORE_4_PLUS_BASE']['execution_simulated']['BASE']
+    assert (stats['signals'], stats['closed'], stats['win_rate']) == (3, 2, .5)
+    # The same numbers, as Persian text; a value that does not exist stays a dash.
+    assert '| EURUSD.st | پنج‌دقیقه | ۳ | ۲ | ۱ | ۵۰٪ | ۰٫۰۰۰ | ۰٫۰ | ۱٫۰ | ۱٫۰۰ | ۱۱۵ |' in text
+    assert '| EURUSD.st | پنج‌دقیقه | تأییدشده |' in text and '| EURUSD.st | پانزده‌دقیقه | نیازمند بررسی |' in text
+    # A timeframe pools its symbols: the two closed trades of EURUSD and the one of GBPUSD.
+    assert numbers['timeframes']['M5']['views_stats']['CORE_4_ONLY']['execution_simulated']['BASE']['closed'] == 3
+
+
+def test_report_labels_are_the_labels_of_the_dashboards():
+    shared = re.search(r'const labels=\{(.*?)\};', (dash.TEMPLATES / 'common.js').read_text(encoding='utf-8'), re.S)[1]
+    shown = dict(re.findall(r"(\w+):'([^']*)'", shared))
+    assert all(shown[key] == value for key, value in report.LABELS.items())
 
 
 def test_statistics_count_only_closed_trades_in_decision_order(evaluated):
