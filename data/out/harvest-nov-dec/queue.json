@@ -980,7 +980,7 @@
       "tf": "M15",
       "replay_start": "2026-10-27 00:00:00",
       "tester_end": "2026-12-12 00:00:00",
-      "status": "running",
+      "status": "complete",
       "attempts": [
         {
           "tag": "btm-2e4f142480234210b3e1e5be430759aa",
@@ -989,7 +989,26 @@
             "20261212.log": 37206,
             "20261213.log": 85462
           },
-          "pid": 912
+          "pid": 912,
+          "exit_code": 0,
+          "finished": "2026-12-13T02:48:09",
+          "journal": "observations_WTISPOT.st_M15_btm-2e4f142480234210b3e1e5be430759aa_12345_2080393750_847.jsonl",
+          "sha256": "6b32daf1b08d1eb325d2aa945b8f52689e2b1f5c4d8691176c5cb476ded67b0a",
+          "summary": {
+            "observed_start": "2026-10-27 01:00:02",
+            "observed_end": "2026-12-11 23:54:59",
+            "ticks": 2276397,
+            "broker_ticks": 2276397,
+            "gaps": 33,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2080393750_847",
+            "anchors": 61,
+            "ready": 61,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-2e4f142480234210b3e1e5be430759aa.htm"
         }
       ]
     },
@@ -998,8 +1017,18 @@
       "tf": "M1",
       "replay_start": "2026-10-30 00:00:00",
       "tester_end": "2026-12-12 00:00:00",
-      "status": "pending",
-      "attempts": []
+      "status": "running",
+      "attempts": [
+        {
+          "tag": "btm-6fd768b4e76d4e9fbb4c2997cfb83716",
+          "started": "2026-12-13T02:48:42",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 87956
+          },
+          "pid": 17652
+        }
+      ]
     },
     {
       "symbol": "BRENTSPOT.st",
