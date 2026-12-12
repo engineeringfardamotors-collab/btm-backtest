@@ -15,12 +15,13 @@ input bool InpAllowLiveCapture=false; // observation only, no order operations
 input datetime InpRequestedFrom=0;    // optional coverage metadata, broker server time
 input datetime InpRequestedTo=0;
 input int InpGapSeconds=300;         // report gaps between ticks, including market closures
+input bool InpLegacyCsv=true;        // also write the old harvest_*.csv (disable for long batch runs)
 
 int handle=INVALID_HANDLE, journal=INVALID_HANDLE, revision=0, write_errors=0;
 string legacy_file, run_id, source, prefix, previous_objects;
 const string legacy_header="signal_time,direction,score,entry,sl,R,risk_pct,tp1,tp2,tp3,tp4,tp5,tp6,tp7,tp8,tp9,tp10,tp_count,spread_at_signal,detected_at\n";
 bool legacy_retry=false;
-datetime replay_start=0,first_tick=0,last_tick=0,last_heartbeat=0,last_legacy=0;
+datetime replay_start=0,first_tick=0,last_tick=0,last_heartbeat=0,last_legacy=0,last_bar=0;
 long tick_count=0,calculation_failures=0,gaps=0;
 int calculated=0,max_calculated=0;
 bool panel_seen=false, panel_now=false, calc_ok=false, has_frame=false;
@@ -194,9 +195,12 @@ int OnInit()
    if(tester)
      {
       TesterHideIndicators(false);
-      int legacy=OpenLegacy();
-      if(legacy==INVALID_HANDLE) { write_errors++; Coverage("legacy_open_error"); }
-      else FileClose(legacy);
+      if(InpLegacyCsv)
+        {
+         int legacy=OpenLegacy();
+         if(legacy==INVALID_HANDLE) { write_errors++; Coverage("legacy_open_error"); }
+         else FileClose(legacy);
+        }
      }
    handle=iCustom(_Symbol,_Period,"BTM_PRO",InpFilterStrength,InpSignalType,
                   "------- LEVEL 4 / BTM PRO -------",InpL4Mode,InpHistoryBars,true);
@@ -217,23 +221,34 @@ void OnTick()
    calc_ok=CopyBuffer(handle,0,0,1,buf)==1;
    if(!calc_ok) calculation_failures++;
    calculated=BarsCalculated(handle); max_calculated=MathMax(max_calculated,calculated);
-   panel_now=ObjectFind(0,"l4_dash_time")>=0; if(panel_now) panel_seen=true;
+   // BTM publishes a signal on a closed bar. Reading every chart object is expensive,
+   // so it is done on the first tick of each new bar (and while a legacy row is pending)
+   // instead of on every tick of a six-month replay.
+   datetime bar=iTime(_Symbol,_Period,0);
+   bool new_bar=bar!=0 && bar!=last_bar;
+   if(new_bar || legacy_retry || !has_frame)
+     {
+      last_bar=bar;
+      panel_now=ObjectFind(0,"l4_dash_time")>=0; if(panel_now) panel_seen=true;
+      string objects=ChartObjects();
+      bool changed=!has_frame || objects!=previous_objects;
+      if(changed || legacy_retry)
+        {
+         MqlTick tick; bool quoted=SymbolInfoTick(_Symbol,tick) && tick.ask>0 && tick.bid>0 && tick.ask>=tick.bid;
+         string spread=quoted ? Price(tick.ask-tick.bid) : "null";
+         if(changed)
+           {
+            if(!WriteEvent(",\"kind\":\"frame\",\"revision\":"+(string)(revision+1)+",\"observed_at\":"+T(now)+
+                           ",\"spread\":"+spread+",\"objects\":"+objects)) return;
+            has_frame=true; previous_objects=objects; revision++;
+            if(InpDebug) PrintFormat("BTM revision %d, %s",revision,Stamp(now));
+           }
+         legacy_retry=false;
+         if(source=="tester_replay" && InpLegacyCsv) WriteLegacy(now,quoted ? spread : "");
+        }
+     }
    if(now-last_heartbeat>=300 || prev_calc!=calc_ok || prev_panel!=panel_now)
      { Coverage("status"); last_heartbeat=now; }
-   string objects=ChartObjects();
-   bool changed=!has_frame || objects!=previous_objects;
-   if(!changed && !legacy_retry) return;
-   MqlTick tick; bool quoted=SymbolInfoTick(_Symbol,tick) && tick.ask>0 && tick.bid>0 && tick.ask>=tick.bid;
-   string spread=quoted ? Price(tick.ask-tick.bid) : "null";
-   if(changed)
-     {
-      if(!WriteEvent(",\"kind\":\"frame\",\"revision\":"+(string)(revision+1)+",\"observed_at\":"+T(now)+
-                     ",\"spread\":"+spread+",\"objects\":"+objects)) return;
-      has_frame=true; previous_objects=objects; revision++;
-      if(InpDebug) PrintFormat("BTM revision %d, %s",revision,Stamp(now));
-     }
-   legacy_retry=false;
-   if(source=="tester_replay") WriteLegacy(now,quoted ? spread : "");
   }
 void OnDeinit(const int reason)
   {

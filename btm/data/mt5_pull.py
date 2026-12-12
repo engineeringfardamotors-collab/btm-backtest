@@ -6,12 +6,34 @@ Writes the same CSV format as mql5/DataExporter.mq5 (server time, Bid OHLC, spre
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
 
 TFS = {"M1": "TIMEFRAME_M1", "M5": "TIMEFRAME_M5", "M15": "TIMEFRAME_M15"}
+
+
+def rates_range(sym: str, tf: str, start: datetime, end: datetime, chunk: int = 45) -> pd.DataFrame | None:
+    """Bars in [start, end). Long ranges are requested in `chunk`-day slices: the
+    terminal rejects a single multi-month M1 request ("Invalid params")."""
+    import MetaTrader5 as mt5
+    if start.tzinfo is None:
+        start, end = start.replace(tzinfo=timezone.utc), end.replace(tzinfo=timezone.utc)
+    frames = []
+    cursor = start
+    while cursor < end:
+        stop = min(cursor + timedelta(days=chunk), end)
+        r = mt5.copy_rates_range(sym, getattr(mt5, TFS[tf]), cursor, stop)
+        if r is None:
+            print(f"{sym} {tf}: no data for {cursor:%Y-%m-%d} .. {stop:%Y-%m-%d} ({mt5.last_error()})")
+        elif len(r):
+            frames.append(pd.DataFrame(r))
+        cursor = stop
+    if not frames:
+        return None
+    df = pd.concat(frames, ignore_index=True)
+    return df.drop_duplicates("time", keep="last").sort_values("time", ignore_index=True)
 
 
 def pull(symbols: list[str], start: datetime, end: datetime, out: Path, tfs: list[str]) -> None:
@@ -32,11 +54,10 @@ def pull(symbols: list[str], start: datetime, end: datetime, out: Path, tfs: lis
                           "currency_profit": info.currency_profit, "path": info.path})
             for tf in tfs:
                 # MetaTrader5 treats naive datetimes as UTC-stamped server time; rates times are server time.
-                r = mt5.copy_rates_range(sym, getattr(mt5, TFS[tf]), start, end)
-                if r is None or len(r) == 0:
+                df = rates_range(sym, tf, start, end)
+                if df is None or len(df) == 0:
                     print(f"{sym} {tf}: no data ({mt5.last_error()})")
                     continue
-                df = pd.DataFrame(r)
                 df["time"] = pd.to_datetime(df["time"], unit="s").dt.strftime("%Y.%m.%d %H:%M")
                 df = df[["time", "open", "high", "low", "close", "tick_volume", "spread", "real_volume"]]
                 df.to_csv(out / f"{sym}_{tf}.csv", index=False, float_format=f"%.{info.digits}f")

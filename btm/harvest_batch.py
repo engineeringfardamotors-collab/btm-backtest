@@ -21,12 +21,15 @@ from btm.review.archive import load_archive, load_coverage
 
 ROOT = Path(__file__).resolve().parents[1]
 PRICES = ROOT / 'data/raw/eplanet-2026-11-01_to_2026-12-12'
-SYMBOLS = [name + '.st' for name in ('EURUSD', 'GBPUSD', 'USDJPY', 'USDCHF', 'USDCAD',
-                                     'AUDUSD', 'NZDUSD', 'XAUUSD', 'WTISPOT', 'BRENTSPOT')]
+SYMBOLS = [name + '.st' for name in ('EURUSD', 'GBPUSD', 'USDJPY', 'USDCHF', 'USDCAD', 'AUDUSD',
+                                     'NZDUSD', 'XAUUSD', 'WTISPOT', 'BRENTSPOT', 'DowJones')]
 PERIODS = {'M1': 1, 'M5': 5, 'M15': 15}
+WARMUP_BARS = 300
 SERVER = 'ePlanet-MT5'
 TERMINAL = 'C:/Program Files/ePlanet MetaTrader 5 Terminal/terminal64.exe'
-EXPERT = r'btm\SignalHarvesterArchive.ex5'
+# The fast EA reads chart objects once per new bar instead of on every tick; required for
+# multi-month replays. The per-tick archive EA stays installed for reference captures.
+EXPERTS = {'archive': r'btm\SignalHarvesterArchive.ex5', 'fast': r'btm\SignalHarvesterFast.ex5'}
 PILOT_JOURNAL = 'observations_EURUSD.st_M5_replay_12345_2058400515_1434.jsonl'
 
 
@@ -50,7 +53,7 @@ def digest(path):
 
 
 def binaries(data):
-    return [data / 'MQL5/Experts' / EXPERT, data / 'MQL5/Indicators/BTM_PRO.ex5']
+    return [data / 'MQL5/Experts' / name for name in EXPERTS.values()] + [data / 'MQL5/Indicators/BTM_PRO.ex5']
 
 
 def verify_install(batch):
@@ -72,8 +75,12 @@ def prepare(args):
     if start >= stop or start.tz is not None or stop.tz is not None:
         raise ValueError('Use an increasing interval in naive broker time')
     data, terminal, prices = args.data.resolve(), args.terminal.resolve(), args.prices.resolve()
-    batch = dict(version=1, server=SERVER, terminal=str(terminal), data=str(data), prices=str(prices),
+    chosen = getattr(args, 'expert', None) or ('archive' if pilot else 'fast')
+    if chosen not in EXPERTS:
+        raise ValueError(f'Unknown expert: {chosen}')
+    batch = dict(version=2, server=SERVER, terminal=str(terminal), data=str(data), prices=str(prices),
                  common=str(args.common.resolve()), start=str(start), until=str(stop), pilot=pilot,
+                 expert=EXPERTS[chosen],
                  binaries={p.name: digest(p) for p in binaries(data)}, jobs=[])
     verify_install(batch)
     if pilot:
@@ -86,9 +93,9 @@ def prepare(args):
             if rates is None or rates.loc[(rates.index >= start) & (rates.index < stop)].empty:
                 raise ValueError(f'Missing in-window price data: {sym} {tf}')
             prior = rates.index[rates.index < start]
-            if not pilot and len(prior) < 300:
-                raise ValueError(f'Missing 300 warm-up bars for {sym} {tf}')
-            replay = start.normalize() if pilot else prior[-300].normalize()
+            if not pilot and len(prior) < WARMUP_BARS:
+                raise ValueError(f'Missing {WARMUP_BARS} warm-up bars for {sym} {tf}')
+            replay = start.normalize() if pilot else prior[-WARMUP_BARS].normalize()
             batch['jobs'].append(dict(symbol=sym, tf=tf, replay_start=str(replay),
                                       tester_end=str(stop.ceil('D')), status='pending', attempts=[]))
     args.batch.mkdir(parents=True, exist_ok=False)
@@ -100,8 +107,9 @@ def prepare(args):
 def tester_ini(batch, job, tag):
     def day(key):
         return pd.Timestamp(job[key]).strftime('%Y.%m.%d')
+    legacy = batch.get('expert', EXPERTS['archive']) == EXPERTS['archive']
     # Use the saved tester preset's input serialization, including string inputs.
-    return '\n'.join(['[Tester]', f'Expert={EXPERT}', f"Symbol={job['symbol']}", f"Period={job['tf']}",
+    return '\n'.join(['[Tester]', f"Expert={batch.get('expert', EXPERTS['archive'])}", f"Symbol={job['symbol']}", f"Period={job['tf']}",
         f"FromDate={day('replay_start')}", f"ToDate={day('tester_end')}", 'Model=4', 'Visual=1',
         'Optimization=0', 'ForwardMode=0', 'UseLocal=1', 'UseRemote=0', 'UseCloud=0',
         'ShutdownTerminal=1', 'ExecutionMode=0', 'Deposit=10000', 'Currency=USD', 'Leverage=100',
@@ -110,7 +118,8 @@ def tester_ini(batch, job, tag):
         'InpFilterStrength=4||4||1||40||N', 'InpSignalType=2||2||1||20||N',
         'InpL4Mode=2||2||1||2||N', 'InpHistoryBars=300||300||1||3000||N',
         'InpAllowLiveCapture=false||false||0||true||N', 'InpRequestedFrom=0||0||1||10||N',
-        'InpRequestedTo=0||0||1||10||N', 'InpGapSeconds=300||300||1||3000||N', ''])
+        'InpRequestedTo=0||0||1||10||N', 'InpGapSeconds=300||300||1||3000||N',
+        f'InpLegacyCsv={str(legacy).lower()}||true||false||true||N', ''])
 
 
 def terminal_pids(terminal):
@@ -264,7 +273,7 @@ def launch_confirmed(batch, job, offsets):
     first = pd.Timestamp(job['replay_start']).strftime('%Y.%m.%d %H:%M')
     end = pd.Timestamp(job['tester_end']).strftime('%Y.%m.%d %H:%M')
     expected = (f"{job['symbol']},{job['tf']} ({batch['server']}): visual testing of "
-                f"Experts\\{EXPERT} from {first} to {end}")
+                f"Experts\\{batch.get('expert', EXPERTS['archive'])} from {first} to {end}")
     for log in tester_logs(batch):
         with log.open('rb') as stream:
             stream.seek(offsets.get(log.name, 0))
@@ -342,6 +351,7 @@ def run(args):
         batch = read(path)
         verify_install(batch)
         exports(folder, batch)
+        consecutive_review = 0
         for job in batch['jobs']:
             if job['status'] == 'complete':
                 continue
@@ -349,9 +359,16 @@ def run(args):
             if job['status'] == 'running':
                 finish(folder, batch, job)
                 if job['status'] == 'complete':
+                    consecutive_review = 0
                     continue
             if job['status'] == 'review' and not args.retry:
-                raise ValueError('Review coverage.csv; use --retry for a fresh attempt')
+                # A long batch keeps going past a suspicious capture; several in a row
+                # usually mean a shared cause (connection, history) and pause the queue.
+                consecutive_review += 1
+                if consecutive_review >= args.max_review:
+                    raise ValueError(f'{consecutive_review} captures in a row need review; queue paused')
+                print(f"skip {job['symbol']} {job['tf']}: review (see coverage.csv)", flush=True)
+                continue
             tag = 'btm-' + uuid.uuid4().hex
             target = folder / tag
             target.mkdir()
@@ -380,10 +397,12 @@ def run(args):
                                      'After normal exit, resume to verify its capture.')
                 time.sleep(5)
             attempt['exit_code'] = proc.returncode
+            attempt['finished'] = datetime.now().isoformat(timespec='seconds')
             wait_for_exit(terminal)
             finish(folder, batch, job)
-            if job['status'] != 'complete':
-                raise ValueError('Capture requires review; queue paused')
+            consecutive_review = consecutive_review + 1 if job['status'] == 'review' else 0
+        remaining = sum(job['status'] != 'complete' for job in batch['jobs'])
+        print(f'Queue finished: {len(batch["jobs"]) - remaining} complete, {remaining} not complete', flush=True)
 
 
 def main(argv=None):
@@ -395,12 +414,16 @@ def main(argv=None):
     prep.add_argument('--terminal', type=Path, default=Path('C:/Program Files/ePlanet MetaTrader 5 Terminal/terminal64.exe'))
     prep.add_argument('--common', type=Path, default=appdata / 'Common/Files/btm')
     prep.add_argument('--prices', type=Path, default=PRICES)
-    prep.add_argument('--start', default='2026-11-01')
+    prep.add_argument('--start', default='2026-06-12')
     prep.add_argument('--until', default='2026-12-12', help='Exclusive broker-time cutoff')
     prep.add_argument('--pilot', action='store_true')
+    prep.add_argument('--expert', choices=sorted(EXPERTS),
+                      help='Capture EA: archive (per tick, the reference default) or fast (per bar)')
     prep.add_argument('--reference', type=Path)
     execute = commands.add_parser('run', aliases=['resume'])
     execute.add_argument('--idle-minutes', type=float, default=30, help='Pause on a stalled visual replay')
+    execute.add_argument('--max-review', type=int, default=3,
+                         help='Pause after this many captures in a row need review')
     execute.add_argument('--retry', action='store_true', help='Repeat a job marked for review with a fresh tag')
     status = commands.add_parser('status')
     for cmd in (prep, execute, status):

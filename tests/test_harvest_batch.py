@@ -79,16 +79,38 @@ def test_saved_launch_is_reconciled_without_replay(tmp_path, capture, monkeypatc
     monkeypatch.setattr(hb, 'verify_install', lambda batch: None)
     monkeypatch.setattr(hb, 'terminal_pids', lambda terminal: [])
     monkeypatch.setattr(hb.subprocess, 'Popen', lambda *a, **kw: pytest.fail('duplicate launch'))
-    args = SimpleNamespace(batch=tmp_path, retry=False)
+    args = SimpleNamespace(batch=tmp_path, retry=False, idle_minutes=30, max_review=3)
     hb.run(args)
     hb.run(args)
     job = hb.read(tmp_path/'queue.json')['jobs'][0]
     assert job['status'] == 'complete' and len(job['attempts']) == 1
 
 
+def test_long_batch_skips_a_review_but_pauses_after_several(tmp_path, capture, monkeypatch):
+    if hb.os.name != 'nt':
+        pytest.skip('Windows runner')
+    batch, job, journal, events = capture
+    events.pop()  # no end marker: the saved capture needs review
+    journal.write_text(''.join(json.dumps(e) + '\n' for e in events))
+    hb.save(tmp_path / 'queue.json', batch)
+    monkeypatch.setattr(hb, 'queue_lock', lambda *args: nullcontext())
+    monkeypatch.setattr(hb, 'verify_install', lambda batch: None)
+    monkeypatch.setattr(hb, 'terminal_pids', lambda terminal: [])
+    monkeypatch.setattr(hb.subprocess, 'Popen', lambda *a, **kw: pytest.fail('must not relaunch'))
+    args = SimpleNamespace(batch=tmp_path, retry=False, idle_minutes=30, max_review=2)
+    hb.run(args)
+    state = hb.read(tmp_path / 'queue.json')
+    assert state['jobs'][0]['status'] == 'review' and len(state['jobs'][0]['attempts']) == 1
+
+
 def test_ini_uses_visual_archive_and_real_ticks(capture):
     batch, job, _, _ = capture
     ini = hb.tester_ini(batch, job, 'tag123').splitlines()
     for setting in ('Expert=btm\\SignalHarvesterArchive.ex5', 'Model=4', 'Visual=1', 'UseLocal=1',
-                    'UseRemote=0', 'UseCloud=0', 'Optimization=0', 'Period=M5', 'InpFileTag=tag123'):
+                    'UseRemote=0', 'UseCloud=0', 'Optimization=0', 'Period=M5', 'InpFileTag=tag123',
+                    'InpLegacyCsv=true||true||false||true||N'):
         assert setting in ini
+    batch['expert'] = hb.EXPERTS['fast']
+    ini = hb.tester_ini(batch, job, 'tag123').splitlines()
+    assert 'Expert=btm\\SignalHarvesterFast.ex5' in ini
+    assert 'InpLegacyCsv=false||true||false||true||N' in ini

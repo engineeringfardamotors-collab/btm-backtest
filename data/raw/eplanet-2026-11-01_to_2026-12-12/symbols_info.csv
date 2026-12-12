@@ -9,3 +9,4 @@ NZDUSD.st,5,1e-05,1e-05,1.0,100000.0,NZD,USD,StandardForex\Majors\NZDUSD.st
 XAUUSD.st,2,0.01,0.01,1.0,100.0,XAU,USD,StandardMetals\XAUUSD.st
 WTISPOT.st,3,0.001,0.001,1.0,100.0,USD,USD,StandardEnergies\WTISPOT.st
 BRENTSPOT.st,3,0.001,0.001,1.0,100.0,USD,USD,StandardEnergies\BRENTSPOT.st
+DowJones.st,2,0.01,0.01,0.01,1.0,USD,USD,StandardIndices\DowJones.st
