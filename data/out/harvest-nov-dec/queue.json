@@ -906,7 +906,7 @@
       "tf": "M1",
       "replay_start": "2026-10-30 00:00:00",
       "tester_end": "2026-12-12 00:00:00",
-      "status": "running",
+      "status": "complete",
       "attempts": [
         {
           "tag": "btm-032aec2a55124c3b9c90c211431bd48c",
@@ -915,7 +915,26 @@
             "20261212.log": 37206,
             "20261213.log": 80476
           },
-          "pid": 22404
+          "pid": 22404,
+          "exit_code": 0,
+          "finished": "2026-12-13T02:37:39",
+          "journal": "observations_WTISPOT.st_M1_btm-032aec2a55124c3b9c90c211431bd48c_12345_2079615593_378.jsonl",
+          "sha256": "6de02fd0a78342e9e0be6cf995e12a821371f7c69b9e8c4b493ad80c428beb8b",
+          "summary": {
+            "observed_start": "2026-10-30 01:00:02",
+            "observed_end": "2026-12-11 23:54:59",
+            "ticks": 2080654,
+            "broker_ticks": 2080654,
+            "gaps": 30,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2079615593_378",
+            "anchors": 1054,
+            "ready": 1054,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-032aec2a55124c3b9c90c211431bd48c.htm"
         }
       ]
     },
@@ -924,8 +943,18 @@
       "tf": "M5",
       "replay_start": "2026-10-29 00:00:00",
       "tester_end": "2026-12-12 00:00:00",
-      "status": "pending",
-      "attempts": []
+      "status": "running",
+      "attempts": [
+        {
+          "tag": "btm-2a0ba6eda40f45929a6ec717697eef79",
+          "started": "2026-12-13T02:38:26",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 82970
+          },
+          "pid": 20452
+        }
+      ]
     },
     {
       "symbol": "WTISPOT.st",
