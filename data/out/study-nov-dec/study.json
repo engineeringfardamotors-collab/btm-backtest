@@ -7,12 +7,17 @@
  "server": "ePlanet-MT5",
  "start": "2026-11-01 00:00:00",
  "until": "2026-12-12 00:00:00",
+ "prices": "eplanet-2026-11-01_to_2026-12-12",
+ "prices_digest": "06c73af9020a40c1",
  "symbols": [
+  "AUDUSD.st",
   "EURUSD.st",
   "GBPUSD.st",
+  "NZDUSD.st",
   "USDCAD.st",
   "USDCHF.st",
-  "USDJPY.st"
+  "USDJPY.st",
+  "XAUUSD.st"
  ],
  "timeframes": [
   "M1",
@@ -20,7 +25,12 @@
   "M15"
  ],
  "correlation_groups": {},
- "session_windows": {},
+ "session_windows": {
+  "XAUUSD.st": [
+   "23:29:00",
+   "01:35:00"
+  ]
+ },
  "default_window": [
   "23:30",
   "00:30"
@@ -95,96 +105,144 @@
  "confirmation_minutes": 15,
  "cluster_minutes": 60,
  "accepted": {
-  "ALL_BTM": 6556,
-  "CORE_4_ONLY": 2736,
-  "CORE_4_PLUS_BASE": 1482,
-  "CORE_4_PLUS_M15": 746
+  "ALL_BTM": 10246,
+  "CORE_4_ONLY": 4234,
+  "CORE_4_PLUS_BASE": 2303,
+  "CORE_4_PLUS_M15": 1154
  },
  "groups": [
   {
+   "symbol": "AUDUSD.st",
+   "tf": "M1",
+   "journal": "observations_AUDUSD.st_M1_btm-896a9c2fe46346ca844075fc46d87a7f_12345_2075608640_324.jsonl.gz",
+   "fingerprint": "0c6e8dc4e7c59947"
+  },
+  {
+   "symbol": "AUDUSD.st",
+   "tf": "M5",
+   "journal": "observations_AUDUSD.st_M5_btm-f1b9ba4a540b4663835a17668f760816_12345_2076033218_348.jsonl.gz",
+   "fingerprint": "e14cc679191938b5"
+  },
+  {
+   "symbol": "AUDUSD.st",
+   "tf": "M15",
+   "journal": "observations_AUDUSD.st_M15_btm-af05b8a3db6d4b5f8b3586473b620598_12345_2076333453_383.jsonl.gz",
+   "fingerprint": "d74b4d411cb9ff7b"
+  },
+  {
    "symbol": "EURUSD.st",
    "tf": "M1",
-   "journal": "observations_EURUSD.st_M1_btm-b5f144b1028f4273bd6bc979309f6c2e_12345_2068884890_132.jsonl",
-   "fingerprint": "96a046ff6f1c67c1"
+   "journal": "observations_EURUSD.st_M1_btm-b5f144b1028f4273bd6bc979309f6c2e_12345_2068884890_132.jsonl.gz",
+   "fingerprint": "7664a19f645bf746"
   },
   {
    "symbol": "EURUSD.st",
    "tf": "M5",
-   "journal": "observations_EURUSD.st_M5_btm-93114e7f44284916b580769289e0335c_12345_2070612453_157.jsonl",
-   "fingerprint": "5b09dc196654886d"
+   "journal": "observations_EURUSD.st_M5_btm-93114e7f44284916b580769289e0335c_12345_2070612453_157.jsonl.gz",
+   "fingerprint": "da80d2f14381fb44"
   },
   {
    "symbol": "EURUSD.st",
    "tf": "M15",
-   "journal": "observations_EURUSD.st_M15_btm-95723ded531c403392102f40414b1fba_12345_2070994203_192.jsonl",
-   "fingerprint": "66ab696ed1ba5001"
+   "journal": "observations_EURUSD.st_M15_btm-95723ded531c403392102f40414b1fba_12345_2070994203_192.jsonl.gz",
+   "fingerprint": "0db92b895256c06a"
   },
   {
    "symbol": "GBPUSD.st",
    "tf": "M1",
-   "journal": "observations_GBPUSD.st_M1_btm-4686d04454e54e39a191742fe0b6b90c_12345_2071183359_206.jsonl",
-   "fingerprint": "140279bcb1a0626a"
+   "journal": "observations_GBPUSD.st_M1_btm-4686d04454e54e39a191742fe0b6b90c_12345_2071183359_206.jsonl.gz",
+   "fingerprint": "640f0665788fada3"
   },
   {
    "symbol": "GBPUSD.st",
    "tf": "M5",
-   "journal": "observations_GBPUSD.st_M5_btm-861da56bfc764416ad76e224c4026261_12345_2071561781_337.jsonl",
-   "fingerprint": "20cc89784e4c293d"
+   "journal": "observations_GBPUSD.st_M5_btm-861da56bfc764416ad76e224c4026261_12345_2071561781_337.jsonl.gz",
+   "fingerprint": "621f713aad5ebb1b"
   },
   {
    "symbol": "GBPUSD.st",
    "tf": "M15",
-   "journal": "observations_GBPUSD.st_M15_btm-990fae35a16042e4aabc383de68cb1be_12345_2071854500_253.jsonl",
-   "fingerprint": "ee3eeac2d2ffd568"
+   "journal": "observations_GBPUSD.st_M15_btm-990fae35a16042e4aabc383de68cb1be_12345_2071854500_253.jsonl.gz",
+   "fingerprint": "be0452e9f18ab17b"
+  },
+  {
+   "symbol": "NZDUSD.st",
+   "tf": "M1",
+   "journal": "observations_NZDUSD.st_M1_btm-de36744704f242f5a8175438699747d1_12345_2076575250_288.jsonl.gz",
+   "fingerprint": "14bd49854eae7b32"
+  },
+  {
+   "symbol": "NZDUSD.st",
+   "tf": "M5",
+   "journal": "observations_NZDUSD.st_M5_btm-4f9c052514f04ae7a027b75ea142833d_12345_2076879578_329.jsonl.gz",
+   "fingerprint": "e7ab1557640a8666"
+  },
+  {
+   "symbol": "NZDUSD.st",
+   "tf": "M15",
+   "journal": "observations_NZDUSD.st_M15_btm-3b3768b2fcfa40b1aa31f077bd9710f3_12345_2077132718_339.jsonl.gz",
+   "fingerprint": "c2107998ea30a467"
   },
   {
    "symbol": "USDCAD.st",
    "tf": "M1",
-   "journal": "observations_USDCAD.st_M1_btm-6a8a9b1e0bce4f368b2ad1715984978d_12345_2074593671_560.jsonl",
-   "fingerprint": "38025087d756d74c"
+   "journal": "observations_USDCAD.st_M1_btm-6a8a9b1e0bce4f368b2ad1715984978d_12345_2074593671_560.jsonl.gz",
+   "fingerprint": "dc211555ca20093d"
   },
   {
    "symbol": "USDCAD.st",
    "tf": "M5",
-   "journal": "observations_USDCAD.st_M5_btm-b78e77eabe8a405496ef99e1a173b879_12345_2074988296_695.jsonl",
-   "fingerprint": "0fa9349078a1ff9f"
+   "journal": "observations_USDCAD.st_M5_btm-b78e77eabe8a405496ef99e1a173b879_12345_2074988296_695.jsonl.gz",
+   "fingerprint": "027dafbb5f404600"
+  },
+  {
+   "symbol": "USDCAD.st",
+   "tf": "M15",
+   "journal": "observations_USDCAD.st_M15_btm-61a31157fbf44390b9e177216b1f8899_12345_2075276812_237.jsonl.gz",
+   "fingerprint": "5a5eab3aeebde5e0"
   },
   {
    "symbol": "USDCHF.st",
    "tf": "M1",
-   "journal": "observations_USDCHF.st_M1_btm-b4c8a26741494d52af61179ba4a77497_12345_2073469375_369.jsonl",
-   "fingerprint": "7c0dfb1a158b14f0"
+   "journal": "observations_USDCHF.st_M1_btm-b4c8a26741494d52af61179ba4a77497_12345_2073469375_369.jsonl.gz",
+   "fingerprint": "2e7d31fd6af92246"
   },
   {
    "symbol": "USDCHF.st",
    "tf": "M5",
-   "journal": "observations_USDCHF.st_M5_btm-f0f937f65b0b4d56b777d0814facbf37_12345_2073918234_319.jsonl",
-   "fingerprint": "b4a02d781af40ed4"
+   "journal": "observations_USDCHF.st_M5_btm-f0f937f65b0b4d56b777d0814facbf37_12345_2073918234_319.jsonl.gz",
+   "fingerprint": "f65f6ca6321e2088"
   },
   {
    "symbol": "USDCHF.st",
    "tf": "M15",
-   "journal": "observations_USDCHF.st_M15_btm-b7bea9643e8a4c8f89d3c98f453f1c79_12345_2074291734_437.jsonl",
-   "fingerprint": "d7674da19d9c7902"
+   "journal": "observations_USDCHF.st_M15_btm-b7bea9643e8a4c8f89d3c98f453f1c79_12345_2074291734_437.jsonl.gz",
+   "fingerprint": "bebf478126acd8b8"
   },
   {
    "symbol": "USDJPY.st",
    "tf": "M1",
-   "journal": "observations_USDJPY.st_M1_btm-2643e3661ede4450b6aa7a64023c0dfc_12345_2072197859_375.jsonl",
-   "fingerprint": "bc1c609010fc49a6"
+   "journal": "observations_USDJPY.st_M1_btm-2643e3661ede4450b6aa7a64023c0dfc_12345_2072197859_375.jsonl.gz",
+   "fingerprint": "4a50d9a1ac7378b0"
   },
   {
    "symbol": "USDJPY.st",
    "tf": "M5",
-   "journal": "observations_USDJPY.st_M5_btm-7e84d39ed145441691b15ad43c4ecff8_12345_2072646421_239.jsonl",
-   "fingerprint": "3952477dcc7f3f29"
+   "journal": "observations_USDJPY.st_M5_btm-7e84d39ed145441691b15ad43c4ecff8_12345_2072646421_239.jsonl.gz",
+   "fingerprint": "bfc60fd64cedb543"
   },
   {
    "symbol": "USDJPY.st",
    "tf": "M15",
-   "journal": "observations_USDJPY.st_M15_btm-58c97e6e2bc54ca4a6c4b875e9d85e0b_12345_2073045734_357.jsonl",
-   "fingerprint": "b76cb434c78418e3"
+   "journal": "observations_USDJPY.st_M15_btm-58c97e6e2bc54ca4a6c4b875e9d85e0b_12345_2073045734_357.jsonl.gz",
+   "fingerprint": "f51bf079ee12d018"
+  },
+  {
+   "symbol": "XAUUSD.st",
+   "tf": "M1",
+   "journal": "observations_XAUUSD.st_M1_btm-6c62759edc3a435d8d38972594e878dd_12345_2077332625_154.jsonl.gz",
+   "fingerprint": "f9a9aef886aece1c"
   }
  ],
- "built": "2026-12-13T01:35:45"
+ "built": "2026-12-13T03:05:42"
 }
