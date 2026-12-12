@@ -1,0 +1,1326 @@
+{
+  "direction": "SELL",
+  "score": 90.0,
+  "label_time": null,
+  "entry": 25681.73,
+  "sl": 25777.09,
+  "tps": {
+    "1": 25586.37,
+    "2": 25491.01,
+    "3": 25395.65,
+    "4": 25300.29,
+    "5": 25204.93,
+    "6": 25109.57,
+    "7": 25014.21,
+    "8": 24918.85,
+    "9": 24823.49,
+    "10": 24728.13
+  },
+  "levels": [
+    {
+      "name": "level_ep",
+      "kind": "entry",
+      "number": null,
+      "price": 25681.73,
+      "price1": 25681.73,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    },
+    {
+      "name": "level_sl",
+      "kind": "sl",
+      "number": null,
+      "price": 25777.09,
+      "price1": 25777.09,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    },
+    {
+      "name": "level_tp1",
+      "kind": "tp",
+      "number": 1,
+      "price": 25586.37,
+      "price1": 25586.37,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    },
+    {
+      "name": "level_tp2",
+      "kind": "tp",
+      "number": 2,
+      "price": 25491.01,
+      "price1": 25491.01,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    },
+    {
+      "name": "level_tp3",
+      "kind": "tp",
+      "number": 3,
+      "price": 25395.65,
+      "price1": 25395.65,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    },
+    {
+      "name": "level_tp4",
+      "kind": "tp",
+      "number": 4,
+      "price": 25300.29,
+      "price1": 25300.29,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    },
+    {
+      "name": "level_tp5",
+      "kind": "tp",
+      "number": 5,
+      "price": 25204.93,
+      "price1": 25204.93,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    },
+    {
+      "name": "level_tp6",
+      "kind": "tp",
+      "number": 6,
+      "price": 25109.57,
+      "price1": 25109.57,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    },
+    {
+      "name": "level_tp7",
+      "kind": "tp",
+      "number": 7,
+      "price": 25014.21,
+      "price1": 25014.21,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    },
+    {
+      "name": "level_tp8",
+      "kind": "tp",
+      "number": 8,
+      "price": 24918.85,
+      "price1": 24918.85,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    },
+    {
+      "name": "level_tp9",
+      "kind": "tp",
+      "number": 9,
+      "price": 24823.49,
+      "price1": 24823.49,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    },
+    {
+      "name": "level_tp10",
+      "kind": "tp",
+      "number": 10,
+      "price": 24728.13,
+      "price1": 24728.13,
+      "time1": null,
+      "time2": null,
+      "price2": null,
+      "source": "observed"
+    }
+  ],
+  "objects": [],
+  "issues": [
+    "legacy_geometry_and_anchors_unknown"
+  ],
+  "source": "tester_replay",
+  "evidence_kind": "legacy_harvest",
+  "observed_at": "2026-12-11 11:00:00",
+  "run_id": null,
+  "revision": null,
+  "spread": 2.0,
+  "first_seen_time": null,
+  "ready_time": "2026-12-11 11:00:00",
+  "last_ready_revision": {
+    "direction": "SELL",
+    "score": 90.0,
+    "label_time": null,
+    "entry": 25681.73,
+    "sl": 25777.09,
+    "tps": {
+      "1": 25586.37,
+      "2": 25491.01,
+      "3": 25395.65,
+      "4": 25300.29,
+      "5": 25204.93,
+      "6": 25109.57,
+      "7": 25014.21,
+      "8": 24918.85,
+      "9": 24823.49,
+      "10": 24728.13
+    },
+    "levels": [
+      {
+        "name": "level_ep",
+        "kind": "entry",
+        "number": null,
+        "price": 25681.73,
+        "price1": 25681.73,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_sl",
+        "kind": "sl",
+        "number": null,
+        "price": 25777.09,
+        "price1": 25777.09,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp1",
+        "kind": "tp",
+        "number": 1,
+        "price": 25586.37,
+        "price1": 25586.37,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp2",
+        "kind": "tp",
+        "number": 2,
+        "price": 25491.01,
+        "price1": 25491.01,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp3",
+        "kind": "tp",
+        "number": 3,
+        "price": 25395.65,
+        "price1": 25395.65,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp4",
+        "kind": "tp",
+        "number": 4,
+        "price": 25300.29,
+        "price1": 25300.29,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp5",
+        "kind": "tp",
+        "number": 5,
+        "price": 25204.93,
+        "price1": 25204.93,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp6",
+        "kind": "tp",
+        "number": 6,
+        "price": 25109.57,
+        "price1": 25109.57,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp7",
+        "kind": "tp",
+        "number": 7,
+        "price": 25014.21,
+        "price1": 25014.21,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp8",
+        "kind": "tp",
+        "number": 8,
+        "price": 24918.85,
+        "price1": 24918.85,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp9",
+        "kind": "tp",
+        "number": 9,
+        "price": 24823.49,
+        "price1": 24823.49,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp10",
+        "kind": "tp",
+        "number": 10,
+        "price": 24728.13,
+        "price1": 24728.13,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      }
+    ],
+    "objects": [],
+    "issues": [
+      "legacy_geometry_and_anchors_unknown"
+    ],
+    "source": "tester_replay",
+    "evidence_kind": "legacy_harvest",
+    "observed_at": "2026-12-11 11:00:00",
+    "run_id": null,
+    "revision": null,
+    "spread": 2.0
+  },
+  "latest_revision": {
+    "direction": "SELL",
+    "score": 90.0,
+    "label_time": null,
+    "entry": 25681.73,
+    "sl": 25777.09,
+    "tps": {
+      "1": 25586.37,
+      "2": 25491.01,
+      "3": 25395.65,
+      "4": 25300.29,
+      "5": 25204.93,
+      "6": 25109.57,
+      "7": 25014.21,
+      "8": 24918.85,
+      "9": 24823.49,
+      "10": 24728.13
+    },
+    "levels": [
+      {
+        "name": "level_ep",
+        "kind": "entry",
+        "number": null,
+        "price": 25681.73,
+        "price1": 25681.73,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_sl",
+        "kind": "sl",
+        "number": null,
+        "price": 25777.09,
+        "price1": 25777.09,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp1",
+        "kind": "tp",
+        "number": 1,
+        "price": 25586.37,
+        "price1": 25586.37,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp2",
+        "kind": "tp",
+        "number": 2,
+        "price": 25491.01,
+        "price1": 25491.01,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp3",
+        "kind": "tp",
+        "number": 3,
+        "price": 25395.65,
+        "price1": 25395.65,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp4",
+        "kind": "tp",
+        "number": 4,
+        "price": 25300.29,
+        "price1": 25300.29,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp5",
+        "kind": "tp",
+        "number": 5,
+        "price": 25204.93,
+        "price1": 25204.93,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp6",
+        "kind": "tp",
+        "number": 6,
+        "price": 25109.57,
+        "price1": 25109.57,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp7",
+        "kind": "tp",
+        "number": 7,
+        "price": 25014.21,
+        "price1": 25014.21,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp8",
+        "kind": "tp",
+        "number": 8,
+        "price": 24918.85,
+        "price1": 24918.85,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp9",
+        "kind": "tp",
+        "number": 9,
+        "price": 24823.49,
+        "price1": 24823.49,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp10",
+        "kind": "tp",
+        "number": 10,
+        "price": 24728.13,
+        "price1": 24728.13,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      }
+    ],
+    "objects": [],
+    "issues": [
+      "legacy_geometry_and_anchors_unknown"
+    ],
+    "source": "tester_replay",
+    "evidence_kind": "legacy_harvest",
+    "observed_at": "2026-12-11 11:00:00",
+    "run_id": null,
+    "revision": null,
+    "spread": 2.0
+  },
+  "revisions": [
+    {
+      "direction": "SELL",
+      "score": 90.0,
+      "label_time": null,
+      "entry": 25681.73,
+      "sl": 25777.09,
+      "tps": {
+        "1": 25586.37,
+        "2": 25491.01,
+        "3": 25395.65,
+        "4": 25300.29,
+        "5": 25204.93,
+        "6": 25109.57,
+        "7": 25014.21,
+        "8": 24918.85,
+        "9": 24823.49,
+        "10": 24728.13
+      },
+      "levels": [
+        {
+          "name": "level_ep",
+          "kind": "entry",
+          "number": null,
+          "price": 25681.73,
+          "price1": 25681.73,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        },
+        {
+          "name": "level_sl",
+          "kind": "sl",
+          "number": null,
+          "price": 25777.09,
+          "price1": 25777.09,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        },
+        {
+          "name": "level_tp1",
+          "kind": "tp",
+          "number": 1,
+          "price": 25586.37,
+          "price1": 25586.37,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        },
+        {
+          "name": "level_tp2",
+          "kind": "tp",
+          "number": 2,
+          "price": 25491.01,
+          "price1": 25491.01,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        },
+        {
+          "name": "level_tp3",
+          "kind": "tp",
+          "number": 3,
+          "price": 25395.65,
+          "price1": 25395.65,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        },
+        {
+          "name": "level_tp4",
+          "kind": "tp",
+          "number": 4,
+          "price": 25300.29,
+          "price1": 25300.29,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        },
+        {
+          "name": "level_tp5",
+          "kind": "tp",
+          "number": 5,
+          "price": 25204.93,
+          "price1": 25204.93,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        },
+        {
+          "name": "level_tp6",
+          "kind": "tp",
+          "number": 6,
+          "price": 25109.57,
+          "price1": 25109.57,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        },
+        {
+          "name": "level_tp7",
+          "kind": "tp",
+          "number": 7,
+          "price": 25014.21,
+          "price1": 25014.21,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        },
+        {
+          "name": "level_tp8",
+          "kind": "tp",
+          "number": 8,
+          "price": 24918.85,
+          "price1": 24918.85,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        },
+        {
+          "name": "level_tp9",
+          "kind": "tp",
+          "number": 9,
+          "price": 24823.49,
+          "price1": 24823.49,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        },
+        {
+          "name": "level_tp10",
+          "kind": "tp",
+          "number": 10,
+          "price": 24728.13,
+          "price1": 24728.13,
+          "time1": null,
+          "time2": null,
+          "price2": null,
+          "source": "observed"
+        }
+      ],
+      "objects": [],
+      "issues": [
+        "legacy_geometry_and_anchors_unknown"
+      ],
+      "source": "tester_replay",
+      "evidence_kind": "legacy_harvest",
+      "observed_at": "2026-12-11 11:00:00",
+      "run_id": null,
+      "revision": null,
+      "spread": 2.0
+    }
+  ],
+  "id": "ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00",
+  "server": "ePlanet-MT5",
+  "symbol": "US100.st",
+  "tf": "M5",
+  "signal_bar_open": "2026-12-11 10:55:00",
+  "selected_history": "tester_replay/5b16958f28900649a14497fa7db49888826d376e679dce63564c0e7ee162383d",
+  "histories": [
+    {
+      "history_id": "tester_replay/5b16958f28900649a14497fa7db49888826d376e679dce63564c0e7ee162383d",
+      "source": "tester_replay",
+      "run_id": null,
+      "evidence_kind": "legacy_harvest",
+      "first_seen_time": null,
+      "ready_time": "2026-12-11 11:00:00",
+      "last_ready_revision": {
+        "direction": "SELL",
+        "score": 90.0,
+        "label_time": null,
+        "entry": 25681.73,
+        "sl": 25777.09,
+        "tps": {
+          "1": 25586.37,
+          "2": 25491.01,
+          "3": 25395.65,
+          "4": 25300.29,
+          "5": 25204.93,
+          "6": 25109.57,
+          "7": 25014.21,
+          "8": 24918.85,
+          "9": 24823.49,
+          "10": 24728.13
+        },
+        "levels": [
+          {
+            "name": "level_ep",
+            "kind": "entry",
+            "number": null,
+            "price": 25681.73,
+            "price1": 25681.73,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_sl",
+            "kind": "sl",
+            "number": null,
+            "price": 25777.09,
+            "price1": 25777.09,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp1",
+            "kind": "tp",
+            "number": 1,
+            "price": 25586.37,
+            "price1": 25586.37,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp2",
+            "kind": "tp",
+            "number": 2,
+            "price": 25491.01,
+            "price1": 25491.01,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp3",
+            "kind": "tp",
+            "number": 3,
+            "price": 25395.65,
+            "price1": 25395.65,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp4",
+            "kind": "tp",
+            "number": 4,
+            "price": 25300.29,
+            "price1": 25300.29,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp5",
+            "kind": "tp",
+            "number": 5,
+            "price": 25204.93,
+            "price1": 25204.93,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp6",
+            "kind": "tp",
+            "number": 6,
+            "price": 25109.57,
+            "price1": 25109.57,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp7",
+            "kind": "tp",
+            "number": 7,
+            "price": 25014.21,
+            "price1": 25014.21,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp8",
+            "kind": "tp",
+            "number": 8,
+            "price": 24918.85,
+            "price1": 24918.85,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp9",
+            "kind": "tp",
+            "number": 9,
+            "price": 24823.49,
+            "price1": 24823.49,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp10",
+            "kind": "tp",
+            "number": 10,
+            "price": 24728.13,
+            "price1": 24728.13,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          }
+        ],
+        "objects": [],
+        "issues": [
+          "legacy_geometry_and_anchors_unknown"
+        ],
+        "source": "tester_replay",
+        "evidence_kind": "legacy_harvest",
+        "observed_at": "2026-12-11 11:00:00",
+        "run_id": null,
+        "revision": null,
+        "spread": 2.0
+      },
+      "last_signal_revision": {
+        "direction": "SELL",
+        "score": 90.0,
+        "label_time": null,
+        "entry": 25681.73,
+        "sl": 25777.09,
+        "tps": {
+          "1": 25586.37,
+          "2": 25491.01,
+          "3": 25395.65,
+          "4": 25300.29,
+          "5": 25204.93,
+          "6": 25109.57,
+          "7": 25014.21,
+          "8": 24918.85,
+          "9": 24823.49,
+          "10": 24728.13
+        },
+        "levels": [
+          {
+            "name": "level_ep",
+            "kind": "entry",
+            "number": null,
+            "price": 25681.73,
+            "price1": 25681.73,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_sl",
+            "kind": "sl",
+            "number": null,
+            "price": 25777.09,
+            "price1": 25777.09,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp1",
+            "kind": "tp",
+            "number": 1,
+            "price": 25586.37,
+            "price1": 25586.37,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp2",
+            "kind": "tp",
+            "number": 2,
+            "price": 25491.01,
+            "price1": 25491.01,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp3",
+            "kind": "tp",
+            "number": 3,
+            "price": 25395.65,
+            "price1": 25395.65,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp4",
+            "kind": "tp",
+            "number": 4,
+            "price": 25300.29,
+            "price1": 25300.29,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp5",
+            "kind": "tp",
+            "number": 5,
+            "price": 25204.93,
+            "price1": 25204.93,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp6",
+            "kind": "tp",
+            "number": 6,
+            "price": 25109.57,
+            "price1": 25109.57,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp7",
+            "kind": "tp",
+            "number": 7,
+            "price": 25014.21,
+            "price1": 25014.21,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp8",
+            "kind": "tp",
+            "number": 8,
+            "price": 24918.85,
+            "price1": 24918.85,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp9",
+            "kind": "tp",
+            "number": 9,
+            "price": 24823.49,
+            "price1": 24823.49,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp10",
+            "kind": "tp",
+            "number": 10,
+            "price": 24728.13,
+            "price1": 24728.13,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          }
+        ],
+        "objects": [],
+        "issues": [
+          "legacy_geometry_and_anchors_unknown"
+        ],
+        "source": "tester_replay",
+        "evidence_kind": "legacy_harvest",
+        "observed_at": "2026-12-11 11:00:00",
+        "run_id": null,
+        "revision": null,
+        "spread": 2.0
+      },
+      "latest_revision": {
+        "direction": "SELL",
+        "score": 90.0,
+        "label_time": null,
+        "entry": 25681.73,
+        "sl": 25777.09,
+        "tps": {
+          "1": 25586.37,
+          "2": 25491.01,
+          "3": 25395.65,
+          "4": 25300.29,
+          "5": 25204.93,
+          "6": 25109.57,
+          "7": 25014.21,
+          "8": 24918.85,
+          "9": 24823.49,
+          "10": 24728.13
+        },
+        "levels": [
+          {
+            "name": "level_ep",
+            "kind": "entry",
+            "number": null,
+            "price": 25681.73,
+            "price1": 25681.73,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_sl",
+            "kind": "sl",
+            "number": null,
+            "price": 25777.09,
+            "price1": 25777.09,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp1",
+            "kind": "tp",
+            "number": 1,
+            "price": 25586.37,
+            "price1": 25586.37,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp2",
+            "kind": "tp",
+            "number": 2,
+            "price": 25491.01,
+            "price1": 25491.01,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp3",
+            "kind": "tp",
+            "number": 3,
+            "price": 25395.65,
+            "price1": 25395.65,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp4",
+            "kind": "tp",
+            "number": 4,
+            "price": 25300.29,
+            "price1": 25300.29,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp5",
+            "kind": "tp",
+            "number": 5,
+            "price": 25204.93,
+            "price1": 25204.93,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp6",
+            "kind": "tp",
+            "number": 6,
+            "price": 25109.57,
+            "price1": 25109.57,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp7",
+            "kind": "tp",
+            "number": 7,
+            "price": 25014.21,
+            "price1": 25014.21,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp8",
+            "kind": "tp",
+            "number": 8,
+            "price": 24918.85,
+            "price1": 24918.85,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp9",
+            "kind": "tp",
+            "number": 9,
+            "price": 24823.49,
+            "price1": 24823.49,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          },
+          {
+            "name": "level_tp10",
+            "kind": "tp",
+            "number": 10,
+            "price": 24728.13,
+            "price1": 24728.13,
+            "time1": null,
+            "time2": null,
+            "price2": null,
+            "source": "observed"
+          }
+        ],
+        "objects": [],
+        "issues": [
+          "legacy_geometry_and_anchors_unknown"
+        ],
+        "source": "tester_replay",
+        "evidence_kind": "legacy_harvest",
+        "observed_at": "2026-12-11 11:00:00",
+        "run_id": null,
+        "revision": null,
+        "spread": 2.0
+      },
+      "revisions": [
+        {
+          "direction": "SELL",
+          "score": 90.0,
+          "label_time": null,
+          "entry": 25681.73,
+          "sl": 25777.09,
+          "tps": {
+            "1": 25586.37,
+            "2": 25491.01,
+            "3": 25395.65,
+            "4": 25300.29,
+            "5": 25204.93,
+            "6": 25109.57,
+            "7": 25014.21,
+            "8": 24918.85,
+            "9": 24823.49,
+            "10": 24728.13
+          },
+          "levels": [
+            {
+              "name": "level_ep",
+              "kind": "entry",
+              "number": null,
+              "price": 25681.73,
+              "price1": 25681.73,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            },
+            {
+              "name": "level_sl",
+              "kind": "sl",
+              "number": null,
+              "price": 25777.09,
+              "price1": 25777.09,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            },
+            {
+              "name": "level_tp1",
+              "kind": "tp",
+              "number": 1,
+              "price": 25586.37,
+              "price1": 25586.37,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            },
+            {
+              "name": "level_tp2",
+              "kind": "tp",
+              "number": 2,
+              "price": 25491.01,
+              "price1": 25491.01,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            },
+            {
+              "name": "level_tp3",
+              "kind": "tp",
+              "number": 3,
+              "price": 25395.65,
+              "price1": 25395.65,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            },
+            {
+              "name": "level_tp4",
+              "kind": "tp",
+              "number": 4,
+              "price": 25300.29,
+              "price1": 25300.29,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            },
+            {
+              "name": "level_tp5",
+              "kind": "tp",
+              "number": 5,
+              "price": 25204.93,
+              "price1": 25204.93,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            },
+            {
+              "name": "level_tp6",
+              "kind": "tp",
+              "number": 6,
+              "price": 25109.57,
+              "price1": 25109.57,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            },
+            {
+              "name": "level_tp7",
+              "kind": "tp",
+              "number": 7,
+              "price": 25014.21,
+              "price1": 25014.21,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            },
+            {
+              "name": "level_tp8",
+              "kind": "tp",
+              "number": 8,
+              "price": 24918.85,
+              "price1": 24918.85,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            },
+            {
+              "name": "level_tp9",
+              "kind": "tp",
+              "number": 9,
+              "price": 24823.49,
+              "price1": 24823.49,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            },
+            {
+              "name": "level_tp10",
+              "kind": "tp",
+              "number": 10,
+              "price": 24728.13,
+              "price1": 24728.13,
+              "time1": null,
+              "time2": null,
+              "price2": null,
+              "source": "observed"
+            }
+          ],
+          "objects": [],
+          "issues": [
+            "legacy_geometry_and_anchors_unknown"
+          ],
+          "source": "tester_replay",
+          "evidence_kind": "legacy_harvest",
+          "observed_at": "2026-12-11 11:00:00",
+          "run_id": null,
+          "revision": null,
+          "spread": 2.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-zcode-design data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دیده‌بان سیگنال | گزارش بازبینی ایچیموکو</title>
+<style>
+:root{color-scheme:dark;--bg:#101b23;--panel:#16242e;--ink:#f0f2eb;--muted:#b1c3c8;--line:#344751;--accent:#f4c565;--good:#73d5af;--bad:#ff9d8e;--cloud:#66c1ad;--ten:#75bcfb;--kij:#f3ac76;--lag:#cf9df2;--grid:#30434b;--soft:#20343e;--radius:14px;--gap:18px;--font:'Vazirmatn','Segoe UI',Tahoma,sans-serif;--mono:Consolas,'Courier New',monospace;--motion:150ms ease}
+html[data-theme="light"]{color-scheme:light;--bg:#edf1ed;--panel:#fbfcf8;--ink:#152d35;--muted:#455f66;--line:#bfceca;--accent:#905715;--good:#107151;--bad:#aa3a30;--cloud:#217d70;--ten:#17639e;--kij:#a74d18;--lag:#844aa3;--grid:#d0dcd6;--soft:#e7efea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--font);font-variant-numeric:tabular-nums}body:before{content:'';display:block;height:4px;background:linear-gradient(90deg,var(--line),var(--cloud) 64%,var(--accent))}main{max-width:1480px;margin:auto;padding:24px clamp(12px,3vw,48px) 44px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(27px,3vw,44px);line-height:1.4;letter-spacing:-1px}h2{font-size:21px}h3{font-size:16px}.muted,small,figcaption{color:var(--muted)}small,figcaption{font-size:12px}.flex,.bar,.toolbar,.tags,.modes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{justify-content:space-between}.brand{font:700 18px var(--mono);color:var(--accent);direction:ltr;border:1px solid var(--line);padding:9px 14px;border-radius:28px}.mast{border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:20px}.intro{margin:3px 0 17px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:18px 0;background:var(--panel)}.kpi{padding:14px 20px;border-inline-end:1px solid var(--line)}.kpi:last-child{border:0}.kpi strong{display:block;font-size:26px;line-height:1.3}.kpi span{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:var(--gap);align-items:start}.box,aside{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.stack{display:grid;gap:var(--gap);min-width:0}.box .bar{margin-bottom:10px}.tog,.pill,button,select{font:inherit;color:var(--ink)}button,select{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:13px;min-height:36px}button{cursor:pointer;transition:background var(--motion),border-color var(--motion)}button:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}button:disabled{opacity:.5;cursor:default}.pill{display:inline-block;border:1px solid var(--line);border-radius:22px;padding:2px 10px;font-size:12px;background:var(--soft)}.pass{color:var(--good)}.fail{color:var(--bad)}.warn{color:var(--accent)}.toolbar{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}.toolbar label,.field{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}.toolbar label{flex:1;min-width:90px}select{max-width:100%}.items{display:grid;gap:5px}.item{background:transparent;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;text-align:start;padding:8px 10px;border:1px solid transparent;border-bottom-color:var(--line);border-radius:6px;width:100%}.item[aria-current="true"]{border-color:var(--accent);background:var(--soft);box-shadow:inset -3px 0 var(--accent)}.item bdi,.num{font-family:var(--mono);unicode-bidi:isolate;direction:ltr}.item small{grid-column:1/-1}.itemsHead{margin:4px 0 9px}.signalTitle{display:flex;align-items:center;gap:10px}.signalTitle bdi{font-family:var(--mono)}.info{font-size:13px;color:var(--muted)}.chart{direction:ltr;width:100%;display:block;min-height:180px;max-height:430px;touch-action:pan-y}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px}.legend span:before{content:'';display:inline-block;width:12px;height:3px;vertical-align:middle;background:var(--sw);margin-inline-end:4px}.readout{font:13px/1.8 var(--font);background:var(--soft);border-radius:7px;padding:5px 9px;margin:8px 0;min-height:33px}.factGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);overflow:hidden;border-radius:9px;margin-top:12px}.factGrid div{background:var(--panel);padding:9px 12px}.factGrid strong,.factGrid small{display:block}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px 7px;text-align:start;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}td.math{white-space:nowrap;direction:ltr;text-align:right;font-family:var(--mono)}summary{cursor:pointer;color:var(--accent);padding:5px 0}details{margin-top:8px}.note{font-size:13px;color:var(--muted);margin:8px 0}.resultBox{border-top:2px solid var(--accent)}.equity{display:grid;gap:5px}.equity button{display:grid;grid-template-columns:120px 1fr 85px;align-items:center;gap:12px;text-align:start;background:transparent}.track{height:9px;position:relative;background:var(--soft);border-radius:3px;direction:ltr}.track:after{content:'';position:absolute;left:50%;height:13px;top:-2px;border-left:1px solid var(--muted)}.track i{position:absolute;top:1px;height:7px;background:var(--good);border-radius:2px}.track i.minus{background:var(--bad)}[hidden]{display:none!important}footer{margin-top:20px;border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:12px}.chart text{font-family:var(--font);fill:var(--muted)}@media(max-width:900px){.layout{grid-template-columns:220px minmax(0,1fr)}.box,aside{padding:12px}.kpi{padding:10px}.chart{min-height:150px}}@media(max-width:720px){main{padding:14px 10px}.layout{display:flex;flex-direction:column}.stack,aside{width:100%}.items{display:flex;overflow-x:auto}.item{min-width:145px}.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}.box h2{font-size:18px}.equity button{grid-template-columns:100px 1fr 60px}.chart{min-height:130px}.toolbar{gap:6px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main><header class="mast bar"><div class="flex"><span class="brand">BTM</span><strong>دفتر بازبینی معاملات</strong></div><button id="theme">نمای روشن</button></header>
+<h1>بازبینی سیگنال‌های ایچیموکو</h1><p class="intro muted">۱۰ و ۱۱ دسامبر ۲۰۲۶ · زمان سرور کارگزار <bdi>ePlanet-MT5</bdi></p><section id="kpis" class="kpis" aria-label="خلاصهٔ نمونه‌های انتخابی"></section>
+<div class="layout"><aside><div class="bar itemsHead"><h2>پرونده‌ها</h2><button id="reset">پاک‌کردن فیلترها</button></div><div class="toolbar"><label>نماد<select id="symbol"><option value="all">همهٔ نمادها</option></select></label><label>مجموعه<select id="cohort"><option value="all">همهٔ نمونه‌ها</option><option value="new">هفت نمونهٔ تازه</option><option value="old">سه نمونهٔ قبلی</option></select></label><label>نمای ورود<select id="profile"><option value="ALL_BTM">همهٔ سیگنال‌ها</option><option value="CORE_4_ONLY">چهار شرط اصلی</option><option value="CORE_4_PLUS_BASE">پایه با فیلترهای ورود</option><option value="CORE_4_PLUS_M15">پایه با تأیید پانزده‌دقیقه‌ای</option></select></label><label>وضعیت<select id="status"><option value="all">همهٔ وضعیت‌ها</option><option value="ACCEPTED">پذیرفته</option><option value="REJECTED">مردود</option><option value="FILTERED">فیلترشده</option><option value="UNKNOWN">نامعلوم</option></select></label></div><div class="items" id="items" aria-label="انتخاب سیگنال"></div></aside>
+<section class="stack"><p id="empty" class="box" hidden>پرونده‌ای با این فیلترها وجود ندارد. فیلترها را پاک کنید.</p><div id="review" class="stack"><article class="box"><div class="bar"><div><div class="signalTitle"><h2 id="instrument"></h2><span id="direction" class="pill"></span></div><p class="info" id="timing"></p></div><div class="modes"><button id="signalTab">کندل سیگنال</button><button id="decisionTab">لحظهٔ تصمیم</button></div></div><div class="bar"><div class="tags" id="flags"></div><div class="modes"><button id="m5">۵ دقیقه</button><button id="m15">۱۵ دقیقه</button></div></div><figure><svg id="price" class="chart" viewBox="0 0 900 320" role="img" aria-label="نمودار کندلی و ایچیموکو تا زمان برش" tabindex="0"></svg><figcaption>زمان از چپ به راست است. ناحیهٔ نقطه‌چین سمت راست، ابر پیشروی محاسبه‌شده در زمان برش را نشان می‌دهد.</figcaption></figure><div class="readout" id="candle"></div><div class="legend"><span style="--sw:var(--ten)">تنکان</span><span style="--sw:var(--kij)">کیجون</span><span style="--sw:var(--cloud)">ابر</span><span style="--sw:var(--lag)">چیکو</span></div><div class="factGrid" id="facts"></div></article>
+<article class="box"><div class="bar"><h2>دلیل تصمیم</h2><span class="pill" id="gate"></span></div><div class="scroll"><table><thead><tr><th>شرط پنج‌دقیقه‌ای</th><th>مقایسه</th><th>مرجع</th><th>فاصله به ریسک</th><th>وضعیت</th></tr></thead><tbody id="checks"></tbody></table></div><div id="context" class="factGrid"></div><details><summary>سطوح ثبت‌شده و وضعیت پروفایل‌ها</summary><div id="levels" class="tags"></div><div id="verdicts" class="factGrid"></div></details></article>
+<article class="box resultBox"><div class="bar"><div><h2>پس از سیگنال</h2><p class="info">مسیر بعدی بازار و نتیجهٔ خروج فقط با انتخاب شما آشکار می‌شود.</p></div><button id="reveal" aria-expanded="false">نمایش نتیجه</button></div><div id="result" hidden><div class="toolbar"><label>مدل قیمت<select id="mode"><option value="execution_simulated">اجرای شبیه‌سازی‌شده</option><option value="chart">فرض ورود روی خط نمودار</option></select></label><label>سیاست خروج<select id="policy"><option value="BASE">حد ضرر و هدف ثابت</option><option value="BASE_RO_CLOSE">بستن پیش از رول‌اوور</option><option value="BASE_RO_BE">سربه‌سر در رول‌اوور</option><option value="CORE">خروج اضطراری ترکیبی</option></select></label></div><p id="execution" class="note"></p><div id="resultFacts" class="factGrid"></div>
+<section aria-labelledby="resultChartTitle"><div class="bar"><h3 id="resultChartTitle">نمودار کندلی پس از سیگنال</h3><div class="modes"><button id="outM5">۵ دقیقه</button><button id="outM15">۱۵ دقیقه</button></div></div>
+<figure><svg id="outPrice" class="chart" viewBox="0 0 900 320" role="img" aria-label="کندل‌ها و ایچیموکو پس از سیگنال" tabindex="0"></svg><figcaption id="outCaption"></figcaption></figure>
+<div id="outCandle" class="readout"></div><div class="legend"><span style="--sw:var(--ten)">تنکان</span><span style="--sw:var(--kij)">کیجون</span><span style="--sw:var(--cloud)">ابر</span><span style="--sw:var(--lag)">چیکو</span></div>
+<label id="outRangeLabel" class="field" hidden>جابجایی بازهٔ کندل‌ها<input id="outRange" type="range" min="0" step="1" dir="ltr"></label></section>
+<figure><svg class="chart" id="path" viewBox="0 0 900 180" role="img" aria-label="مسیر قیمت پایانی پس از سیگنال"></svg><figcaption id="pathCaption"></figcaption></figure><details><summary>برخورد سطوح و رویدادهای خروج</summary><div id="events" class="scroll"></div></details></div></article>
+<article class="box" id="portfolio" hidden><div class="bar"><h2>مقایسهٔ نتایج نمونه‌های فیلترشده</h2><span class="pill">واحد ریسک اولیه</span></div><div id="aggregate" class="factGrid"></div><p class="note" id="sampleNote"></p><div id="bars" class="equity"></div><details><summary>اثر الزام تأیید پانزده‌دقیقه‌ای</summary><div id="paired"></div></details></article></div></section></div>
+<footer>مجموعه شامل سه پروندهٔ قبلی و هفت سیگنال ثبت‌شدهٔ بعدی در ترتیب انتخاب از ابتدای آرشیو دارای قیمت است. هفت مورد تازه همگی مربوط به شاخص هستند. «نامعلوم» جدا از رد و قبول است. نتایج مربوط به بازپخش و شبیه‌سازی‌اند. <span id="config"></span></footer></main>
+<script type="application/json" id="data">__REVIEW_DATA__</script>
+<script>
+'use strict';
+const {cases,hash,comparisons}=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const state={id:cases.find(c=>c.symbol==='US100.st'&&c.open.endsWith('10:55:00'))?.id||cases[0].id,tab:'decision',tf:'M5',revealed:false,cursor:-1};
+const labels={PASS:'تأیید',FAIL:'رد',UNKNOWN:'نامعلوم',ACCEPTED:'پذیرفته',REJECTED:'مردود',FILTERED:'فیلترشده',MARGINAL:'تأیید مرزی',NOT_CONFIGURED:'تعریف‌نشده',READY:'آماده',CLOSED:'بسته‌شده',INCOMPLETE:'پوشش ناقص',UNAVAILABLE:'داده ناکافی',SELL:'فروش',BUY:'خرید',SL:'حد ضرر',BE:'سربه‌سر',TRAIL:'حد متحرک',TK:'کراس معکوس',A1:'صاف‌شدن تنکان',A2:'کاهش فاصلهٔ خطوط',A3:'عبور خلاف جهت از کیجون',A4:'تأخیر هدف اول',B1:'انتقال حد به سربه‌سر',B2:'گسترش فاصلهٔ خطوط',B3:'شرط سوم حفظ سود',B4:'ردیابی تنکان',B5:'عبور خلاف جهت پس از هدف اول',B6:'کراس معکوس پس از هدف اول',RO_CLOSE:'بستن پیش از رول‌اوور',RO_LOSS_CLOSE:'خروج زیان‌ده در رول‌اوور',MAX_HOLD:'پایان افق نگهداری',END_OF_DATA:'پایان داده',BAR_GAP:'شکاف در دادهٔ کندل‌ها',INVALID_OHLC:'قیمت نامعتبر در کندل',MISSING_SPREAD:'اسپرد ثبت نشده',NO_ENTRY_QUOTE:'قیمت ورود در دسترس نیست',first_adverse_kijun_close_since_entry:'اولین عبور خلاف کیجون از ورود',first_adverse_kijun_close_after_TP1:'اولین عبور خلاف کیجون پس از هدف اول',ALL_BTM:'کل آرشیو',CORE_4_ONLY:'چهار شرط اصلی',CORE_4_PLUS_BASE:'پایه با فیلترهای ورود',CORE_4_PLUS_M15:'پایه و تأیید پانزده‌دقیقه‌ای'};
+const cls=v=>['PASS','MARGINAL','ACCEPTED','BUY'].includes(v)?'pass':['FAIL','REJECTED','SELL'].includes(v)?'fail':'warn';
+const num=(v,n=3)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString('fa-IR',{maximumFractionDigits:n,useGrouping:false});
+const digits=s=>String(s).replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[Number(c)]);
+const clock=t=>t?digits(t.slice(11,16)):'نامعلوم';
+const date=t=>t?digits(t.slice(8,10))+' دسامبر · '+clock(t):'نامعلوم';
+const tr=k=>labels[k]||(/^TP\d+$/.test(k)?'هدف '+digits(k.slice(2)):'نامعلوم');
+const finite=x=>typeof x==='number'&&Number.isFinite(x);
+function elem(tag,text,cl){const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cl)el.className=cl;return el;}
+function fact(label,value){const d=elem('div');d.append(elem('small',label),elem('strong',value));return d;}
+function pill(text,kind){return elem('span',text,'pill '+cls(kind));}
+function tableRow(values){const row=elem('tr');for(const value of values){const cell=elem('td');if(value instanceof Node)cell.append(value);else cell.textContent=value;row.append(cell);}return row;}
+function filtered(){return cases.filter(c=>($('symbol').value==='all'||c.symbol===$('symbol').value)&&($('cohort').value==='all'||c.new===($('cohort').value==='new'))&&($('status').value==='all'||verdict(c)===$('status').value));}
+function verdict(c){const k=$('profile').value;return c.profiles[k==='ALL_BTM'?'CORE_4_ONLY':k].status;}
+function inspect(id){state.id=id;state.revealed=false;state.cursor=-1;draw();}
+function pressed(id,on){$(id).setAttribute('aria-pressed',String(on));}
+function draw(){const list=filtered();if(!list.some(c=>c.id===state.id))state.id=list[0]?.id;
+ const c=list.find(r=>r.id===state.id);$('empty').hidden=!!c;$('review').hidden=!c;
+ const summary=[['نمونه در این نما',list.length],['نمونهٔ تازه',list.filter(r=>r.new).length],['تأیید چهار شرط در تصمیم',list.filter(r=>r.decision.core_status==='PASS').length],['زمان تصمیم نامعلوم',list.filter(r=>!r.decision.decision_time).length]];
+ $('kpis').replaceChildren(...summary.map(([label,v])=>{const el=elem('div',null,'kpi');el.append(elem('strong',num(v)),elem('span',label));return el;}));
+ $('items').replaceChildren(...list.map(r=>{const b=elem('button',null,'item');b.setAttribute('aria-current',String(r.id===state.id));b.append(elem('bdi',r.symbol),elem('b',clock(r.open)),elem('small',`${date(r.open).split(' · ')[0]} · ${tr(r.side)} · ${r.new?'تازه':'قبلی'}`));b.onclick=()=>inspect(r.id);return b;}));if(!c)return;
+ const raw=c[state.tab],fallback=!raw.as_of,s=fallback?c.signal:raw;
+ $('instrument').replaceChildren(elem('bdi',c.symbol));$('direction').textContent=tr(c.side);$('direction').className='pill '+cls(c.side);
+ $('timing').textContent=`کندل ${date(c.open)}   |   زمان تصمیم ${clock(c.decision.decision_time)}`+(fallback?' · زمان انتشار ثبت نشده؛ این نما بازسازی کلوز کندل است.':'');
+ $('flags').replaceChildren(pill(`امتیاز ثبت آرشیو ${num(c.score,0)}`),pill(c.new?'نمونهٔ تازه':'نمونهٔ قبلی'),pill(c.source==='retrospective_chart'?'برداشت گذشته‌نگر چارت':'بازپخش تستر'));
+ for(const [id,on] of [['signalTab',state.tab==='signal'],['decisionTab',state.tab==='decision'],['m5',state.tf==='M5'],['m15',state.tf==='M15']])pressed(id,on);
+ const data=c.charts[s.as_of]?.[state.tf]; priceGraph(data,$('price'),$('candle'),state.cursor,i=>{state.cursor=i;});
+ $('facts').replaceChildren(fact('برش نمودار',date(s.as_of)),fact('ورود معلوم در برش',num(s.levels.entry)),fact('حد ضرر معلوم در برش',num(s.levels.sl)),fact('ریسک به واحد قیمت',num(s.levels.risk)));
+ $('gate').textContent=(fallback?'بازسازی کندل · ':'')+tr(s.core_status);$('gate').className='pill '+cls(s.core_status);
+ const condNames={C1:'کلوز نسبت به ابر فعلی',C2:'ترتیب تنکان و کیجون',C3:'چیکو نسبت به کندل مرجع',C4:'جهت ابر پیشرو'};
+ $('checks').replaceChildren(...Object.entries(s.conditions).map(([k,v])=>{const math=elem('bdi',`${num(v.lhs)} ${v.comparator||'?'} ${num(v.rhs)}`,'num');return tableRow([`${digits(k.slice(1))}. ${condNames[k]}`,math,clock(v.reference_time),num(v.margin_r),pill(tr(v.status),v.status)]);}));
+ $('context').replaceChildren(fact('پانزده‌دقیقه‌ای بسته',tr(s.mtf.last_closed.status)+' · '+clock(s.mtf.last_closed.bar_time)),fact('پانزده‌دقیقه‌ای در تشکیل',tr(s.mtf.forming.status)),fact('مسیر ماژور تا هدف اول',tr(s.path_major.status)),fact('فاصلهٔ مانع به ریسک',num(s.path_major.nearest_obstacle_r)),fact('فضای آزاد چیکو',tr(s.chikou_free.status)),fact('اسپرد به درصد ریسک',num(s.spread.pct_of_risk)+'٪'));
+ $('levels').replaceChildren(...Object.entries(s.levels.tps).map(([k,v])=>pill(`هدف ${digits(k)} · ${num(v)}`)));if(!Object.keys(s.levels.tps).length)$('levels').textContent='در این برش، هدف مشاهده‌شده در دسترس نیست.';
+ $('verdicts').replaceChildren(...Object.entries(c.profiles).map(([k,v])=>fact(tr(k),tr(v.status))));if(fallback)$('verdicts').prepend(fact('محدودیت زمان تصمیم','انتشار تأیید نشده؛ نمودار، بازسازی کندل سیگنال است.'));
+ $('result').hidden=$('portfolio').hidden=!state.revealed;$('reveal').textContent=state.revealed?'پنهان‌کردن نتیجه':'نمایش نتیجه';$('reveal').setAttribute('aria-expanded',String(state.revealed));if(state.revealed)outcomes(c,list);
+}
+const ns='http://www.w3.org/2000/svg';function svg(parent,tag,attrs,text){const n=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,String(v));if(text!=null)n.textContent=text;parent.append(n);return n;}
+function priceGraph(data,g,readout,initial=-1,onSeek=null,boundaryLabel=''){
+ g.replaceChildren();g.onpointermove=null;g.onkeydown=null;const bars=data?.bars||[];if(!bars.length){readout.textContent='کندل کامل برای این بازه موجود نیست.';return;}
+ const n=bars.length,left=8,right=803,top=18,bottom=274,total=n+data.future;
+ const vals=bars.flatMap(b=>b.slice(1).filter(finite)).concat(Object.values(data.lines).flatMap(line=>line.map(p=>p[1])));if(!vals.length){readout.textContent='قیمت معتبر موجود نیست.';return;}
+ const lo=Math.min(...vals),hi=Math.max(...vals),pad=Math.max((hi-lo)*.06,.00001),y=v=>bottom-(v-lo+pad)/(hi-lo+2*pad)*(bottom-top),x=i=>left+(i+.5)*(right-left)/total;
+ const d=line=>line.map(([i,v],j)=>`${j?'L':'M'}${x(i).toFixed(2)},${y(v).toFixed(2)}`).join(' ');
+ for(let j=0;j<5;j++){const v=lo+(hi-lo)*j/4;svg(g,'line',{x1:left,x2:right,y1:y(v),y2:y(v),stroke:'var(--grid)'});svg(g,'text',{x:right+8,y:y(v)+4,'font-size':13},num(v,3));}
+ const ax=new Map(data.lines.a),bx=new Map(data.lines.b),common=[...ax.keys()].filter(i=>bx.has(i));if(common.length){const points=common.map(i=>[i,ax.get(i)]).concat(common.slice().reverse().map(i=>[i,bx.get(i)]));svg(g,'path',{d:d(points)+'Z',fill:'var(--cloud)',opacity:.16});}
+ for(const [key,color] of Object.entries({a:'--cloud',b:'--cloud',tenkan:'--ten',kijun:'--kij',chikou:'--lag'}))svg(g,'path',{d:d(data.lines[key]),fill:'none',stroke:`var(${color})`,'stroke-width':key==='a'||key==='b'?1:1.7,'stroke-dasharray':key==='chikou'?'4 3':''});
+ bars.forEach(([t,o,h,l,c],i)=>{if(![o,h,l,c].every(finite))return;const color=c>=o?'var(--good)':'var(--bad)',bw=Math.max(2,(right-left)/total*.56);svg(g,'line',{x1:x(i),x2:x(i),y1:y(h),y2:y(l),stroke:color});svg(g,'rect',{x:x(i)-bw/2,y:Math.min(y(o),y(c)),width:bw,height:Math.max(1.2,Math.abs(y(o)-y(c))),fill:color});});
+ svg(g,'line',{x1:x(n-.5),x2:x(n-.5),y1:top,y2:bottom,stroke:'var(--accent)','stroke-dasharray':'4 4'});svg(g,'text',{x:x(n+1),y:top+7,'font-size':13},'ابر پیشرو');for(const i of [0,Math.floor(n/2),n-1])svg(g,'text',{x:x(i),y:302,'font-size':13},digits(bars[i][0].slice(11)));
+ const guide=svg(g,'line',{x1:0,x2:0,y1:top,y2:bottom,stroke:'var(--muted)','stroke-dasharray':'2 3'});
+ if(boundaryLabel && data.boundary>=0 && data.boundary<=n){
+   const marker=x(data.boundary-.5);
+   svg(g,'line',{x1:marker,x2:marker,y1:top,y2:bottom,stroke:'var(--ink)','stroke-dasharray':'2 4'});
+   svg(g,'text',{x:marker+3,y:top+18,'font-size':13},boundaryLabel);
+ }
+ let cursor;
+ function seek(i){cursor=Math.max(0,Math.min(i,n-1));onSeek?.(cursor);const b=bars[cursor];guide.setAttribute('x1',x(cursor));guide.setAttribute('x2',x(cursor));readout.textContent=`${date(b[0])}  ·  باز ${num(b[1])}   |   بیشینه ${num(b[2])}   |   کمینه ${num(b[3])}   |   بسته ${num(b[4])}`;}
+ seek(initial<0?n-1:initial);g.onpointermove=e=>{const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse());seek(Math.floor((pt.x-left)*total/(right-left)));};g.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(cursor+(e.key==='ArrowRight'?1:-1));}};
+}
+function closePlot(c){const g=$('path');g.replaceChildren();const pts=c.after;if(!pts.length){$('pathCaption').textContent='پوشش قیمت بعد از سیگنال موجود نیست.';return;}const prices=pts.map(r=>r[1]),lo=Math.min(...prices),hi=Math.max(...prices),x=i=>12+780*i/Math.max(1,pts.length-1),y=v=>146-120*(v-lo)/(hi-lo||1);
+ for(const v of [lo,(lo+hi)/2,hi]){svg(g,'line',{x1:12,x2:800,y1:y(v),y2:y(v),stroke:'var(--grid)'});svg(g,'text',{x:809,y:y(v)+4,'font-size':13},num(v));}
+ const d=prices.map((v,i)=>(i?'L':'M')+x(i)+','+y(v)).join(' ');svg(g,'path',{d:d+` L${x(pts.length-1)},150 L12,150 Z`,fill:'var(--cloud)',opacity:.13});svg(g,'path',{d,stroke:'var(--good)','stroke-width':2,fill:'none'});
+ svg(g,'text',{x:12,y:173,'font-size':13},clock(pts[0][0]));svg(g,'text',{x:755,y:173,'font-size':13},clock(pts.at(-1)[0]));$('pathCaption').textContent='مسیر کلوز پنج‌دقیقه‌ای تا انتهای پوشش ثبت‌شده؛ زمان خروج سیاست ممکن است زودتر باشد.';
+}
+function outcomeGraph(c){
+ const slider=$('outRange');
+ if(slider.dataset.caseId!==c.id){
+   slider.dataset.caseId=c.id;
+   slider.dataset.tf=state.tf;
+   slider.value=0;
+ }
+ function render(){
+   const tf=slider.dataset.tf, data=c.result.charts[tf];
+   pressed('outM5',tf==='M5'); pressed('outM15',tf==='M15');
+   const size=58, maxStart=Math.max(0,(data?.bars.length||0)-size);
+   slider.max=maxStart; $('outRangeLabel').hidden=maxStart===0;
+   const start=Number(slider.value), bars=data?.bars.slice(start,start+size)||[];
+   const end=start+bars.length;
+   if(!bars.length){
+     priceGraph(null,$('outPrice'),$('outCandle'));
+     $('outCaption').textContent='پس از زمان مرجع، کندل کامل در پوشش ثبت‌شده موجود نیست.';
+     return;
+   }
+   const lines={};
+   for(const [key,points] of Object.entries(data.lines)){
+     const shift={a:data.future,b:data.future,chikou:-data.future}[key]||0;
+     lines[key]=points.filter(([i])=>i>=start && i<end+shift).map(([i,v])=>[i-start,v]);
+   }
+   const label=c.decision.as_of?'تصمیم':'کلوز سیگنال';
+   priceGraph({bars,lines,future:data.future,boundary:data.boundary-start},$('outPrice'),$('outCandle'),-1,null,label);
+   $('outCaption').textContent=`${date(bars[0][0])} تا ${date(bars.at(-1)[0])} · ${label} ${clock(c.decision.as_of||c.signal.as_of)} · پایان پوشش ${date(c.result.coverage.end)}`;
+ }
+ for(const [id,tf] of [['outM5','M5'],['outM15','M15']]){
+   $(id).onclick=()=>{slider.dataset.tf=tf;slider.value=0;render();};
+ }
+ slider.oninput=render;
+ render();
+}
+function outcomes(c,list){ const mode=$('mode').value,p=$('policy').value,get=r=>r.result.policies[mode][p],r=get(c);const available=r.status==='CLOSED'&&finite(r.result_r);
+ $('execution').textContent=(c.profiles.CORE_4_ONLY.status==='REJECTED'?'اگر وارد می‌شدیم · سیگنال مردود. ':'')+(mode==='chart'?'فرض ورود روی خط نمودار. ':'نتیجهٔ شبیه‌سازی با سمت خرید و فروش قیمت. ')+(r.status==='UNAVAILABLE'?'شواهد لازم برای محاسبهٔ این اجرا موجود نیست.':r.ambiguous?'ترتیب برخورد مبهم است.':'');
+ if(r.status==='INCOMPLETE'){
+   const coverage=c.result.coverage;
+   const reason=String(r.reason || coverage.reason || '').toUpperCase();
+   const counts=finite(coverage.observed_bars) && finite(coverage.requested_bars)
+     ? ` (${num(coverage.observed_bars)} از ${num(coverage.requested_bars)} کندل پنج‌دقیقه‌ای)` : '';
+   $('execution').append(` علت ناتمامی نتیجه: ${tr(reason)}${counts}.`);
+ }
+ $('resultFacts').replaceChildren(fact('وضعیت سیاست',tr(r.status)),fact('نتیجهٔ تحقق‌یافته به ریسک',available?num(r.result_r):'—'),fact('ورود شبیه‌سازی',`${num(r.entry_price)} · ${clock(r.entry_time)}`),fact('خروج سیاست',r.status==='CLOSED'?`${tr(r.exit_reason)} · ${clock(r.exit_time)}`:'—'),fact('بیشترین حرکت موافق تا خروج',num(r.mfe_r)),fact('بیشترین حرکت مخالف تا خروج',num(r.mae_r)));
+ outcomeGraph(c);
+ closePlot(c);const t=elem('table');const head=elem('thead');head.append(tableRow(['رویداد','زمان سرور','قیمت','موقعیت نسبت به حد ضرر']));t.append(head);const tb=elem('tbody');const ev=[...c.result.market_path.touches.map(v=>({key:v.role,...v})),...Object.entries(c.result.events).filter(([k,v])=>!k.startsWith('_')&&v?.time).map(([k,v])=>({key:k,...v}))].sort((a,b)=>a.time.localeCompare(b.time));for(const v of ev)tb.append(tableRow([tr(v.key),date(v.time),num(v.price),v.key==='SL'?'برخورد با حد ضرر':v.before_sl===true?'پیش از برخورد':v.before_sl===false?'پس از برخورد':'نامشخص']));t.append(tb);$('events').replaceChildren(t);
+ const rows=list.map(c=>[c,get(c)]),closed=rows.filter(([,v])=>v.status==='CLOSED'&&finite(v.result_r)),rs=closed.map(([,v])=>v.result_r);const sum=rs.reduce((a,b)=>a+b,0);$('aggregate').replaceChildren(fact('نتایج کامل',`${num(rs.length)} از ${num(list.length)}`),fact('نرخ برد',rs.length?num(rs.filter(x=>x>0).length*100/rs.length,1)+'٪':'—'),fact('میانگین ریسک',rs.length?num(sum/rs.length):'—'),fact('مجموع ریسک',rs.length?num(sum):'—'));
+ $('sampleNote').textContent='این جمع‌بندی فرض ورود برای نمونه‌های نمایش‌داده‌شده است؛ موارد نامعلوم یا ناتمام در میانگین و نرخ برد نیامده‌اند. تعداد نمونه برای تعمیم آماری کم است.';
+ const max=Math.max(1,...rs.map(Math.abs));$('bars').replaceChildren(...rows.map(([v,r])=>{const b=elem('button');b.append(elem('span',`${date(v.open)}`));const track=elem('span',null,'track');if(r.status==='CLOSED'&&finite(r.result_r)){const f=elem('i'),w=49*Math.abs(r.result_r)/max;f.style.width=w+'%';f.style.left=(r.result_r<0?50-w:50)+'%';if(r.result_r<0)f.className='minus';track.append(f);}b.append(track,elem('bdi',r.status==='CLOSED'?num(r.result_r)+' R':'—'));b.title=v.symbol+' · '+date(v.open);b.onclick=()=>inspect(v.id);return b;}));
+ renderPairedComparison(mode,p);
+}
+function renderPairedComparison(mode,policy){
+ const paired=$('paired');
+ paired.replaceChildren(elem('p','مبنای مقایسه، نمونه‌های همان نماد و مجموعه با مدل قیمت و سیاست خروج انتخابی است. فیلتر وضعیت و نمای ورود فقط فهرست پرونده‌ها را تغییر می‌دهند.','note'));
+ for(const [symbol,cohorts] of Object.entries(comparisons)){
+   if($('symbol').value!=='all' && $('symbol').value!==symbol) continue;
+   const report=cohorts[$('cohort').value]?.[`${mode}/${policy}`];
+   if(!report) continue;
+   const section=elem('section');
+   const title=elem('h3'); title.append(elem('bdi',symbol)); section.append(title);
+   const {groups,coverage,drawdown}=report;
+   const eligible=Object.values(groups).reduce((n,g)=>n+g.n_signals,0);
+   section.append(elem('p',`پذیرش قطعی پایه ${num(eligible)} · وضعیت پایه نامعلوم ${num(coverage.unknown_base)} · نتیجهٔ ناتمام یا ناموجود در پایه ${num(coverage.missing_outcomes)}`,'note'));
+   const scroll=elem('div',null,'scroll'), table=elem('table'), header=table.createTHead().insertRow();
+   for(const label of ['تأیید پانزده‌دقیقه‌ای','سیگنال','نتیجهٔ کامل','نرخ برد','میانگین ریسک خالص','مجموع ریسک خالص']){
+     const th=elem('th',label); th.scope='col'; header.append(th);
+   }
+   const body=table.createTBody();
+   for(const status of ['PASS','FAIL','UNKNOWN']){
+     const g=groups[status];
+     body.append(tableRow([tr(status),num(g.n_signals),num(g.n_outcomes),
+       g.win_rate==null?'—':num(100*g.win_rate,1)+'٪',num(g.mean_net_r),num(g.total_net_r)]));
+   }
+   scroll.append(table); section.append(scroll);
+   const facts=elem('div',null,'factGrid');
+   facts.append(fact('بیشینهٔ افت سرمایهٔ پایه (ریسک)',num(drawdown.CORE_4_PLUS_BASE)),
+     fact('بیشینهٔ افت سرمایه با تأیید پانزده‌دقیقه‌ای (ریسک)',num(drawdown.CORE_4_PLUS_M15)));
+   const measured=eligible>0 && (groups.FAIL.n_signals===0 || groups.FAIL.n_outcomes>0);
+   for(const [label,impact] of [['زیان حذف‌شده',report.removed_losses],['سود ازدست‌رفته',report.missed_profits],['سربه‌سر حذف‌شده',report.breakevens]]){
+     facts.append(fact(label,measured?`${num(impact.count)} مورد · ${num(impact.sum_net_r)} واحد ریسک`:'—'));
+   }
+   section.append(facts);
+   if(!eligible) section.append(elem('p','پذیرش قطعی پایه ثبت نشده است. اثر الزام تأیید پانزده‌دقیقه‌ای در این مجموعه قابل برآورد نیست.','note'));
+   else if(report.low_sample || Object.values(groups).some(group=>group.low_sample)) section.append(elem('p','تعداد نتایج کامل برای مقایسهٔ آماری گروه‌ها کم است.','note'));
+   paired.append(section);
+ }
+}
+for(const sym of new Set(cases.map(c=>c.symbol))){const o=elem('option',sym);o.value=sym;$('symbol').append(o);}for(const k of ['symbol','cohort','profile','status'])$(k).onchange=()=>{if(k==='profile')$('status').value=$('profile').value==='ALL_BTM'?'all':'ACCEPTED';state.revealed=false;state.cursor=-1;draw();};
+$('reset').onclick=()=>{for(const k of ['symbol','cohort','status'])$(k).value='all';$('profile').value='ALL_BTM';state.revealed=false;state.cursor=-1;draw();};
+for(const [k,tab]of [['signalTab','signal'],['decisionTab','decision']])$(k).onclick=()=>{state.tab=tab;state.revealed=false;state.cursor=-1;draw();};for(const [k,tf]of [['m5','M5'],['m15','M15']])$(k).onclick=()=>{state.tf=tf;state.cursor=-1;draw();};
+$('reveal').onclick=()=>{state.revealed=!state.revealed;draw();};$('mode').onchange=$('policy').onchange=draw;
+$('theme').onclick=()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';$('theme').textContent=light?'نمای تیره':'نمای روشن';};$('config').textContent='شناسهٔ تنظیمات '+hash;draw();
+</script></body></html>

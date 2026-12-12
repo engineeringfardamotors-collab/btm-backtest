@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "case_id": "ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00",
+  "symbol": "USDJPY.st",
+  "tf": "M5",
+  "at": "signal_bar",
+  "as_of": "2026-12-11 05:30:00",
+  "signal_bar_open": "2026-12-11 05:25:00",
+  "label_time": null,
+  "first_seen_time": null,
+  "ready_time": null,
+  "decision_time": null,
+  "bar_open": "2026-12-11 05:25:00",
+  "direction": "BUY",
+  "score": null,
+  "source": "retrospective_chart",
+  "evidence_kind": "object_dump",
+  "execution_status": "UNKNOWN",
+  "timing_reason": "retrospective_bar_reconstruction",
+  "levels": {
+    "entry": null,
+    "sl": null,
+    "tps": {},
+    "lines": [],
+    "observed_at": null,
+    "risk": null,
+    "risk_reason": "missing_observed_levels_or_direction"
+  },
+  "indicators": {
+    "tenkan": 161.55200000000002,
+    "kijun": 161.5685,
+    "span_a_cur": 161.51274999999998,
+    "span_b_cur": 161.49849999999998,
+    "span_a_raw": 161.56025,
+    "span_b_raw": 161.50799999999998,
+    "chikou_ref_time": "2026-12-11 03:15:00"
+  },
+  "conditions": {
+    "C1": {
+      "status": "PASS",
+      "pass": true,
+      "lhs": 161.589,
+      "rhs": 161.51274999999998,
+      "comparator": ">",
+      "reference_time": "2026-12-11 03:15:00",
+      "margin": 0.07625000000001592,
+      "margin_r": null,
+      "reason": null
+    },
+    "C2": {
+      "status": "FAIL",
+      "pass": false,
+      "lhs": 161.55200000000002,
+      "rhs": 161.5685,
+      "comparator": ">",
+      "reference_time": "2026-12-11 05:25:00",
+      "margin": -0.01649999999997931,
+      "margin_r": null,
+      "reason": null
+    },
+    "C3": {
+      "status": "FAIL",
+      "pass": false,
+      "lhs": 161.589,
+      "rhs": 161.627,
+      "comparator": ">",
+      "reference_time": "2026-12-11 03:15:00",
+      "margin": -0.038000000000010914,
+      "margin_r": null,
+      "reason": null
+    },
+    "C4": {
+      "status": "PASS",
+      "pass": true,
+      "lhs": 161.56025,
+      "rhs": 161.50799999999998,
+      "comparator": ">",
+      "reference_time": "2026-12-11 05:25:00",
+      "margin": 0.05225000000001501,
+      "margin_r": null,
+      "reason": null
+    }
+  },
+  "core_status": "FAIL",
+  "mtf": {
+    "last_closed": {
+      "bar_time": "2026-12-11 05:15:00",
+      "source": "native_m15",
+      "status": "PASS",
+      "C1": {
+        "status": "PASS",
+        "pass": true,
+        "lhs": 161.589,
+        "rhs": 161.57225,
+        "comparator": ">",
+        "reference_time": "2026-12-10 22:45:00",
+        "margin": 0.01675000000000182,
+        "margin_r": null,
+        "reason": null
+      },
+      "C2": {
+        "status": "PASS",
+        "pass": true,
+        "lhs": 161.5685,
+        "rhs": 161.49849999999998,
+        "comparator": ">",
+        "reference_time": "2026-12-11 05:15:00",
+        "margin": 0.0700000000000216,
+        "margin_r": null,
+        "reason": null
+      }
+    },
+    "forming": {
+      "bar_time": "2026-12-11 05:15:00",
+      "source": "native_m15+m5_prefix",
+      "status": "PASS",
+      "C1": {
+        "status": "PASS",
+        "pass": true,
+        "lhs": 161.589,
+        "rhs": 161.57225,
+        "comparator": ">",
+        "reference_time": "2026-12-10 22:45:00",
+        "margin": 0.01675000000000182,
+        "margin_r": null,
+        "reason": null
+      },
+      "C2": {
+        "status": "PASS",
+        "pass": true,
+        "lhs": 161.5685,
+        "rhs": 161.49849999999998,
+        "comparator": ">",
+        "reference_time": "2026-12-11 05:15:00",
+        "margin": 0.0700000000000216,
+        "margin_r": null,
+        "reason": null
+      }
+    }
+  },
+  "context": {
+    "hour_of_day": 5,
+    "weekday": 4,
+    "symbol_class": "fx",
+    "btm_score": null,
+    "m15_trend_extent_atr": 0.0,
+    "m15_trend_extent_r": null,
+    "m15_bars_since_new_extreme": 14,
+    "m15_kijun_flat_bars": 2,
+    "m15_range_hours": 5.0,
+    "m5_structure_against": false,
+    "signal_candle_size_atr": 0.6880907372403572,
+    "signal_candle_origin": true,
+    "m15_source": "native_m15",
+    "m15_bar_open": "2026-12-11 05:15:00",
+    "m15_trend_travel": 0.0,
+    "tk_gap": 0.01649999999997931,
+    "tk_gap_r": null
+  },
+  "rollover": {
+    "status": "PASS",
+    "in_window": false,
+    "window": "23:30-00:30",
+    "as_of": "2026-12-11 05:30:00"
+  },
+  "path_major": {
+    "status": "UNKNOWN",
+    "reason": "missing_observed_levels_or_invalid_risk",
+    "pass": null
+  },
+  "path_normal": {
+    "status": "NOT_CONFIGURED",
+    "pass": null
+  },
+  "chikou_free": {
+    "pass": false,
+    "clearance": -0.04099999999999682,
+    "clearance_r": null,
+    "k": 5,
+    "status": "FAIL"
+  },
+  "spread": {
+    "price": null,
+    "observed_at": null,
+    "source": null,
+    "pct_of_risk": null
+  },
+  "opposite_m15": {
+    "status": "UNKNOWN",
+    "observed_at": null,
+    "source": null
+  }
+}

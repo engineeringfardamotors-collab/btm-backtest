@@ -1,0 +1,57 @@
+mode	policy	text
+chart	BASE	M15_PASS N=0 outcomes=0 win=None meanR=None sumR=None
+chart	BASE	M15_FAIL N=0 outcomes=0 win=None meanR=None sumR=None
+chart	BASE	M15_UNKNOWN N=0 outcomes=0 win=None meanR=None sumR=None
+chart	BASE	removed_losses 0 / 0R
+chart	BASE	missed_profits 0 / 0R
+chart	BASE	breakevens 0 / 0R
+chart	BASE	Drawdown R {'CORE_4_PLUS_BASE': None, 'CORE_4_PLUS_M15': None}; coverage {'unknown_base': 2, 'unknown_m15': 0, 'missing_outcomes': 0, 'incomplete': True}; low sample=True
+chart	BASE_RO_CLOSE	M15_PASS N=0 outcomes=0 win=None meanR=None sumR=None
+chart	BASE_RO_CLOSE	M15_FAIL N=0 outcomes=0 win=None meanR=None sumR=None
+chart	BASE_RO_CLOSE	M15_UNKNOWN N=0 outcomes=0 win=None meanR=None sumR=None
+chart	BASE_RO_CLOSE	removed_losses 0 / 0R
+chart	BASE_RO_CLOSE	missed_profits 0 / 0R
+chart	BASE_RO_CLOSE	breakevens 0 / 0R
+chart	BASE_RO_CLOSE	Drawdown R {'CORE_4_PLUS_BASE': None, 'CORE_4_PLUS_M15': None}; coverage {'unknown_base': 2, 'unknown_m15': 0, 'missing_outcomes': 0, 'incomplete': True}; low sample=True
+chart	BASE_RO_BE	M15_PASS N=0 outcomes=0 win=None meanR=None sumR=None
+chart	BASE_RO_BE	M15_FAIL N=0 outcomes=0 win=None meanR=None sumR=None
+chart	BASE_RO_BE	M15_UNKNOWN N=0 outcomes=0 win=None meanR=None sumR=None
+chart	BASE_RO_BE	removed_losses 0 / 0R
+chart	BASE_RO_BE	missed_profits 0 / 0R
+chart	BASE_RO_BE	breakevens 0 / 0R
+chart	BASE_RO_BE	Drawdown R {'CORE_4_PLUS_BASE': None, 'CORE_4_PLUS_M15': None}; coverage {'unknown_base': 2, 'unknown_m15': 0, 'missing_outcomes': 0, 'incomplete': True}; low sample=True
+chart	CORE	M15_PASS N=0 outcomes=0 win=None meanR=None sumR=None
+chart	CORE	M15_FAIL N=0 outcomes=0 win=None meanR=None sumR=None
+chart	CORE	M15_UNKNOWN N=0 outcomes=0 win=None meanR=None sumR=None
+chart	CORE	removed_losses 0 / 0R
+chart	CORE	missed_profits 0 / 0R
+chart	CORE	breakevens 0 / 0R
+chart	CORE	Drawdown R {'CORE_4_PLUS_BASE': None, 'CORE_4_PLUS_M15': None}; coverage {'unknown_base': 2, 'unknown_m15': 0, 'missing_outcomes': 0, 'incomplete': True}; low sample=True
+execution_simulated	BASE	M15_PASS N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	BASE	M15_FAIL N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	BASE	M15_UNKNOWN N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	BASE	removed_losses 0 / 0R
+execution_simulated	BASE	missed_profits 0 / 0R
+execution_simulated	BASE	breakevens 0 / 0R
+execution_simulated	BASE	Drawdown R {'CORE_4_PLUS_BASE': None, 'CORE_4_PLUS_M15': None}; coverage {'unknown_base': 2, 'unknown_m15': 0, 'missing_outcomes': 0, 'incomplete': True}; low sample=True
+execution_simulated	BASE_RO_CLOSE	M15_PASS N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	BASE_RO_CLOSE	M15_FAIL N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	BASE_RO_CLOSE	M15_UNKNOWN N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	BASE_RO_CLOSE	removed_losses 0 / 0R
+execution_simulated	BASE_RO_CLOSE	missed_profits 0 / 0R
+execution_simulated	BASE_RO_CLOSE	breakevens 0 / 0R
+execution_simulated	BASE_RO_CLOSE	Drawdown R {'CORE_4_PLUS_BASE': None, 'CORE_4_PLUS_M15': None}; coverage {'unknown_base': 2, 'unknown_m15': 0, 'missing_outcomes': 0, 'incomplete': True}; low sample=True
+execution_simulated	BASE_RO_BE	M15_PASS N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	BASE_RO_BE	M15_FAIL N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	BASE_RO_BE	M15_UNKNOWN N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	BASE_RO_BE	removed_losses 0 / 0R
+execution_simulated	BASE_RO_BE	missed_profits 0 / 0R
+execution_simulated	BASE_RO_BE	breakevens 0 / 0R
+execution_simulated	BASE_RO_BE	Drawdown R {'CORE_4_PLUS_BASE': None, 'CORE_4_PLUS_M15': None}; coverage {'unknown_base': 2, 'unknown_m15': 0, 'missing_outcomes': 0, 'incomplete': True}; low sample=True
+execution_simulated	CORE	M15_PASS N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	CORE	M15_FAIL N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	CORE	M15_UNKNOWN N=0 outcomes=0 win=None meanR=None sumR=None
+execution_simulated	CORE	removed_losses 0 / 0R
+execution_simulated	CORE	missed_profits 0 / 0R
+execution_simulated	CORE	breakevens 0 / 0R
+execution_simulated	CORE	Drawdown R {'CORE_4_PLUS_BASE': None, 'CORE_4_PLUS_M15': None}; coverage {'unknown_base': 2, 'unknown_m15': 0, 'missing_outcomes': 0, 'incomplete': True}; low sample=True

@@ -1,0 +1,117 @@
+# BTM backtest - default configuration.
+# All timestamps are broker SERVER time, stored as naive datetimes.
+
+run:
+  data_dir: data/raw
+  db_path: data/results.sqlite
+  output_dir: data/out
+  symbols: []            # empty = every symbol found in data_dir
+
+time:
+  server_utc_offset_hours: 2   # OPEN QUESTION: confirm broker offset
+  dst: eu                      # eu | us | none
+  base_tf_minutes: 5
+
+btm:
+  indicator_path: "BTM_PRO"    # relative to MQL5/Indicators, without .ex5
+  # inputs read from the user's chart profile (chart01.chr)
+  inputs:
+    FilterStrength: 4
+    signaltype: 2
+    L4Mode: 2
+    L4HistoryBars: 300
+  # signal bar = the bar whose close equals the entry line (user-confirmed 2026-12-11).
+  # Candidates: arrow bar, label bar and +/- close_match_search_bars around them.
+  signal_bar_rule: close_matches_entry   # close_matches_entry | arrow_bar | label_time
+  close_match_search_bars: 2
+  close_match_tolerance_points: 0.5      # |close - entry| <= tol * point
+  close_match_fallback: arrow_bar        # used (and flagged) when no bar matches
+  n_tp_max: 10                 # confirmed from object dump: level_tp1..level_tp10
+  tp_spacing_r: 1.0            # confirmed exactly 1R from the XAUUSD dump
+  # Object naming scheme discovered from SignalExporter dump (BTM PRO Level 4):
+  object_mapping:
+    entry: level_ep           # OBJ_TREND; price1 = entry, time1 = signal bar open
+    sl: level_sl              # OBJ_TREND
+    tp_prefix: level_tp       # level_tp1..level_tp10 (OBJ_TREND); exclude the level_tp_N text labels
+    hist_arrow_prefix: "l4_hist_"   # OBJ_ARROW per past signal; name tail = signal time
+    hist_score_suffix: _score       # OBJ_TEXT "B 82" / "S 90": direction + score
+    dash_time: l4_dash_time         # "Signal Time: yyyy.mm.dd HH:MM"
+    dash_score: l4_dash_score
+    dash_signal: l4_dash_signal     # "Latest Qualified: BUY"
+
+ichimoku:
+  tenkan: 9
+  kijun: 26
+  senkou_b: 52
+  displacement: 26
+
+atr:
+  period: 14
+
+gate:
+  enabled: true
+
+recording:
+  mtf:
+    tf_minutes: 15
+    marginal_r: 0.1
+    marginal_price: null       # optional absolute threshold
+  path:
+    lookback_bars: 48
+    major_order: 3
+    normal_order: 1            # OPEN QUESTION: user's earlier "normal" swing definition
+  chikou_free:
+    k: 5
+
+context:
+  m15_trend_bars: 16
+  m15_range_tolerance_atr: 0.25
+  signal_origin_kijun_atr: 0.5
+  signal_origin_extreme_frac: 0.2
+
+filters:
+  rollover:
+    enabled: true
+    default_window: ["23:30", "00:30"]   # [start, end) server time
+  cluster:
+    enabled: true
+    window_minutes: 60
+  exposure:
+    enabled: false
+
+sim:
+  max_holding_bars: 576        # 48h of M5
+  intrabar_rule: pessimistic   # pessimistic (SL first) | optimistic
+  use_m1: true
+  use_ticks: false
+  modes: [indicator, realistic]
+  final_tp: 3                  # BASE holds until TP{final_tp} or SL
+
+exits:
+  pre_rollover_time: "23:30"
+  ro_be:
+    be_threshold_r: 0.0        # move to BE if R > threshold
+    buffer_spread: true
+    if_in_loss: keep           # keep | close   (OPEN QUESTION)
+  tenkan_flat_eps_atr: 0.0
+  a1_flat_bars: 3
+  a2_gap_ratio: 0.5
+  a4_bars: 12
+  a4_action: exit              # exit | reduce
+  b1_buffer_spread: false
+  # B3: |Close - Kijun| > b3_kijun_mult * b3_unit. Spec cell is truncated (OPEN QUESTION).
+  b3_kijun_mult: 2.0
+  b3_unit: R                   # R | atr
+  b3_action: exit              # exit | trail_tenkan | partial
+  b4_action: trail_tenkan      # trail_tenkan | trail_swing | partial
+  b4_partial_frac: 0.5
+
+analytics:
+  bootstrap_iterations: 2000
+  bootstrap_seed: 42
+  min_n_warning: 30
+  min_n_split: 20              # below this, an IS/OOS split is not meaningful
+  oos_split: 0.7               # chronological in-sample fraction
+  walk_forward:
+    train_days: 60
+    test_days: 20

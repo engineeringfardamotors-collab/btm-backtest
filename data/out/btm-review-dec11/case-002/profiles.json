@@ -1,0 +1,64 @@
+{
+  "ALL_BTM": {
+    "status": "ACCEPTED",
+    "reason": "archived",
+    "cluster_leader_id": null,
+    "timing_reason": "observed_ready_time"
+  },
+  "CORE_4_ONLY": {
+    "status": "REJECTED",
+    "reason": "core_fail",
+    "cluster_leader_id": null,
+    "timing_reason": "observed_ready_time"
+  },
+  "CORE_4_PLUS_BASE": {
+    "status": "REJECTED",
+    "reason": "core_fail",
+    "cluster_leader_id": null,
+    "timing_reason": "observed_ready_time",
+    "cluster": {
+      "status": "UNKNOWN",
+      "group": "US_INDICES",
+      "members": [
+        "US100.st",
+        "DowJones.st",
+        "US500.st"
+      ],
+      "coverage_verified": false,
+      "observed_peer_ids": [
+        "ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A00%3A00"
+      ]
+    },
+    "rollover": {
+      "status": "PASS",
+      "in_window": false,
+      "window": "23:30-00:30",
+      "as_of": "2026-12-11 06:50:00"
+    }
+  },
+  "CORE_4_PLUS_M15": {
+    "status": "REJECTED",
+    "reason": "core_fail",
+    "cluster_leader_id": null,
+    "timing_reason": "observed_ready_time",
+    "cluster": {
+      "status": "UNKNOWN",
+      "group": "US_INDICES",
+      "members": [
+        "US100.st",
+        "DowJones.st",
+        "US500.st"
+      ],
+      "coverage_verified": false,
+      "observed_peer_ids": [
+        "ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A00%3A00"
+      ]
+    },
+    "rollover": {
+      "status": "PASS",
+      "in_window": false,
+      "window": "23:30-00:30",
+      "as_of": "2026-12-11 06:50:00"
+    }
+  }
+}

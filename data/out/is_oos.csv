@@ -1,0 +1,13 @@
+strategy,mode,is_n,oos_n,is_avg_r,is_total_r,oos_avg_r,oos_total_r,warning
+BASE,indicator,0,1,,,-1.0,-1.0,N<20: split is not meaningful
+BASE_RO_CLOSE,indicator,0,1,,,-1.0,-1.0,N<20: split is not meaningful
+BASE_RO_BE,indicator,0,1,,,-1.0,-1.0,N<20: split is not meaningful
+CORE,indicator,0,1,,,-0.8584190298119772,-0.8584190298119772,N<20: split is not meaningful
+FULL,indicator,0,1,,,-0.8584190298119772,-0.8584190298119772,N<20: split is not meaningful
+TK_ONLY,indicator,0,1,,,-0.10252415082579139,-0.10252415082579139,N<20: split is not meaningful
+TP1_FULL,indicator,0,1,,,-1.0,-1.0,N<20: split is not meaningful
+TP2_FULL,indicator,0,1,,,-1.0,-1.0,N<20: split is not meaningful
+TP3_FULL,indicator,0,1,,,-1.0,-1.0,N<20: split is not meaningful
+TP1_FULL_RO_BE,indicator,0,1,,,-1.0,-1.0,N<20: split is not meaningful
+TP2_FULL_RO_BE,indicator,0,1,,,-1.0,-1.0,N<20: split is not meaningful
+TP3_FULL_RO_BE,indicator,0,1,,,-1.0,-1.0,N<20: split is not meaningful

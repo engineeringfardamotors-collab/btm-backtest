@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "server": "ePlanet-MT5",
+  "terminal": "C:\\Program Files\\ePlanet MetaTrader 5 Terminal\\terminal64.exe",
+  "data": "C:\\Users\\Ehsan\\AppData\\Roaming\\MetaQuotes\\Terminal\\F768FD01673817E50AE451C8D34261DE",
+  "prices": "C:\\Users\\Ehsan\\.zcode\\workspace\\draft-8b886d42-9661-4e42-a77d-b20705802a09\\btm-backtest\\data\\raw\\eplanet-2026-11-01_to_2026-12-12",
+  "common": "C:\\Users\\Ehsan\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\btm",
+  "start": "2026-12-11 00:00:00",
+  "until": "2026-12-12 00:00:00",
+  "pilot": true,
+  "binaries": {
+    "SignalHarvesterArchive.ex5": "4a5c8922f489721b589b955b0ea8332f739584e03edb42047be9a9180ceaa925",
+    "BTM_PRO.ex5": "098f6e6ab4c99701aa346a0399b2fc606b14bd6947d2076e3a682917d1cb820d"
+  },
+  "jobs": [
+    {
+      "symbol": "EURUSD.st",
+      "tf": "M5",
+      "replay_start": "2026-12-11 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-4c6237e2ba0144a59081f5bc337c1111",
+          "started": "2026-12-12T21:30:07",
+          "log_offsets": {
+            "20261212.log": 26694
+          },
+          "pid": 744,
+          "exit_code": 0,
+          "journal": "observations_EURUSD.st_M5_btm-4c6237e2ba0144a59081f5bc337c1111_12345_2061574500_217.jsonl",
+          "sha256": "3c723d606874c2b66745c3d95c7df5fe39f4baebb4abfd964e0b45f6c7d14400",
+          "summary": {
+            "observed_start": "2026-12-11 00:00:00",
+            "observed_end": "2026-12-11 23:58:54",
+            "ticks": 116186,
+            "broker_ticks": 116186,
+            "gaps": 0,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2061574500_217",
+            "anchors": 8,
+            "ready": 8,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-4c6237e2ba0144a59081f5bc337c1111.htm"
+        }
+      ]
+    }
+  ],
+  "reference": "C:\\Users\\Ehsan\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\btm\\observations_EURUSD.st_M5_replay_12345_2058400515_1434.jsonl",
+  "reference_sha256": "8e30bec51ebe246d7128a96e5d8c8a7a168e3b1e3b45cf08d2e168eaa7a1a982"
+}

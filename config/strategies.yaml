@@ -1,0 +1,15 @@
+# Exit-policy combinations to compare.
+# Codes: BASE, RO_CLOSE, RO_BE, A1..A4, B1..B6, TK_ONLY, TP1..TPn (full exit at that TP)
+strategies:
+  BASE:            [BASE]
+  BASE_RO_CLOSE:   [BASE, RO_CLOSE]
+  BASE_RO_BE:      [BASE, RO_BE]
+  CORE:            [A1, A3, B1, B5, RO_BE]
+  FULL:            [A1, A2, A3, A4, B1, B2, B3, B4, B5, B6, RO_BE]
+  TK_ONLY:         [TK_ONLY]
+  TP1_FULL:        [TP1]
+  TP2_FULL:        [TP2]
+  TP3_FULL:        [TP3]
+  TP1_FULL_RO_BE:  [TP1, RO_BE]
+  TP2_FULL_RO_BE:  [TP2, RO_BE]
+  TP3_FULL_RO_BE:  [TP3, RO_BE]

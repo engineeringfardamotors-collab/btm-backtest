@@ -1,0 +1,466 @@
+{
+  "chart/BASE": {
+    "schema_version": 1,
+    "groups": {
+      "PASS": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "FAIL": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "UNKNOWN": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      }
+    },
+    "removed_losses": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "missed_profits": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "breakevens": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "drawdown": {
+      "CORE_4_PLUS_BASE": null,
+      "CORE_4_PLUS_M15": null
+    },
+    "coverage": {
+      "unknown_base": 2,
+      "unknown_m15": 0,
+      "missing_outcomes": 0,
+      "incomplete": true
+    },
+    "low_sample": true
+  },
+  "chart/BASE_RO_CLOSE": {
+    "schema_version": 1,
+    "groups": {
+      "PASS": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "FAIL": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "UNKNOWN": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      }
+    },
+    "removed_losses": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "missed_profits": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "breakevens": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "drawdown": {
+      "CORE_4_PLUS_BASE": null,
+      "CORE_4_PLUS_M15": null
+    },
+    "coverage": {
+      "unknown_base": 2,
+      "unknown_m15": 0,
+      "missing_outcomes": 0,
+      "incomplete": true
+    },
+    "low_sample": true
+  },
+  "chart/BASE_RO_BE": {
+    "schema_version": 1,
+    "groups": {
+      "PASS": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "FAIL": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "UNKNOWN": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      }
+    },
+    "removed_losses": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "missed_profits": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "breakevens": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "drawdown": {
+      "CORE_4_PLUS_BASE": null,
+      "CORE_4_PLUS_M15": null
+    },
+    "coverage": {
+      "unknown_base": 2,
+      "unknown_m15": 0,
+      "missing_outcomes": 0,
+      "incomplete": true
+    },
+    "low_sample": true
+  },
+  "chart/CORE": {
+    "schema_version": 1,
+    "groups": {
+      "PASS": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "FAIL": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "UNKNOWN": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      }
+    },
+    "removed_losses": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "missed_profits": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "breakevens": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "drawdown": {
+      "CORE_4_PLUS_BASE": null,
+      "CORE_4_PLUS_M15": null
+    },
+    "coverage": {
+      "unknown_base": 2,
+      "unknown_m15": 0,
+      "missing_outcomes": 0,
+      "incomplete": true
+    },
+    "low_sample": true
+  },
+  "execution_simulated/BASE": {
+    "schema_version": 1,
+    "groups": {
+      "PASS": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "FAIL": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "UNKNOWN": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      }
+    },
+    "removed_losses": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "missed_profits": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "breakevens": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "drawdown": {
+      "CORE_4_PLUS_BASE": null,
+      "CORE_4_PLUS_M15": null
+    },
+    "coverage": {
+      "unknown_base": 2,
+      "unknown_m15": 0,
+      "missing_outcomes": 0,
+      "incomplete": true
+    },
+    "low_sample": true
+  },
+  "execution_simulated/BASE_RO_CLOSE": {
+    "schema_version": 1,
+    "groups": {
+      "PASS": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "FAIL": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "UNKNOWN": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      }
+    },
+    "removed_losses": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "missed_profits": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "breakevens": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "drawdown": {
+      "CORE_4_PLUS_BASE": null,
+      "CORE_4_PLUS_M15": null
+    },
+    "coverage": {
+      "unknown_base": 2,
+      "unknown_m15": 0,
+      "missing_outcomes": 0,
+      "incomplete": true
+    },
+    "low_sample": true
+  },
+  "execution_simulated/BASE_RO_BE": {
+    "schema_version": 1,
+    "groups": {
+      "PASS": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "FAIL": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "UNKNOWN": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      }
+    },
+    "removed_losses": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "missed_profits": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "breakevens": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "drawdown": {
+      "CORE_4_PLUS_BASE": null,
+      "CORE_4_PLUS_M15": null
+    },
+    "coverage": {
+      "unknown_base": 2,
+      "unknown_m15": 0,
+      "missing_outcomes": 0,
+      "incomplete": true
+    },
+    "low_sample": true
+  },
+  "execution_simulated/CORE": {
+    "schema_version": 1,
+    "groups": {
+      "PASS": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "FAIL": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      },
+      "UNKNOWN": {
+        "ids": [],
+        "n_signals": 0,
+        "n_outcomes": 0,
+        "win_rate": null,
+        "mean_net_r": null,
+        "total_net_r": null,
+        "low_sample": true
+      }
+    },
+    "removed_losses": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "missed_profits": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "breakevens": {
+      "count": 0,
+      "sum_net_r": 0,
+      "ids": []
+    },
+    "drawdown": {
+      "CORE_4_PLUS_BASE": null,
+      "CORE_4_PLUS_M15": null
+    },
+    "coverage": {
+      "unknown_base": 2,
+      "unknown_m15": 0,
+      "missing_outcomes": 0,
+      "incomplete": true
+    },
+    "low_sample": true
+  }
+}

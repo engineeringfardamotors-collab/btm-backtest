@@ -1,0 +1,7 @@
+symbol,digits,point,tick_size,tick_value,contract_size,currency_base,currency_profit,path
+US100.st,2,0.01,0.01,0.01,10.0,USD,USD,StandardIndices\US100.st
+DowJones.st,2,0.01,0.01,0.01,1.0,USD,USD,StandardIndices\DowJones.st
+CHFJPY.st,3,0.001,0.001,0.6201319640819567,100000.0,CHF,JPY,StandardForex\Minors\CHFJPY.st
+USDJPY.st,3,0.001,0.001,0.6201319640819567,100000.0,USD,JPY,StandardForex\Majors\USDJPY.st
+USDCHF.st,5,1e-05,1e-05,1.1651345147797314,100000.0,USD,CHF,StandardForex\Majors\USDCHF.st
+GBPCAD.st,5,1e-05,1e-05,0.696883536823326,100000.0,GBP,CAD,StandardForex\Minors\GBPCAD.st

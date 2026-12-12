@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "case_id": "ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00",
+  "symbol": "US100.st",
+  "tf": "M5",
+  "at": "signal_bar",
+  "as_of": "2026-12-11 06:50:00",
+  "signal_bar_open": "2026-12-11 06:45:00",
+  "label_time": null,
+  "first_seen_time": null,
+  "ready_time": "2026-12-11 06:50:00",
+  "decision_time": "2026-12-11 06:50:00",
+  "bar_open": "2026-12-11 06:45:00",
+  "direction": "SELL",
+  "score": 82.0,
+  "source": "tester_replay",
+  "evidence_kind": "legacy_harvest",
+  "execution_status": "READY",
+  "timing_reason": "observed_ready_time",
+  "levels": {
+    "entry": 25798.98,
+    "sl": 25871.85,
+    "tps": {
+      "1": 25726.11,
+      "2": 25653.24,
+      "3": 25580.37,
+      "4": 25507.5,
+      "5": 25434.63,
+      "6": 25361.76,
+      "7": 25288.89,
+      "8": 25216.02,
+      "9": 25143.15,
+      "10": 25070.28
+    },
+    "lines": [
+      {
+        "name": "level_ep",
+        "kind": "entry",
+        "number": null,
+        "price": 25798.98,
+        "price1": 25798.98,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_sl",
+        "kind": "sl",
+        "number": null,
+        "price": 25871.85,
+        "price1": 25871.85,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp1",
+        "kind": "tp",
+        "number": 1,
+        "price": 25726.11,
+        "price1": 25726.11,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp2",
+        "kind": "tp",
+        "number": 2,
+        "price": 25653.24,
+        "price1": 25653.24,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp3",
+        "kind": "tp",
+        "number": 3,
+        "price": 25580.37,
+        "price1": 25580.37,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp4",
+        "kind": "tp",
+        "number": 4,
+        "price": 25507.5,
+        "price1": 25507.5,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp5",
+        "kind": "tp",
+        "number": 5,
+        "price": 25434.63,
+        "price1": 25434.63,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp6",
+        "kind": "tp",
+        "number": 6,
+        "price": 25361.76,
+        "price1": 25361.76,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp7",
+        "kind": "tp",
+        "number": 7,
+        "price": 25288.89,
+        "price1": 25288.89,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp8",
+        "kind": "tp",
+        "number": 8,
+        "price": 25216.02,
+        "price1": 25216.02,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp9",
+        "kind": "tp",
+        "number": 9,
+        "price": 25143.15,
+        "price1": 25143.15,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      },
+      {
+        "name": "level_tp10",
+        "kind": "tp",
+        "number": 10,
+        "price": 25070.28,
+        "price1": 25070.28,
+        "time1": null,
+        "time2": null,
+        "price2": null,
+        "source": "observed"
+      }
+    ],
+    "observed_at": "2026-12-11 06:50:00",
+    "risk": 72.86999999999898,
+    "risk_reason": null
+  },
+  "indicators": {
+    "tenkan": 25833.985,
+    "kijun": 25812.434999999998,
+    "span_a_cur": 25785.415,
+    "span_b_cur": 25848.1,
+    "span_a_raw": 25823.21,
+    "span_b_raw": 25808.93,
+    "chikou_ref_time": "2026-12-11 04:35:00"
+  },
+  "conditions": {
+    "C1": {
+      "status": "FAIL",
+      "pass": false,
+      "lhs": 25798.98,
+      "rhs": 25785.415,
+      "comparator": "<",
+      "reference_time": "2026-12-11 04:35:00",
+      "margin": -13.56499999999869,
+      "margin_r": -0.1861534239055699,
+      "reason": null
+    },
+    "C2": {
+      "status": "FAIL",
+      "pass": false,
+      "lhs": 25833.985,
+      "rhs": 25812.434999999998,
+      "comparator": "<",
+      "reference_time": "2026-12-11 06:45:00",
+      "margin": -21.55000000000291,
+      "margin_r": -0.29573212570335133,
+      "reason": null
+    },
+    "C3": {
+      "status": "FAIL",
+      "pass": false,
+      "lhs": 25798.98,
+      "rhs": 25715.47,
+      "comparator": "<",
+      "reference_time": "2026-12-11 04:35:00",
+      "margin": -83.5099999999984,
+      "margin_r": -1.1460134486071025,
+      "reason": null
+    },
+    "C4": {
+      "status": "FAIL",
+      "pass": false,
+      "lhs": 25823.21,
+      "rhs": 25808.93,
+      "comparator": "<",
+      "reference_time": "2026-12-11 06:45:00",
+      "margin": -14.279999999998836,
+      "margin_r": -0.19596541786742191,
+      "reason": null
+    }
+  },
+  "core_status": "FAIL",
+  "mtf": {
+    "last_closed": {
+      "bar_time": "2026-12-11 06:30:00",
+      "source": "native_m15",
+      "status": "PASS",
+      "C1": {
+        "status": "PASS",
+        "pass": true,
+        "lhs": 25820.11,
+        "rhs": 26253.87,
+        "comparator": "<",
+        "reference_time": "2026-12-10 23:00:00",
+        "margin": 433.7599999999984,
+        "margin_r": 5.952518183065795,
+        "reason": null
+      },
+      "C2": {
+        "status": "PASS",
+        "pass": true,
+        "lhs": 25806.04,
+        "rhs": 25848.1,
+        "comparator": "<",
+        "reference_time": "2026-12-11 06:30:00",
+        "margin": 42.05999999999767,
+        "margin_r": 0.5771922601893544,
+        "reason": null
+      }
+    },
+    "forming": {
+      "bar_time": "2026-12-11 06:45:00",
+      "source": "native_m15+m5_prefix",
+      "status": "PASS",
+      "C1": {
+        "status": "PASS",
+        "pass": true,
+        "lhs": 25798.98,
+        "rhs": 26212.684999999998,
+        "comparator": "<",
+        "reference_time": "2026-12-10 23:15:00",
+        "margin": 413.7049999999981,
+        "margin_r": 5.677302044737257,
+        "reason": null
+      },
+      "C2": {
+        "status": "PASS",
+        "pass": true,
+        "lhs": 25814.42,
+        "rhs": 25848.1,
+        "comparator": "<",
+        "reference_time": "2026-12-11 06:45:00",
+        "margin": 33.68000000000029,
+        "margin_r": 0.4621929463428127,
+        "reason": null
+      }
+    }
+  },
+  "context": {
+    "hour_of_day": 6,
+    "weekday": 4,
+    "symbol_class": "index",
+    "btm_score": 82.0,
+    "m15_trend_extent_atr": 0.31602105759410326,
+    "m15_trend_extent_r": 0.27597090709483824,
+    "m15_bars_since_new_extreme": 11,
+    "m15_kijun_flat_bars": 0,
+    "m15_range_hours": 5.25,
+    "m5_structure_against": true,
+    "signal_candle_size_atr": 0.8428214060271818,
+    "signal_candle_origin": true,
+    "m15_source": "native_m15",
+    "m15_bar_open": "2026-12-11 06:30:00",
+    "m15_trend_travel": 20.110000000000582,
+    "tk_gap": 21.55000000000291,
+    "tk_gap_r": 0.29573212570335133
+  },
+  "rollover": {
+    "status": "PASS",
+    "in_window": false,
+    "window": "23:30-00:30",
+    "as_of": "2026-12-11 06:50:00"
+  },
+  "path_major": {
+    "pass": false,
+    "obstacle_count": 2,
+    "nearest_obstacle_r": 0.05118704542335139,
+    "nearest_obstacle_time": "2026-12-11 05:50:00",
+    "nearest_obstacle_price": 25795.25,
+    "status": "FAIL"
+  },
+  "path_normal": {
+    "status": "NOT_CONFIGURED",
+    "pass": null
+  },
+  "chikou_free": {
+    "pass": false,
+    "clearance": -84.02000000000044,
+    "clearance_r": -1.1530122135309677,
+    "k": 5,
+    "status": "FAIL"
+  },
+  "spread": {
+    "price": 2.0,
+    "observed_at": "2026-12-11 06:50:00",
+    "source": "tester_replay",
+    "pct_of_risk": 2.7446136956223794
+  },
+  "opposite_m15": {
+    "status": "UNKNOWN",
+    "observed_at": null,
+    "source": null
+  }
+}

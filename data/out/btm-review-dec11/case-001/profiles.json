@@ -1,0 +1,56 @@
+{
+  "ALL_BTM": {
+    "status": "ACCEPTED",
+    "reason": "archived",
+    "cluster_leader_id": null,
+    "timing_reason": "readiness_unverified"
+  },
+  "CORE_4_ONLY": {
+    "status": "UNKNOWN",
+    "reason": "core_unknown",
+    "cluster_leader_id": null,
+    "timing_reason": "readiness_unverified"
+  },
+  "CORE_4_PLUS_BASE": {
+    "status": "UNKNOWN",
+    "reason": "unknown",
+    "cluster_leader_id": null,
+    "timing_reason": "readiness_unverified",
+    "cluster": {
+      "status": "UNKNOWN",
+      "group": "USDJPY.st",
+      "members": [
+        "USDJPY.st"
+      ],
+      "coverage_verified": false,
+      "observed_peer_ids": []
+    },
+    "rollover": {
+      "status": "UNKNOWN",
+      "in_window": null,
+      "window": "23:30-00:30",
+      "as_of": null
+    }
+  },
+  "CORE_4_PLUS_M15": {
+    "status": "UNKNOWN",
+    "reason": "unknown",
+    "cluster_leader_id": null,
+    "timing_reason": "readiness_unverified",
+    "cluster": {
+      "status": "UNKNOWN",
+      "group": "USDJPY.st",
+      "members": [
+        "USDJPY.st"
+      ],
+      "coverage_verified": false,
+      "observed_peer_ids": []
+    },
+    "rollover": {
+      "status": "UNKNOWN",
+      "in_window": null,
+      "window": "23:30-00:30",
+      "as_of": null
+    }
+  }
+}

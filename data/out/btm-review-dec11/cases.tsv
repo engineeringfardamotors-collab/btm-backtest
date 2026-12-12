@@ -1,0 +1,4 @@
+id	symbol	tf	direction	score	signal_bar_open	decision_time	core	base	plus_m15	mtf	summary
+ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00	USDJPY.st	M5	BUY	82.0	2026.12.11 05:25:00		UNKNOWN	UNKNOWN	UNKNOWN	UNKNOWN	object_dump | bar core FAIL C2,C3 | decision UNKNOWN | BASE unknown
+ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00	US100.st	M5	SELL	82.0	2026.12.11 06:45:00	2026.12.11 06:50:00	FAIL	FAIL	FAIL	PASS	legacy_harvest | bar core FAIL C1,C2,C3,C4 | decision READY | BASE core_fail | REF=entry marker; original arrow/endpoints unknown
+ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00	US100.st	M5	SELL	90.0	2026.12.11 10:55:00	2026.12.11 11:00:00	PASS	UNKNOWN	UNKNOWN	PASS	legacy_harvest | bar core PASS  | decision READY | BASE cluster_coverage_incomplete | REF=entry marker; original arrow/endpoints unknown

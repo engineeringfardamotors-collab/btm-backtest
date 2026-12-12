@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Tool state and caches (machine-local)
+.mimosa/
+graphify-out/
+queue.lock
+*.tmp
+*.copying
+
+# Large generated bitmaps: rebuilt with `python -m btm.review.bundle`.
+data/out/**/*.bmp
+data/out/review-verification/
+data/out/review-smoke-v1/
+
+# Machine-local state and databases
+data/results.sqlite
+data/results.sqlite-*
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk

@@ -1,0 +1,2 @@
+strategy,mode,fold,note
+ALL,indicator,INSUFFICIENT_DATA,no walk-forward fold has a test window; 12 accepted trade(s) across 12 strategies

@@ -1,0 +1,50 @@
+# Golden cases from manual review (Section 13). Values read by eye from screenshots:
+# sanity checks with tolerances only, never hard-coded into the engine. Server time, 2026.
+cases:
+  C10:
+    symbol: US100.st
+    direction: SELL
+    arrow_time: "2026-12-11 10:55"
+    score: 90
+    entry: 25681.73
+    sl: 25778.0
+    expect:
+      tenkan: 25698.960
+      kijun: 25727.965
+      span_a_cur: 25790.925
+      span_b_cur: 25806.040
+      chikou_ref_time: "2026-12-11 08:45"
+      gate_status: ACCEPTED
+      tolerance: 0.01
+  C11:
+    symbol: DowJones.st
+    direction: SELL
+    arrow_time: "2026-12-11 11:30"
+    score: 85
+    entry: 48863.80
+    sl: 48941.5
+    expect:
+      status: FILTERED_CLUSTER
+      cluster_leader: C10
+  C12:
+    symbol: CHFJPY.st
+    direction: SELL
+    arrow_time: "2026-12-10 23:50"
+    label_time: "2026-12-11 00:00"
+    score: 90
+    entry: 186.685
+    sl: 186.825
+    tps: [186.545, 186.405]
+    expect:
+      status: FILTERED_ROLLOVER
+  C13:
+    symbol: USDJPY.st
+    direction: BUY
+    arrow_time: "2026-12-11 05:25"
+    score: 82
+    entry: 161.589
+    sl: 161.512
+    tps: [161.666]
+    expect:
+      gate_status: REJECTED_ICHIMOKU
+      failed_includes: [C2, C3]

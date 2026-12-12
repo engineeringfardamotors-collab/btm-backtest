@@ -1,0 +1,11 @@
+symbol,digits,point,tick_size,tick_value,contract_size,currency_base,currency_profit,path
+EURUSD.st,5,1e-05,1e-05,1.0,100000.0,EUR,USD,StandardForex\Majors\EURUSD.st
+GBPUSD.st,5,1e-05,1e-05,1.0,100000.0,GBP,USD,StandardForex\Majors\GBPUSD.st
+USDJPY.st,3,0.001,0.001,0.6196401130223567,100000.0,USD,JPY,StandardForex\Majors\USDJPY.st
+USDCHF.st,5,1e-05,1e-05,1.158936559812716,100000.0,USD,CHF,StandardForex\Majors\USDCHF.st
+USDCAD.st,5,1e-05,1e-05,0.6952265743405777,100000.0,USD,CAD,StandardForex\Majors\USDCAD.st
+AUDUSD.st,5,1e-05,1e-05,1.0,100000.0,AUD,USD,StandardForex\Majors\AUDUSD.st
+NZDUSD.st,5,1e-05,1e-05,1.0,100000.0,NZD,USD,StandardForex\Majors\NZDUSD.st
+XAUUSD.st,2,0.01,0.01,1.0,100.0,XAU,USD,StandardMetals\XAUUSD.st
+WTISPOT.st,3,0.001,0.001,1.0,100.0,USD,USD,StandardEnergies\WTISPOT.st
+BRENTSPOT.st,3,0.001,0.001,1.0,100.0,USD,USD,StandardEnergies\BRENTSPOT.st

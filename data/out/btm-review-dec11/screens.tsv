@@ -1,0 +1,31 @@
+id	view	mode	policy	file
+ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00	signal			case-001/signal.bmp
+ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00	decision			case-001/decision.bmp
+ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00	outcome	chart	BASE	case-001/outcome-chart-BASE.bmp
+ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00	outcome	chart	BASE_RO_CLOSE	case-001/outcome-chart-BASE_RO_CLOSE.bmp
+ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00	outcome	chart	BASE_RO_BE	case-001/outcome-chart-BASE_RO_BE.bmp
+ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00	outcome	chart	CORE	case-001/outcome-chart-CORE.bmp
+ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00	outcome	execution_simulated	BASE	case-001/outcome-execution_simulated-BASE.bmp
+ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00	outcome	execution_simulated	BASE_RO_CLOSE	case-001/outcome-execution_simulated-BASE_RO_CLOSE.bmp
+ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00	outcome	execution_simulated	BASE_RO_BE	case-001/outcome-execution_simulated-BASE_RO_BE.bmp
+ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00	outcome	execution_simulated	CORE	case-001/outcome-execution_simulated-CORE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00	signal			case-002/signal.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00	decision			case-002/decision.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00	outcome	chart	BASE	case-002/outcome-chart-BASE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00	outcome	chart	BASE_RO_CLOSE	case-002/outcome-chart-BASE_RO_CLOSE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00	outcome	chart	BASE_RO_BE	case-002/outcome-chart-BASE_RO_BE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00	outcome	chart	CORE	case-002/outcome-chart-CORE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00	outcome	execution_simulated	BASE	case-002/outcome-execution_simulated-BASE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00	outcome	execution_simulated	BASE_RO_CLOSE	case-002/outcome-execution_simulated-BASE_RO_CLOSE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00	outcome	execution_simulated	BASE_RO_BE	case-002/outcome-execution_simulated-BASE_RO_BE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00	outcome	execution_simulated	CORE	case-002/outcome-execution_simulated-CORE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00	signal			case-003/signal.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00	decision			case-003/decision.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00	outcome	chart	BASE	case-003/outcome-chart-BASE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00	outcome	chart	BASE_RO_CLOSE	case-003/outcome-chart-BASE_RO_CLOSE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00	outcome	chart	BASE_RO_BE	case-003/outcome-chart-BASE_RO_BE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00	outcome	chart	CORE	case-003/outcome-chart-CORE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00	outcome	execution_simulated	BASE	case-003/outcome-execution_simulated-BASE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00	outcome	execution_simulated	BASE_RO_CLOSE	case-003/outcome-execution_simulated-BASE_RO_CLOSE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00	outcome	execution_simulated	BASE_RO_BE	case-003/outcome-execution_simulated-BASE_RO_BE.bmp
+ePlanet-MT5|US100.st|M5|2026-12-11%2010%3A55%3A00	outcome	execution_simulated	CORE	case-003/outcome-execution_simulated-CORE.bmp

@@ -1,0 +1,94 @@
+import json
+from contextlib import nullcontext
+from types import SimpleNamespace
+
+import pytest
+
+from btm import harvest_batch as hb
+
+
+@pytest.fixture
+def capture(tmp_path, monkeypatch):
+    # Bar tick_volume counts bid changes only; the broker history counts bid and ask changes.
+    monkeypatch.setattr(hb, 'broker_tick_count', lambda symbol, first, last: 5)
+    symbol, tag, run_id = 'EURUSD.st', 'unique', 'test-run'
+    day = '2026-12-11 00:00:00'
+    job = dict(symbol=symbol, tf='M5', replay_start=day, tester_end='2026-12-12 00:00:00',
+               status='running', attempts=[{'tag': tag, 'log_offsets': {}}])
+    batch = dict(server=hb.SERVER, start=day, until=job['tester_end'], pilot=False,
+                 prices=str(tmp_path), common=str(tmp_path), terminal=str(tmp_path/'terminal64.exe'),
+                 data=str(tmp_path), jobs=[job])
+    (tmp_path/tag).mkdir()
+    logs = tmp_path/'Tester'/'logs'; logs.mkdir(parents=True)
+    (logs/'20261212.log').write_text('Tester EURUSD.st,M5 (ePlanet-MT5): visual testing of '
+        'Experts\\btm\\SignalHarvesterArchive.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00\n', encoding='utf-16')
+    (tmp_path/f'{symbol}_M1.csv').write_text('time,tick_volume\n2026.12.11 09:00,3\n2026.12.11 09:01,2\n')
+    base = dict(symbol=symbol, tf='M5', server=hb.SERVER, run_id=run_id, schema_version=1, source='tester_replay')
+    health = dict(kind='coverage', ticks=5, observed_start='2026.12.11 09:00:02', observed_end='2026.12.11 09:01:45',
+                  observed_at='2026.12.11 09:01:45', calculation_ok=True, panel_seen=True, panel_present=True,
+                  max_bars_calculated=1500, calculation_failures=0, write_errors=0, gap_count=0)
+    events = [dict(base, kind='coverage', event='start', ticks=0),
+              dict(base, kind='frame', revision=1, observed_at=health['observed_start'], spread=.00002, objects=[]),
+              dict(base, **health, event='status'), dict(base, **health, event='end')]
+    journal = tmp_path/f'observations_{symbol}_M5_{tag}_{run_id}.jsonl'
+    journal.write_text(''.join(json.dumps(e)+'\n' for e in events))
+    return batch, job, journal, events
+
+
+def test_closed_healthy_zero_and_repeat_export(tmp_path, capture):
+    batch, job, journal, _ = capture
+    hb.finish(tmp_path, batch, job)
+    assert job['status'] == 'complete'
+    assert job['attempts'][0]['summary']['anchors'] == 0
+    assert (tmp_path/'unique'/journal.name).read_bytes() == journal.read_bytes()
+    hb.exports(tmp_path, batch)
+    assert hb.read(tmp_path/'signals.json') == []
+
+
+@pytest.mark.parametrize('problem', ['early_end', 'missing_end', 'no_panel', 'no_frames', 'wrong_count',
+                                    'unavailable_history', 'wrong_tag'])
+def test_suspicious_or_mismatched_job_pauses(tmp_path, capture, problem, monkeypatch):
+    batch, job, journal, events = capture
+    if problem == 'early_end':
+        for e in events[-2:]:
+            e.update(observed_at='2026.12.11 09:00:59', observed_end='2026.12.11 09:00:59')
+    elif problem == 'missing_end':
+        events.pop()
+    elif problem == 'no_panel':
+        events[-2]['panel_present'] = False
+    elif problem == 'no_frames':
+        events.pop(1)
+    elif problem == 'wrong_count':
+        events[-1]['ticks'] = 6
+    elif problem == 'unavailable_history':
+        monkeypatch.setattr(hb, 'broker_tick_count', lambda symbol, first, last: None)
+    elif problem == 'wrong_tag':
+        journal = journal.rename(tmp_path / journal.name.replace('_unique_', '_replay_'))
+    journal.write_text(''.join(json.dumps(e)+'\n' for e in events))
+    hb.finish(tmp_path, batch, job)
+    assert job['status'] == 'review'
+    assert hb.read(tmp_path/'signals.json') == []
+
+
+def test_saved_launch_is_reconciled_without_replay(tmp_path, capture, monkeypatch):
+    if hb.os.name != 'nt':
+        pytest.skip('Windows runner')
+    batch, _, _, _ = capture
+    hb.save(tmp_path/'queue.json', batch)
+    monkeypatch.setattr(hb, 'queue_lock', lambda *args: nullcontext())
+    monkeypatch.setattr(hb, 'verify_install', lambda batch: None)
+    monkeypatch.setattr(hb, 'terminal_pids', lambda terminal: [])
+    monkeypatch.setattr(hb.subprocess, 'Popen', lambda *a, **kw: pytest.fail('duplicate launch'))
+    args = SimpleNamespace(batch=tmp_path, retry=False)
+    hb.run(args)
+    hb.run(args)
+    job = hb.read(tmp_path/'queue.json')['jobs'][0]
+    assert job['status'] == 'complete' and len(job['attempts']) == 1
+
+
+def test_ini_uses_visual_archive_and_real_ticks(capture):
+    batch, job, _, _ = capture
+    ini = hb.tester_ini(batch, job, 'tag123').splitlines()
+    for setting in ('Expert=btm\\SignalHarvesterArchive.ex5', 'Model=4', 'Visual=1', 'UseLocal=1',
+                    'UseRemote=0', 'UseCloud=0', 'Optimization=0', 'Period=M5', 'InpFileTag=tag123'):
+        assert setting in ini

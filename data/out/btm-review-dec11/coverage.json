@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "archive": [
+    {
+      "path": "C:\\Users\\Ehsan\\.zcode\\workspace\\draft-8b886d42-9661-4e42-a77d-b20705802a09\\btm-backtest\\data\\raw\\harvest_US100.st_M5_check1_unique.csv",
+      "data_quality": "unknown",
+      "status": "unknown",
+      "requested_start": null,
+      "requested_end": null,
+      "observed_start": null,
+      "observed_end": null
+    },
+    {
+      "path": "C:\\Users\\Ehsan\\.zcode\\workspace\\draft-8b886d42-9661-4e42-a77d-b20705802a09\\btm-backtest\\reference\\review_inputs\\objects_USDJPY.st_M5.csv",
+      "data_quality": "unknown",
+      "status": "unknown",
+      "requested_start": null,
+      "requested_end": null,
+      "observed_start": null,
+      "observed_end": null
+    }
+  ],
+  "certified_intervals": {},
+  "imported": 18,
+  "selected": 3,
+  "market": {
+    "US100.st": {
+      "M5": [
+        "2026-11-19 20:30:00",
+        "2026-12-11 13:30:00"
+      ],
+      "M15": [
+        "2026-11-19 20:30:00",
+        "2026-12-11 13:30:00"
+      ],
+      "M1": [
+        "2026-11-19 20:30:00",
+        "2026-12-11 12:52:00"
+      ]
+    },
+    "USDJPY.st": {
+      "M5": [
+        "2026-11-19 20:30:00",
+        "2026-12-11 13:30:00"
+      ],
+      "M15": [
+        "2026-11-19 20:30:00",
+        "2026-12-11 13:30:00"
+      ],
+      "M1": [
+        "2026-11-19 20:30:00",
+        "2026-12-11 13:33:00"
+      ]
+    }
+  }
+}

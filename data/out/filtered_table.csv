@@ -1,0 +1,4 @@
+id,symbol,direction,signal_time,status,gate_failed,rollover_window,cluster_id,cluster_leader_id,would_have_base_r
+C12,CHFJPY.st,SELL,2026-12-11 00:05:00,REJECTED_ICHIMOKU,C3,23:30-00:30,,,-1.0
+C13,USDJPY.st,BUY,2026-12-11 05:25:00,REJECTED_ICHIMOKU,"C2,C3",23:30-00:30,,,-1.0
+C11,DowJones.st,SELL,2026-12-11 11:30:00,FILTERED_CLUSTER,,23:30-00:30,CL00001,C10,-1.0

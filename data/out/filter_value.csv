@@ -1,0 +1,4 @@
+status,count,sum,mean
+ACCEPTED,1,-1.0,-1.0
+FILTERED_CLUSTER,1,-1.0,-1.0
+REJECTED_ICHIMOKU,2,-2.0,-1.0

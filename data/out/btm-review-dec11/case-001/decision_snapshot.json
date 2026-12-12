@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "case_id": "ePlanet-MT5|USDJPY.st|M5|2026-12-11%2005%3A25%3A00",
+  "symbol": "USDJPY.st",
+  "tf": "M5",
+  "at": "decision",
+  "as_of": null,
+  "signal_bar_open": "2026-12-11 05:25:00",
+  "label_time": null,
+  "first_seen_time": null,
+  "ready_time": null,
+  "decision_time": null,
+  "bar_open": null,
+  "direction": null,
+  "score": null,
+  "source": "retrospective_chart",
+  "evidence_kind": "object_dump",
+  "execution_status": "UNKNOWN",
+  "timing_reason": "readiness_unverified",
+  "levels": {
+    "entry": null,
+    "sl": null,
+    "tps": {},
+    "lines": [],
+    "observed_at": null,
+    "risk": null,
+    "risk_reason": "missing_observed_levels_or_direction"
+  },
+  "indicators": {},
+  "conditions": {
+    "C1": {
+      "status": "UNKNOWN",
+      "pass": null,
+      "lhs": null,
+      "rhs": null,
+      "comparator": null,
+      "reference_time": null,
+      "margin": null,
+      "margin_r": null,
+      "reason": "missing_bar_or_direction"
+    },
+    "C2": {
+      "status": "UNKNOWN",
+      "pass": null,
+      "lhs": null,
+      "rhs": null,
+      "comparator": null,
+      "reference_time": null,
+      "margin": null,
+      "margin_r": null,
+      "reason": "missing_bar_or_direction"
+    },
+    "C3": {
+      "status": "UNKNOWN",
+      "pass": null,
+      "lhs": null,
+      "rhs": null,
+      "comparator": null,
+      "reference_time": null,
+      "margin": null,
+      "margin_r": null,
+      "reason": "missing_bar_or_direction"
+    },
+    "C4": {
+      "status": "UNKNOWN",
+      "pass": null,
+      "lhs": null,
+      "rhs": null,
+      "comparator": null,
+      "reference_time": null,
+      "margin": null,
+      "margin_r": null,
+      "reason": "missing_bar_or_direction"
+    }
+  },
+  "core_status": "UNKNOWN",
+  "mtf": {
+    "last_closed": {
+      "bar_time": null,
+      "source": null,
+      "status": "UNKNOWN",
+      "C1": {
+        "status": "UNKNOWN",
+        "pass": null,
+        "lhs": null,
+        "rhs": null,
+        "comparator": null,
+        "reference_time": null,
+        "margin": null,
+        "margin_r": null,
+        "reason": "missing_bar"
+      },
+      "C2": {
+        "status": "UNKNOWN",
+        "pass": null,
+        "lhs": null,
+        "rhs": null,
+        "comparator": null,
+        "reference_time": null,
+        "margin": null,
+        "margin_r": null,
+        "reason": "missing_bar"
+      }
+    },
+    "forming": {
+      "bar_time": null,
+      "source": null,
+      "status": "UNKNOWN",
+      "C1": {
+        "status": "UNKNOWN",
+        "pass": null,
+        "lhs": null,
+        "rhs": null,
+        "comparator": null,
+        "reference_time": null,
+        "margin": null,
+        "margin_r": null,
+        "reason": "missing_bar"
+      },
+      "C2": {
+        "status": "UNKNOWN",
+        "pass": null,
+        "lhs": null,
+        "rhs": null,
+        "comparator": null,
+        "reference_time": null,
+        "margin": null,
+        "margin_r": null,
+        "reason": "missing_bar"
+      }
+    }
+  },
+  "context": {
+    "status": "UNKNOWN",
+    "m15_source": null
+  },
+  "rollover": {
+    "status": "UNKNOWN",
+    "in_window": null,
+    "window": "23:30-00:30",
+    "as_of": null
+  },
+  "path_major": {
+    "status": "UNKNOWN",
+    "reason": "missing_observed_levels_or_invalid_risk",
+    "pass": null
+  },
+  "path_normal": {
+    "status": "NOT_CONFIGURED",
+    "pass": null
+  },
+  "chikou_free": {
+    "status": "UNKNOWN",
+    "reason": "insufficient_history",
+    "pass": null
+  },
+  "spread": {
+    "price": null,
+    "observed_at": null,
+    "source": null,
+    "pct_of_risk": null
+  },
+  "opposite_m15": {
+    "status": "UNKNOWN",
+    "observed_at": null,
+    "source": null
+  }
+}

@@ -1,0 +1,2 @@
+symbol,tf,status,tag,run_id,observed_start,observed_end,ticks,broker_ticks,gaps,calculation_failures,write_errors,anchors,ready,incomplete,issues
+EURUSD.st,M5,complete,btm-4c6237e2ba0144a59081f5bc337c1111,12345_2061574500_217,2026-12-11 00:00:00,2026-12-11 23:58:54,116186,116186,0,0,0,8,8,0,

@@ -1,0 +1,20 @@
+# Per-symbol settings. Use the broker's exact names (with .st suffix).
+defaults:
+  rollover_window: ["23:30", "00:30"]
+  symbol_class: fx
+
+symbols:
+  US100.st:    {symbol_class: index}
+  DowJones.st: {symbol_class: index}
+  US500.st:    {symbol_class: index}
+  XAUUSD.st:   {symbol_class: metal}
+  NATGAS.st:   {symbol_class: energy}   # OPEN QUESTION: session break times
+  WTISPOT.st:  {symbol_class: energy}
+
+correlation_groups:
+  US_INDICES: [US100.st, DowJones.st, US500.st]
+  ENERGY:     [WTISPOT.st, NATGAS.st]
+
+# Optional per-symbol rollover windows, e.g. NATGAS.st: ["23:00", "01:05"].
+# Windows found in the SessionExporter CSV are used when no override exists.
+rollover_overrides: {}

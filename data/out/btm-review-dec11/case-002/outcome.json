@@ -1,0 +1,1421 @@
+{
+  "schema_version": 1,
+  "case_id": "ePlanet-MT5|US100.st|M5|2026-12-11%2006%3A45%3A00",
+  "events": {
+    "A2": {
+      "time": "2026-12-11 07:15:00",
+      "bar_open": "2026-12-11 07:10:00",
+      "phase": "A",
+      "bar_index": 5,
+      "price": 25803.84,
+      "r_at_close": -0.06669411280363181,
+      "before_sl": true
+    },
+    "A4": {
+      "time": "2026-12-11 08:05:00",
+      "bar_open": "2026-12-11 08:00:00",
+      "phase": "A",
+      "bar_index": 15,
+      "price": 25777.86,
+      "r_at_close": 0.2898312062577093,
+      "before_sl": true
+    },
+    "first_adverse_kijun_close_since_entry": {
+      "time": "2026-12-11 08:45:00",
+      "bar_open": "2026-12-11 08:40:00",
+      "phase": "A",
+      "bar_index": 23,
+      "price": 25823.12,
+      "r_at_close": -0.33127487306161324,
+      "before_sl": true
+    },
+    "A3": {
+      "time": "2026-12-11 08:45:00",
+      "bar_open": "2026-12-11 08:40:00",
+      "phase": "A",
+      "bar_index": 23,
+      "price": 25823.12,
+      "r_at_close": -0.33127487306161324,
+      "before_sl": true
+    },
+    "TK": {
+      "time": "2026-12-11 09:15:00",
+      "bar_open": "2026-12-11 09:10:00",
+      "phase": "A",
+      "bar_index": 29,
+      "price": 25756.73,
+      "r_at_close": 0.5797996432002277,
+      "before_sl": true,
+      "cloud_location": "SIGNAL_SIDE"
+    },
+    "B5": {
+      "time": "2026-12-11 10:35:00",
+      "bar_open": "2026-12-11 10:30:00",
+      "phase": "B",
+      "bar_index": 45,
+      "price": 25738.36,
+      "r_at_close": 0.8318924111431293,
+      "before_sl": true
+    },
+    "first_adverse_kijun_close_after_TP1": {
+      "time": "2026-12-11 10:35:00",
+      "bar_open": "2026-12-11 10:30:00",
+      "phase": "B",
+      "bar_index": 45,
+      "price": 25738.36,
+      "r_at_close": 0.8318924111431293,
+      "before_sl": true
+    },
+    "B4": {
+      "time": "2026-12-11 10:55:00",
+      "bar_open": "2026-12-11 10:50:00",
+      "phase": "B",
+      "bar_index": 49,
+      "price": 25723.97,
+      "r_at_close": 1.0293673665431515,
+      "before_sl": true
+    },
+    "B6": {
+      "time": "2026-12-11 11:15:00",
+      "bar_open": "2026-12-11 11:10:00",
+      "phase": "B",
+      "bar_index": 53,
+      "price": 25691.6,
+      "r_at_close": 1.4735830931796696,
+      "before_sl": true
+    },
+    "B3": {
+      "time": "2026-12-11 12:15:00",
+      "bar_open": "2026-12-11 12:10:00",
+      "phase": "B",
+      "bar_index": 65,
+      "price": 25956.59,
+      "r_at_close": -2.162892822835224,
+      "before_sl": false
+    },
+    "_baseline_sl_time": "2026-12-11 11:50:00",
+    "_tp1_time": "2026-12-11 09:45:00"
+  },
+  "market_path": {
+    "touches": [
+      {
+        "role": "TP1",
+        "time": "2026-12-11 09:48:00",
+        "price": 25726.11,
+        "precision": "M1",
+        "sl_order": "before_sl",
+        "before_sl": true
+      },
+      {
+        "role": "TP2",
+        "time": "2026-12-11 10:19:00",
+        "price": 25653.24,
+        "precision": "M1",
+        "sl_order": "before_sl",
+        "before_sl": true
+      },
+      {
+        "role": "SL",
+        "time": "2026-12-11 11:53:00",
+        "price": 25871.85,
+        "precision": "M1",
+        "sl_order": "baseline_sl",
+        "before_sl": null
+      }
+    ],
+    "status": "INCOMPLETE",
+    "basis": "retrospective_bid",
+    "level_source": "initial_ready",
+    "levels_observed_at": "2026-12-11 06:50:00",
+    "entry": 25798.98,
+    "sl": 25871.85,
+    "tps": {
+      "1": 25726.11,
+      "2": 25653.24,
+      "3": 25580.37,
+      "4": 25507.5,
+      "5": 25434.63,
+      "6": 25361.76,
+      "7": 25288.89,
+      "8": 25216.02,
+      "9": 25143.15,
+      "10": 25070.28
+    }
+  },
+  "excursions": {
+    "mfe_r": 2.4447646493756046,
+    "mae_r": -1.0,
+    "horizon": "chart_BASE",
+    "status": "CLOSED"
+  },
+  "coverage": {
+    "status": "INCOMPLETE",
+    "reason": "end_of_data",
+    "start": "2026-12-11 06:50:00",
+    "end": "2026-12-11 13:35:00",
+    "observed_bars": 81,
+    "requested_bars": 576,
+    "resolution_bars": {
+      "tick": 0,
+      "M1": 72,
+      "M5": 9
+    },
+    "fallback_bars": {
+      "incomplete_ticks": 0,
+      "incomplete_m1": 9
+    }
+  },
+  "policies": {
+    "chart": {
+      "BASE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 11:53:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.4447646493756046,
+        "mae_r": -1.0,
+        "partials": [
+          [
+            "2026-12-11 11:53:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "BASE_RO_CLOSE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 11:53:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.4447646493756046,
+        "mae_r": -1.0,
+        "partials": [
+          [
+            "2026-12-11 11:53:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "BASE_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 11:53:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.4447646493756046,
+        "mae_r": -1.0,
+        "partials": [
+          [
+            "2026-12-11 11:53:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "CORE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 08:45:00",
+        "exit_price": 25823.12,
+        "exit_reason": "A3",
+        "result_r": -0.33127487306161324,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 0.8232468780019048,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 08:45:00",
+            1.0,
+            25823.12,
+            "A3"
+          ]
+        ],
+        "log": [],
+        "tp_times": {},
+        "exit_time_precision": "close",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "FULL": {
+        "status": "UNAVAILABLE",
+        "reason": "unconfigured_B3",
+        "hypothetical": true,
+        "entry_time": null,
+        "entry_price": null,
+        "exit_time": null,
+        "exit_price": null,
+        "exit_reason": null,
+        "result_r": null,
+        "remaining": null,
+        "ambiguous": null,
+        "result_r_bounds": null,
+        "mfe_r": null,
+        "mae_r": null
+      },
+      "TK_ONLY": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 09:15:00",
+        "exit_price": 25756.73,
+        "exit_reason": "TK",
+        "result_r": 0.5797996432002277,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 0.8232468780019048,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 09:15:00",
+            1.0,
+            25756.73,
+            "TK"
+          ]
+        ],
+        "log": [],
+        "tp_times": {},
+        "exit_time_precision": "close",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP1_FULL": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 09:48:00",
+        "exit_price": 25726.11,
+        "exit_reason": "TP1",
+        "result_r": 1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 1.0,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 09:48:00",
+            1.0,
+            25726.11,
+            "TP1"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP2_FULL": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 10:19:00",
+        "exit_price": 25653.24,
+        "exit_reason": "TP2",
+        "result_r": 2.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.0,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 10:19:00",
+            1.0,
+            25653.24,
+            "TP2"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP3_FULL": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 11:53:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.4447646493756046,
+        "mae_r": -1.0,
+        "partials": [
+          [
+            "2026-12-11 11:53:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP1_FULL_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 09:48:00",
+        "exit_price": 25726.11,
+        "exit_reason": "TP1",
+        "result_r": 1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 1.0,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 09:48:00",
+            1.0,
+            25726.11,
+            "TP1"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP2_FULL_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 10:19:00",
+        "exit_price": 25653.24,
+        "exit_reason": "TP2",
+        "result_r": 2.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.0,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 10:19:00",
+            1.0,
+            25653.24,
+            "TP2"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP3_FULL_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 11:53:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.4447646493756046,
+        "mae_r": -1.0,
+        "partials": [
+          [
+            "2026-12-11 11:53:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      }
+    },
+    "indicator": {
+      "BASE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 11:53:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.4447646493756046,
+        "mae_r": -1.0,
+        "partials": [
+          [
+            "2026-12-11 11:53:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "BASE_RO_CLOSE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 11:53:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.4447646493756046,
+        "mae_r": -1.0,
+        "partials": [
+          [
+            "2026-12-11 11:53:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "BASE_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 11:53:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.4447646493756046,
+        "mae_r": -1.0,
+        "partials": [
+          [
+            "2026-12-11 11:53:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "CORE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 08:45:00",
+        "exit_price": 25823.12,
+        "exit_reason": "A3",
+        "result_r": -0.33127487306161324,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 0.8232468780019048,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 08:45:00",
+            1.0,
+            25823.12,
+            "A3"
+          ]
+        ],
+        "log": [],
+        "tp_times": {},
+        "exit_time_precision": "close",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "FULL": {
+        "status": "UNAVAILABLE",
+        "reason": "unconfigured_B3",
+        "hypothetical": true,
+        "entry_time": null,
+        "entry_price": null,
+        "exit_time": null,
+        "exit_price": null,
+        "exit_reason": null,
+        "result_r": null,
+        "remaining": null,
+        "ambiguous": null,
+        "result_r_bounds": null,
+        "mfe_r": null,
+        "mae_r": null
+      },
+      "TK_ONLY": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 09:15:00",
+        "exit_price": 25756.73,
+        "exit_reason": "TK",
+        "result_r": 0.5797996432002277,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 0.8232468780019048,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 09:15:00",
+            1.0,
+            25756.73,
+            "TK"
+          ]
+        ],
+        "log": [],
+        "tp_times": {},
+        "exit_time_precision": "close",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP1_FULL": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 09:48:00",
+        "exit_price": 25726.11,
+        "exit_reason": "TP1",
+        "result_r": 1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 1.0,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 09:48:00",
+            1.0,
+            25726.11,
+            "TP1"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP2_FULL": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 10:19:00",
+        "exit_price": 25653.24,
+        "exit_reason": "TP2",
+        "result_r": 2.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.0,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 10:19:00",
+            1.0,
+            25653.24,
+            "TP2"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP3_FULL": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 11:53:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.4447646493756046,
+        "mae_r": -1.0,
+        "partials": [
+          [
+            "2026-12-11 11:53:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP1_FULL_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 09:48:00",
+        "exit_price": 25726.11,
+        "exit_reason": "TP1",
+        "result_r": 1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 1.0,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 09:48:00",
+            1.0,
+            25726.11,
+            "TP1"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP2_FULL_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 10:19:00",
+        "exit_price": 25653.24,
+        "exit_reason": "TP2",
+        "result_r": 2.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.0,
+        "mae_r": -0.6515712913407469,
+        "partials": [
+          [
+            "2026-12-11 10:19:00",
+            1.0,
+            25653.24,
+            "TP2"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      },
+      "TP3_FULL_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": true,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25798.98,
+        "exit_time": "2026-12-11 11:53:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -1.0,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.4447646493756046,
+        "mae_r": -1.0,
+        "partials": [
+          [
+            "2026-12-11 11:53:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "chart_level"
+      }
+    },
+    "execution_simulated": {
+      "BASE": {
+        "status": "CLOSED",
+        "hypothetical": false,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25799.1,
+        "exit_time": "2026-12-11 11:52:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -0.9983532317826406,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.41896528063674,
+        "mae_r": -0.9983532317826406,
+        "partials": [
+          [
+            "2026-12-11 11:52:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "M1",
+        "entry_spread": 2.0,
+        "entry_spread_source": "decision_observation",
+        "counterfactual": true
+      },
+      "BASE_RO_CLOSE": {
+        "status": "CLOSED",
+        "hypothetical": false,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25799.1,
+        "exit_time": "2026-12-11 11:52:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -0.9983532317826406,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.41896528063674,
+        "mae_r": -0.9983532317826406,
+        "partials": [
+          [
+            "2026-12-11 11:52:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "M1",
+        "entry_spread": 2.0,
+        "entry_spread_source": "decision_observation",
+        "counterfactual": true
+      },
+      "BASE_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": false,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25799.1,
+        "exit_time": "2026-12-11 11:52:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -0.9983532317826406,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.41896528063674,
+        "mae_r": -0.9983532317826406,
+        "partials": [
+          [
+            "2026-12-11 11:52:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "M1",
+        "entry_spread": 2.0,
+        "entry_spread_source": "decision_observation",
+        "counterfactual": true
+      },
+      "CORE": {
+        "status": "CLOSED",
+        "hypothetical": false,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25799.1,
+        "exit_time": "2026-12-11 08:45:00",
+        "exit_price": 25825.12,
+        "exit_reason": "A3",
+        "result_r": -0.3570742418004776,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 0.7974475092630404,
+        "mae_r": -0.6773706600796112,
+        "partials": [
+          [
+            "2026-12-11 08:45:00",
+            1.0,
+            25825.12,
+            "A3"
+          ]
+        ],
+        "log": [],
+        "tp_times": {},
+        "exit_time_precision": "close",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "M1",
+        "entry_spread": 2.0,
+        "entry_spread_source": "decision_observation",
+        "counterfactual": true
+      },
+      "FULL": {
+        "status": "UNAVAILABLE",
+        "reason": "unconfigured_B3",
+        "hypothetical": false,
+        "entry_time": null,
+        "entry_price": null,
+        "exit_time": null,
+        "exit_price": null,
+        "exit_reason": null,
+        "result_r": null,
+        "remaining": null,
+        "ambiguous": null,
+        "result_r_bounds": null,
+        "mfe_r": null,
+        "mae_r": null
+      },
+      "TK_ONLY": {
+        "status": "CLOSED",
+        "hypothetical": false,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25799.1,
+        "exit_time": "2026-12-11 09:15:00",
+        "exit_price": 25758.73,
+        "exit_reason": "TK",
+        "result_r": 0.5540002744613634,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 0.7974475092630404,
+        "mae_r": -0.6773706600796112,
+        "partials": [
+          [
+            "2026-12-11 09:15:00",
+            1.0,
+            25758.73,
+            "TK"
+          ]
+        ],
+        "log": [],
+        "tp_times": {},
+        "exit_time_precision": "close",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "M1",
+        "entry_spread": 2.0,
+        "entry_spread_source": "decision_observation",
+        "counterfactual": true
+      },
+      "TP1_FULL": {
+        "status": "CLOSED",
+        "hypothetical": false,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25799.1,
+        "exit_time": "2026-12-11 09:48:00",
+        "exit_price": 25726.11,
+        "exit_reason": "TP1",
+        "result_r": 1.0016467682173595,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 1.0016467682173595,
+        "mae_r": -0.6773706600796112,
+        "partials": [
+          [
+            "2026-12-11 09:48:00",
+            1.0,
+            25726.11,
+            "TP1"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "M1",
+        "entry_spread": 2.0,
+        "entry_spread_source": "decision_observation",
+        "counterfactual": true
+      },
+      "TP2_FULL": {
+        "status": "CLOSED",
+        "hypothetical": false,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25799.1,
+        "exit_time": "2026-12-11 10:19:00",
+        "exit_price": 25653.24,
+        "exit_reason": "TP2",
+        "result_r": 2.0016467682173595,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.0016467682173595,
+        "mae_r": -0.6773706600796112,
+        "partials": [
+          [
+            "2026-12-11 10:19:00",
+            1.0,
+            25653.24,
+            "TP2"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "M1",
+        "entry_spread": 2.0,
+        "entry_spread_source": "decision_observation",
+        "counterfactual": true
+      },
+      "TP3_FULL": {
+        "status": "CLOSED",
+        "hypothetical": false,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25799.1,
+        "exit_time": "2026-12-11 11:52:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -0.9983532317826406,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.41896528063674,
+        "mae_r": -0.9983532317826406,
+        "partials": [
+          [
+            "2026-12-11 11:52:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "M1",
+        "entry_spread": 2.0,
+        "entry_spread_source": "decision_observation",
+        "counterfactual": true
+      },
+      "TP1_FULL_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": false,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25799.1,
+        "exit_time": "2026-12-11 09:48:00",
+        "exit_price": 25726.11,
+        "exit_reason": "TP1",
+        "result_r": 1.0016467682173595,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 1.0016467682173595,
+        "mae_r": -0.6773706600796112,
+        "partials": [
+          [
+            "2026-12-11 09:48:00",
+            1.0,
+            25726.11,
+            "TP1"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "M1",
+        "entry_spread": 2.0,
+        "entry_spread_source": "decision_observation",
+        "counterfactual": true
+      },
+      "TP2_FULL_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": false,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25799.1,
+        "exit_time": "2026-12-11 10:19:00",
+        "exit_price": 25653.24,
+        "exit_reason": "TP2",
+        "result_r": 2.0016467682173595,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.0016467682173595,
+        "mae_r": -0.6773706600796112,
+        "partials": [
+          [
+            "2026-12-11 10:19:00",
+            1.0,
+            25653.24,
+            "TP2"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "M1",
+        "entry_spread": 2.0,
+        "entry_spread_source": "decision_observation",
+        "counterfactual": true
+      },
+      "TP3_FULL_RO_BE": {
+        "status": "CLOSED",
+        "hypothetical": false,
+        "reason": null,
+        "entry_time": "2026-12-11 06:50:00",
+        "entry_price": 25799.1,
+        "exit_time": "2026-12-11 11:52:00",
+        "exit_price": 25871.85,
+        "exit_reason": "SL",
+        "result_r": -0.9983532317826406,
+        "remaining": 0.0,
+        "ambiguous": false,
+        "mfe_r": 2.41896528063674,
+        "mae_r": -0.9983532317826406,
+        "partials": [
+          [
+            "2026-12-11 11:52:00",
+            1.0,
+            25871.85,
+            "SL"
+          ]
+        ],
+        "log": [],
+        "tp_times": {
+          "1": "2026-12-11 09:48:00",
+          "2": "2026-12-11 10:19:00"
+        },
+        "exit_time_precision": "M1",
+        "result_r_bounds": null,
+        "r_reference": {
+          "entry": 25798.98,
+          "sl": 25871.85,
+          "risk_price": 72.86999999999898
+        },
+        "entry_source": "M1",
+        "entry_spread": 2.0,
+        "entry_spread_source": "decision_observation",
+        "counterfactual": true
+      }
+    }
+  }
+}
