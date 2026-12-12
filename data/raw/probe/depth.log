@@ -1,0 +1,32 @@
+SYMBOL DowJones.st | Dow Jones 30 Index | StandardIndices\DowJones.st | trade_mode 4 | visible True
+DowJones.st M1 NO DATA (-2, 'Terminal: Invalid params')
+DowJones.st M5 bars 38235 first 2026-06-01 01:05 last 2026-12-11 23:50
+DowJones.st M15 bars 12802 first 2026-06-01 01:00 last 2026-12-11 23:45
+   probe 2026-06-15 00:00-10:00 ticks 12689 
+   probe 2026-08-17 00:00-10:00 ticks 6951 
+   probe 2026-10-19 00:00-10:00 ticks 12452 
+   probe 2026-11-02 00:00-10:00 ticks 17888 
+EURUSD.st M1 NO DATA (-2, 'Terminal: Invalid params')
+EURUSD.st M5 bars 40313 first 2026-06-01 00:00 last 2026-12-11 23:55
+EURUSD.st M15 bars 13440 first 2026-06-01 00:00 last 2026-12-11 23:45
+   probe 2026-06-15 00:00-10:00 ticks 23379 
+   probe 2026-08-17 00:00-10:00 ticks 16263 
+   probe 2026-10-19 00:00-10:00 ticks 22459 
+   probe 2026-11-02 00:00-10:00 ticks 20660 
+GBPUSD.st M1 NO DATA (-2, 'Terminal: Invalid params')
+GBPUSD.st M5 bars 40319 first 2026-06-01 00:00 last 2026-12-11 23:55
+GBPUSD.st M15 bars 13440 first 2026-06-01 00:00 last 2026-12-11 23:45
+   probe 2026-06-15 00:00-10:00 ticks None (-1, 'Terminal: Call failed')
+   probe 2026-08-17 00:00-10:00 ticks None (-1, 'Terminal: Call failed')
+   probe 2026-10-19 00:00-10:00 ticks None (-1, 'Terminal: Call failed')
+   probe 2026-11-02 00:00-10:00 ticks None (-1, 'Terminal: Call failed')
+USDJPY.st M1 NO DATA (-2, 'Terminal: Invalid params')
+USDJPY.st M5 bars 40284 first 2026-06-01 00:05 last 2026-12-11 23:55
+USDJPY.st M15 bars 13440 first 2026-06-01 00:00 last 2026-12-11 23:45
+   probe 2026-06-15 00:00-10:00 ticks None (-1, 'Terminal: Call failed')
+   probe 2026-08-17 00:00-10:00 ticks None (-1, 'Terminal: Call failed')
+   probe 2026-10-19 00:00-10:00 ticks None (-1, 'Terminal: Call failed')
+   probe 2026-11-02 00:00-10:00 ticks None (-1, 'Terminal: Call failed')
+USDCHF.st M1 NO DATA (-2, 'Terminal: Invalid params')
+USDCHF.st M5 bars 40274 first 2026-06-01 00:00 last 2026-12-11 23:55
+USDCHF.st M15 bars 13435 first 2026-06-01 00:00 last 2026-12-11 23:45

@@ -1,0 +1,929 @@
+{
+  "version": 2,
+  "server": "ePlanet-MT5",
+  "terminal": "C:\\Program Files\\ePlanet MetaTrader 5 Terminal\\terminal64.exe",
+  "data": "C:\\Users\\Ehsan\\AppData\\Roaming\\MetaQuotes\\Terminal\\F768FD01673817E50AE451C8D34261DE",
+  "prices": "C:\\Users\\Ehsan\\.zcode\\workspace\\draft-8b886d42-9661-4e42-a77d-b20705802a09\\btm-backtest\\data\\raw\\eplanet-2026-11-01_to_2026-12-12",
+  "common": "C:\\Users\\Ehsan\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\btm",
+  "start": "2026-11-01 00:00:00",
+  "until": "2026-12-12 00:00:00",
+  "pilot": false,
+  "expert": "btm\\SignalHarvesterFast.ex5",
+  "binaries": {
+    "SignalHarvesterArchive.ex5": "4a5c8922f489721b589b955b0ea8332f739584e03edb42047be9a9180ceaa925",
+    "SignalHarvesterFast.ex5": "f9af2b0fb44707a1f23d9cc5207fb9b0ce1136dbbd732c47fbdb98aeaab9b7af",
+    "BTM_PRO.ex5": "098f6e6ab4c99701aa346a0399b2fc606b14bd6947d2076e3a682917d1cb820d"
+  },
+  "jobs": [
+    {
+      "symbol": "EURUSD.st",
+      "tf": "M1",
+      "replay_start": "2026-10-30 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-b5f144b1028f4273bd6bc979309f6c2e",
+          "started": "2026-12-12T23:31:58",
+          "log_offsets": {
+            "20261212.log": 34104
+          },
+          "pid": 9840,
+          "exit_code": 0,
+          "finished": "2026-12-12T23:36:13",
+          "journal": "observations_EURUSD.st_M1_btm-b5f144b1028f4273bd6bc979309f6c2e_12345_2068884890_132.jsonl",
+          "sha256": "72248439cbf2c24a3a6278bea73bf36237ef03d24ebd871dd1c5f882e3234d0b",
+          "summary": {
+            "observed_start": "2026-10-30 00:00:00",
+            "observed_end": "2026-12-11 23:58:54",
+            "ticks": 3076316,
+            "broker_ticks": 3076316,
+            "gaps": 9,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2068884890_132",
+            "anchors": 992,
+            "ready": 992,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-b5f144b1028f4273bd6bc979309f6c2e.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "EURUSD.st",
+      "tf": "M5",
+      "replay_start": "2026-10-29 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-93114e7f44284916b580769289e0335c",
+          "started": "2026-12-13T00:00:44",
+          "log_offsets": {
+            "20261212.log": 37206
+          },
+          "pid": 1712,
+          "exit_code": 0,
+          "finished": "2026-12-13T00:03:29",
+          "journal": "observations_EURUSD.st_M5_btm-93114e7f44284916b580769289e0335c_12345_2070612453_157.jsonl",
+          "sha256": "5dc9fc5ba55fdc394b99d690f29c6cc6966ee933fbacef40efdb66a54dbd77d5",
+          "summary": {
+            "observed_start": "2026-10-29 00:00:00",
+            "observed_end": "2026-12-11 23:58:54",
+            "ticks": 3162528,
+            "broker_ticks": 3162528,
+            "gaps": 9,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2070612453_157",
+            "anchors": 220,
+            "ready": 220,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-93114e7f44284916b580769289e0335c.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "EURUSD.st",
+      "tf": "M15",
+      "replay_start": "2026-10-27 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-95723ded531c403392102f40414b1fba",
+          "started": "2026-12-13T00:07:07",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 3204
+          },
+          "pid": 16872,
+          "exit_code": 0,
+          "finished": "2026-12-13T00:09:52",
+          "journal": "observations_EURUSD.st_M15_btm-95723ded531c403392102f40414b1fba_12345_2070994203_192.jsonl",
+          "sha256": "f192f765118c5b0700ef8767170ef1b0fdc6d4bccbbc2f3cd66121224646adc4",
+          "summary": {
+            "observed_start": "2026-10-27 00:00:00",
+            "observed_end": "2026-12-11 23:58:54",
+            "ticks": 3288755,
+            "broker_ticks": 3288755,
+            "gaps": 9,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2070994203_192",
+            "anchors": 78,
+            "ready": 78,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-95723ded531c403392102f40414b1fba.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "GBPUSD.st",
+      "tf": "M1",
+      "replay_start": "2026-10-30 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-4686d04454e54e39a191742fe0b6b90c",
+          "started": "2026-12-13T00:10:17",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 6408
+          },
+          "pid": 22480,
+          "exit_code": 0,
+          "finished": "2026-12-13T00:16:02",
+          "journal": "observations_GBPUSD.st_M1_btm-4686d04454e54e39a191742fe0b6b90c_12345_2071183359_206.jsonl",
+          "sha256": "40279fbf9a44175df117b8cbaa0694958b2f618798808c25e43192b753c796b7",
+          "summary": {
+            "observed_start": "2026-10-30 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 4289249,
+            "broker_ticks": 4289249,
+            "gaps": 8,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2071183359_206",
+            "anchors": 1057,
+            "ready": 1057,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-4686d04454e54e39a191742fe0b6b90c.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "GBPUSD.st",
+      "tf": "M5",
+      "replay_start": "2026-10-29 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-861da56bfc764416ad76e224c4026261",
+          "started": "2026-12-13T00:16:35",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 10084
+          },
+          "pid": 14712,
+          "exit_code": 0,
+          "finished": "2026-12-13T00:21:00",
+          "journal": "observations_GBPUSD.st_M5_btm-861da56bfc764416ad76e224c4026261_12345_2071561781_337.jsonl",
+          "sha256": "820d4394d0992be79853cc90509949c8a33008d4454a94db292628b99d17ff01",
+          "summary": {
+            "observed_start": "2026-10-29 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 4418892,
+            "broker_ticks": 4418892,
+            "gaps": 8,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2071561781_337",
+            "anchors": 226,
+            "ready": 226,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-861da56bfc764416ad76e224c4026261.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "GBPUSD.st",
+      "tf": "M15",
+      "replay_start": "2026-10-27 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-990fae35a16042e4aabc383de68cb1be",
+          "started": "2026-12-13T00:21:28",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 13286
+          },
+          "pid": 2948,
+          "exit_code": 0,
+          "finished": "2026-12-13T00:26:38",
+          "journal": "observations_GBPUSD.st_M15_btm-990fae35a16042e4aabc383de68cb1be_12345_2071854500_253.jsonl",
+          "sha256": "537133db09c50a0fd78e51dfa44dc735da9d903e5bab77c15d415e69a06e6666",
+          "summary": {
+            "observed_start": "2026-10-27 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 4613688,
+            "broker_ticks": 4613688,
+            "gaps": 8,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2071854500_253",
+            "anchors": 97,
+            "ready": 97,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-990fae35a16042e4aabc383de68cb1be.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "USDJPY.st",
+      "tf": "M1",
+      "replay_start": "2026-10-30 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-2643e3661ede4450b6aa7a64023c0dfc",
+          "started": "2026-12-13T00:27:05",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 16490
+          },
+          "pid": 21896,
+          "exit_code": 0,
+          "finished": "2026-12-13T00:33:46",
+          "journal": "observations_USDJPY.st_M1_btm-2643e3661ede4450b6aa7a64023c0dfc_12345_2072197859_375.jsonl",
+          "sha256": "b422e55d78c20afbf3ed6b72d8de9c9d877d44d220796406ff7c5d076604c485",
+          "summary": {
+            "observed_start": "2026-10-30 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 5013633,
+            "broker_ticks": 5013633,
+            "gaps": 9,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2072197859_375",
+            "anchors": 1024,
+            "ready": 1024,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-2643e3661ede4450b6aa7a64023c0dfc.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "USDJPY.st",
+      "tf": "M5",
+      "replay_start": "2026-10-29 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-7e84d39ed145441691b15ad43c4ecff8",
+          "started": "2026-12-13T00:34:32",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 21410
+          },
+          "pid": 18188,
+          "exit_code": 0,
+          "finished": "2026-12-13T00:40:43",
+          "journal": "observations_USDJPY.st_M5_btm-7e84d39ed145441691b15ad43c4ecff8_12345_2072646421_239.jsonl",
+          "sha256": "9732a4c58d9508af5fc2c286754d1873b56a880b26684fcdfa5ea2517b4db7a1",
+          "summary": {
+            "observed_start": "2026-10-29 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 5171889,
+            "broker_ticks": 5171889,
+            "gaps": 11,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2072646421_239",
+            "anchors": 222,
+            "ready": 222,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-7e84d39ed145441691b15ad43c4ecff8.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "USDJPY.st",
+      "tf": "M15",
+      "replay_start": "2026-10-27 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-58c97e6e2bc54ca4a6c4b875e9d85e0b",
+          "started": "2026-12-13T00:41:18",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 24662
+          },
+          "pid": 24372,
+          "exit_code": 0,
+          "finished": "2026-12-13T00:47:29",
+          "journal": "observations_USDJPY.st_M15_btm-58c97e6e2bc54ca4a6c4b875e9d85e0b_12345_2073045734_357.jsonl",
+          "sha256": "79a77e6b0ffa67c4d6646d8c74b7932a49c91798c00268eead4c4bc661cba4bb",
+          "summary": {
+            "observed_start": "2026-10-27 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 5436941,
+            "broker_ticks": 5436941,
+            "gaps": 11,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2073045734_357",
+            "anchors": 72,
+            "ready": 72,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-58c97e6e2bc54ca4a6c4b875e9d85e0b.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "USDCHF.st",
+      "tf": "M1",
+      "replay_start": "2026-10-30 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-b4c8a26741494d52af61179ba4a77497",
+          "started": "2026-12-13T00:48:18",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 27866
+          },
+          "pid": 23252,
+          "exit_code": 0,
+          "finished": "2026-12-13T00:55:09",
+          "journal": "observations_USDCHF.st_M1_btm-b4c8a26741494d52af61179ba4a77497_12345_2073469375_369.jsonl",
+          "sha256": "eac52c884e8c8d7a43d5b59544f85c7f13b9e54f2a92c6c5f5e0ba6cd3dd78ba",
+          "summary": {
+            "observed_start": "2026-10-30 00:00:00",
+            "observed_end": "2026-12-11 23:58:56",
+            "ticks": 3328269,
+            "broker_ticks": 3328269,
+            "gaps": 31,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2073469375_369",
+            "anchors": 1035,
+            "ready": 1035,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-b4c8a26741494d52af61179ba4a77497.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "USDCHF.st",
+      "tf": "M5",
+      "replay_start": "2026-10-29 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-f0f937f65b0b4d56b777d0814facbf37",
+          "started": "2026-12-13T00:55:48",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 31820
+          },
+          "pid": 17780,
+          "exit_code": 0,
+          "finished": "2026-12-13T01:01:14",
+          "journal": "observations_USDCHF.st_M5_btm-f0f937f65b0b4d56b777d0814facbf37_12345_2073918234_319.jsonl",
+          "sha256": "8bfc8f5dc93e0467e6c696dc76be4f3bd14392604805f1472b843f02d26b866b",
+          "summary": {
+            "observed_start": "2026-10-29 00:00:00",
+            "observed_end": "2026-12-11 23:58:56",
+            "ticks": 3430187,
+            "broker_ticks": 3430187,
+            "gaps": 31,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2073918234_319",
+            "anchors": 216,
+            "ready": 216,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-f0f937f65b0b4d56b777d0814facbf37.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "USDCHF.st",
+      "tf": "M15",
+      "replay_start": "2026-10-27 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-b7bea9643e8a4c8f89d3c98f453f1c79",
+          "started": "2026-12-13T01:01:57",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 35022
+          },
+          "pid": 18420,
+          "exit_code": 0,
+          "finished": "2026-12-13T01:06:12",
+          "journal": "observations_USDCHF.st_M15_btm-b7bea9643e8a4c8f89d3c98f453f1c79_12345_2074291734_437.jsonl",
+          "sha256": "3482c9fb237d7b44bdb75e7cb67287e36dc371eb0748ea0419c232c44cc14635",
+          "summary": {
+            "observed_start": "2026-10-27 00:00:00",
+            "observed_end": "2026-12-11 23:58:56",
+            "ticks": 3575706,
+            "broker_ticks": 3575706,
+            "gaps": 32,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2074291734_437",
+            "anchors": 81,
+            "ready": 81,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-b7bea9643e8a4c8f89d3c98f453f1c79.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "USDCAD.st",
+      "tf": "M1",
+      "replay_start": "2026-10-30 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-6a8a9b1e0bce4f368b2ad1715984978d",
+          "started": "2026-12-13T01:06:59",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 38226
+          },
+          "pid": 3748,
+          "exit_code": 0,
+          "finished": "2026-12-13T01:12:49",
+          "journal": "observations_USDCAD.st_M1_btm-6a8a9b1e0bce4f368b2ad1715984978d_12345_2074593671_560.jsonl",
+          "sha256": "0e07ca8b1c58fd9f4b5104a3766b54f0c5c1af9f4aef2128d1a048b56da8bb11",
+          "summary": {
+            "observed_start": "2026-10-30 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 3356868,
+            "broker_ticks": 3356868,
+            "gaps": 11,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2074593671_560",
+            "anchors": 1010,
+            "ready": 1010,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-6a8a9b1e0bce4f368b2ad1715984978d.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "USDCAD.st",
+      "tf": "M5",
+      "replay_start": "2026-10-29 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-b78e77eabe8a405496ef99e1a173b879",
+          "started": "2026-12-13T01:13:30",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 43146
+          },
+          "pid": 4136,
+          "exit_code": 0,
+          "finished": "2026-12-13T01:17:45",
+          "journal": "observations_USDCAD.st_M5_btm-b78e77eabe8a405496ef99e1a173b879_12345_2074988296_695.jsonl",
+          "sha256": "035386bcec62328c70f2d11b70ca65607889cb51949589d6502195dedc8660ee",
+          "summary": {
+            "observed_start": "2026-10-29 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 3460235,
+            "broker_ticks": 3460235,
+            "gaps": 11,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2074988296_695",
+            "anchors": 226,
+            "ready": 226,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-b78e77eabe8a405496ef99e1a173b879.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "USDCAD.st",
+      "tf": "M15",
+      "replay_start": "2026-10-27 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-61a31157fbf44390b9e177216b1f8899",
+          "started": "2026-12-13T01:18:28",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 46398
+          },
+          "pid": 14732,
+          "exit_code": 0,
+          "finished": "2026-12-13T01:23:09",
+          "journal": "observations_USDCAD.st_M15_btm-61a31157fbf44390b9e177216b1f8899_12345_2075276812_237.jsonl",
+          "sha256": "6bda2b026137321a14046364225fe11c587560b0c8a4cca8c98e88d67ab9d2f1",
+          "summary": {
+            "observed_start": "2026-10-27 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 3634960,
+            "broker_ticks": 3634960,
+            "gaps": 11,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2075276812_237",
+            "anchors": 79,
+            "ready": 79,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-61a31157fbf44390b9e177216b1f8899.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "AUDUSD.st",
+      "tf": "M1",
+      "replay_start": "2026-10-30 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-896a9c2fe46346ca844075fc46d87a7f",
+          "started": "2026-12-13T01:23:54",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 49602
+          },
+          "pid": 10016,
+          "exit_code": 0,
+          "finished": "2026-12-13T01:30:04",
+          "journal": "observations_AUDUSD.st_M1_btm-896a9c2fe46346ca844075fc46d87a7f_12345_2075608640_324.jsonl",
+          "sha256": "d48e69917954515ec7d1d6634a0bccf503c10d1312ca3ee650f9e4bd2624b09a",
+          "summary": {
+            "observed_start": "2026-10-30 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 2408041,
+            "broker_ticks": 2408041,
+            "gaps": 6,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2075608640_324",
+            "anchors": 966,
+            "ready": 966,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-896a9c2fe46346ca844075fc46d87a7f.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "AUDUSD.st",
+      "tf": "M5",
+      "replay_start": "2026-10-29 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-f1b9ba4a540b4663835a17668f760816",
+          "started": "2026-12-13T01:31:01",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 53554
+          },
+          "pid": 21320,
+          "exit_code": 0,
+          "finished": "2026-12-13T01:35:07",
+          "journal": "observations_AUDUSD.st_M5_btm-f1b9ba4a540b4663835a17668f760816_12345_2076033218_348.jsonl",
+          "sha256": "c010d1eb0df097bbc36dafc129fe77f6313065cd745cf0509f14383b5377d44f",
+          "summary": {
+            "observed_start": "2026-10-29 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 2464545,
+            "broker_ticks": 2464545,
+            "gaps": 6,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2076033218_348",
+            "anchors": 209,
+            "ready": 209,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-f1b9ba4a540b4663835a17668f760816.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "AUDUSD.st",
+      "tf": "M15",
+      "replay_start": "2026-10-27 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-af05b8a3db6d4b5f8b3586473b620598",
+          "started": "2026-12-13T01:35:55",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 56756
+          },
+          "pid": 17492,
+          "exit_code": 0,
+          "finished": "2026-12-13T01:39:20",
+          "journal": "observations_AUDUSD.st_M15_btm-af05b8a3db6d4b5f8b3586473b620598_12345_2076333453_383.jsonl",
+          "sha256": "2013dee2b93b310ff6e8debeea9737d4f9d377ff95e8de915b05d8b9938b8370",
+          "summary": {
+            "observed_start": "2026-10-27 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 2563708,
+            "broker_ticks": 2563708,
+            "gaps": 6,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2076333453_383",
+            "anchors": 86,
+            "ready": 86,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-af05b8a3db6d4b5f8b3586473b620598.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "NZDUSD.st",
+      "tf": "M1",
+      "replay_start": "2026-10-30 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-de36744704f242f5a8175438699747d1",
+          "started": "2026-12-13T01:39:55",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 59960
+          },
+          "pid": 392,
+          "exit_code": 0,
+          "finished": "2026-12-13T01:44:40",
+          "journal": "observations_NZDUSD.st_M1_btm-de36744704f242f5a8175438699747d1_12345_2076575250_288.jsonl",
+          "sha256": "f6d750450ac5b9f91504c9ee7dba19c751146914dd8a90f6e932a51e2dbf9d4c",
+          "summary": {
+            "observed_start": "2026-10-30 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 2521110,
+            "broker_ticks": 2521110,
+            "gaps": 7,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2076575250_288",
+            "anchors": 1004,
+            "ready": 1004,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-de36744704f242f5a8175438699747d1.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "NZDUSD.st",
+      "tf": "M5",
+      "replay_start": "2026-10-29 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-4f9c052514f04ae7a027b75ea142833d",
+          "started": "2026-12-13T01:45:12",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 64878
+          },
+          "pid": 12892,
+          "exit_code": 0,
+          "finished": "2026-12-13T01:48:52",
+          "journal": "observations_NZDUSD.st_M5_btm-4f9c052514f04ae7a027b75ea142833d_12345_2076879578_329.jsonl",
+          "sha256": "a28391a13240053cd9424865d2f0a0c953e2f66fe55ee541116ce872dd1cfc71",
+          "summary": {
+            "observed_start": "2026-10-29 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 2597479,
+            "broker_ticks": 2597479,
+            "gaps": 7,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2076879578_329",
+            "anchors": 215,
+            "ready": 215,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-4f9c052514f04ae7a027b75ea142833d.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "NZDUSD.st",
+      "tf": "M15",
+      "replay_start": "2026-10-27 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-3b3768b2fcfa40b1aa31f077bd9710f3",
+          "started": "2026-12-13T01:49:21",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 68130
+          },
+          "pid": 20468,
+          "exit_code": 0,
+          "finished": "2026-12-13T01:52:26",
+          "journal": "observations_NZDUSD.st_M15_btm-3b3768b2fcfa40b1aa31f077bd9710f3_12345_2077132718_339.jsonl",
+          "sha256": "ba22fac3549c720931fb89ff399e500961b060cb617cb708c776e41c5d24b60b",
+          "summary": {
+            "observed_start": "2026-10-27 00:00:00",
+            "observed_end": "2026-12-11 23:58:59",
+            "ticks": 2737004,
+            "broker_ticks": 2737004,
+            "gaps": 7,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2077132718_339",
+            "anchors": 79,
+            "ready": 79,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-3b3768b2fcfa40b1aa31f077bd9710f3.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "XAUUSD.st",
+      "tf": "M1",
+      "replay_start": "2026-10-30 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-6c62759edc3a435d8d38972594e878dd",
+          "started": "2026-12-13T01:52:48",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 71334
+          },
+          "pid": 9460,
+          "exit_code": 0,
+          "finished": "2026-12-13T02:02:09",
+          "journal": "observations_XAUUSD.st_M1_btm-6c62759edc3a435d8d38972594e878dd_12345_2077332625_154.jsonl",
+          "sha256": "8d71780d4a5e4341e16ad94a2c46515b9e9e0fe7cbef8ba25c83fff0a55b18fb",
+          "summary": {
+            "observed_start": "2026-10-30 01:05:00",
+            "observed_end": "2026-12-11 23:54:59",
+            "ticks": 10509388,
+            "broker_ticks": 10509388,
+            "gaps": 30,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2077332625_154",
+            "anchors": 1052,
+            "ready": 1052,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-6c62759edc3a435d8d38972594e878dd.htm"
+        }
+      ]
+    },
+    {
+      "symbol": "XAUUSD.st",
+      "tf": "M5",
+      "replay_start": "2026-10-29 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "running",
+      "attempts": [
+        {
+          "tag": "btm-186623e07ebe4ee4b9bb7a35a7635919",
+          "started": "2026-12-13T02:02:48",
+          "log_offsets": {
+            "20261212.log": 37206,
+            "20261213.log": 74382
+          },
+          "pid": 17916
+        }
+      ]
+    },
+    {
+      "symbol": "XAUUSD.st",
+      "tf": "M15",
+      "replay_start": "2026-10-27 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "symbol": "WTISPOT.st",
+      "tf": "M1",
+      "replay_start": "2026-10-30 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "symbol": "WTISPOT.st",
+      "tf": "M5",
+      "replay_start": "2026-10-29 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "symbol": "WTISPOT.st",
+      "tf": "M15",
+      "replay_start": "2026-10-27 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "symbol": "BRENTSPOT.st",
+      "tf": "M1",
+      "replay_start": "2026-10-30 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "symbol": "BRENTSPOT.st",
+      "tf": "M5",
+      "replay_start": "2026-10-29 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "symbol": "BRENTSPOT.st",
+      "tf": "M15",
+      "replay_start": "2026-10-27 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "symbol": "DowJones.st",
+      "tf": "M1",
+      "replay_start": "2026-10-30 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "symbol": "DowJones.st",
+      "tf": "M5",
+      "replay_start": "2026-10-29 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "symbol": "DowJones.st",
+      "tf": "M15",
+      "replay_start": "2026-10-27 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "pending",
+      "attempts": []
+    }
+  ]
+}

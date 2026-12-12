@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "server": "ePlanet-MT5",
+  "terminal": "C:\\Program Files\\ePlanet MetaTrader 5 Terminal\\terminal64.exe",
+  "data": "C:\\Users\\Ehsan\\AppData\\Roaming\\MetaQuotes\\Terminal\\F768FD01673817E50AE451C8D34261DE",
+  "prices": "C:\\Users\\Ehsan\\.zcode\\workspace\\draft-8b886d42-9661-4e42-a77d-b20705802a09\\btm-backtest\\data\\raw\\eplanet-2026-11-01_to_2026-12-12",
+  "common": "C:\\Users\\Ehsan\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\btm",
+  "start": "2026-12-11 00:00:00",
+  "until": "2026-12-12 00:00:00",
+  "pilot": true,
+  "expert": "btm\\SignalHarvesterFast.ex5",
+  "binaries": {
+    "SignalHarvesterArchive.ex5": "4a5c8922f489721b589b955b0ea8332f739584e03edb42047be9a9180ceaa925",
+    "SignalHarvesterFast.ex5": "f9af2b0fb44707a1f23d9cc5207fb9b0ce1136dbbd732c47fbdb98aeaab9b7af",
+    "BTM_PRO.ex5": "098f6e6ab4c99701aa346a0399b2fc606b14bd6947d2076e3a682917d1cb820d"
+  },
+  "jobs": [
+    {
+      "symbol": "EURUSD.st",
+      "tf": "M5",
+      "replay_start": "2026-12-11 00:00:00",
+      "tester_end": "2026-12-12 00:00:00",
+      "status": "complete",
+      "attempts": [
+        {
+          "tag": "btm-a1c8900855c2453fb600eb5b84420aae",
+          "started": "2026-12-12T23:30:16",
+          "log_offsets": {
+            "20261212.log": 30908
+          },
+          "pid": 18844,
+          "exit_code": 0,
+          "finished": "2026-12-12T23:30:46",
+          "journal": "observations_EURUSD.st_M5_btm-a1c8900855c2453fb600eb5b84420aae_12345_2068783343_250.jsonl",
+          "sha256": "aa820caefaa75298c1cb41e9fe0c79569cd046e5bca33940828fc82ce1d0e42b",
+          "summary": {
+            "observed_start": "2026-12-11 00:00:00",
+            "observed_end": "2026-12-11 23:58:54",
+            "ticks": 116186,
+            "broker_ticks": 116186,
+            "gaps": 0,
+            "calculation_failures": 0,
+            "write_errors": 0,
+            "run_id": "12345_2068783343_250",
+            "anchors": 8,
+            "ready": 8,
+            "incomplete": 0,
+            "issues": []
+          },
+          "tester_report": "btm-a1c8900855c2453fb600eb5b84420aae.htm"
+        }
+      ]
+    }
+  ],
+  "reference": "C:\\Users\\Ehsan\\.zcode\\workspace\\draft-8b886d42-9661-4e42-a77d-b20705802a09\\btm-backtest\\data\\raw\\pilot-captures-dec11\\observations_EURUSD.st_M5_replay_12345_2058400515_1434.jsonl",
+  "reference_sha256": "8e30bec51ebe246d7128a96e5d8c8a7a168e3b1e3b45cf08d2e168eaa7a1a982"
+}

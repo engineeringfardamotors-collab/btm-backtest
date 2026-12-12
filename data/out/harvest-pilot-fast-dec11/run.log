@@ -1,0 +1,6 @@
+Starting EURUSD.st M5 (btm-a1c8900855c2453fb600eb5b84420aae)
+btm-a1c8900855c2453fb600eb5b84420aae: 104443 journal bytes
+btm-a1c8900855c2453fb600eb5b84420aae: 251804 journal bytes
+EURUSD.st M5 complete {'observed_start': '2026-12-11 00:00:00', 'observed_end': '2026-12-11 23:58:54', 'ticks': 116186, 'broker_ticks': 116186, 'gaps': 0, 'calculation_failures': 0, 'write_errors': 0, 'run_id': '12345_2068783343_250', 'anchors': 8, 'ready': 8, 'incomplete': 0, 'issues': []}
+Queue finished: 1 complete, 0 not complete
+exit=0

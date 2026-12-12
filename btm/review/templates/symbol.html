@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-zcode-design data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>کاوشگر سیگنال‌ها</title>
+<style>/*__COMMON_CSS__*/</style></head>
+<body><main>
+<header class="mast bar"><div class="flex"><span class="brand">BTM</span><strong>دفتر بازبینی معاملات</strong></div><button id="theme">نمای روشن</button></header>
+<nav class="nav" id="nav" aria-label="صفحات داشبورد"></nav>
+<h1>کاوشگر سیگنال‌های <bdi id="instrument"></bdi></h1><p class="intro muted" id="intro"></p>
+<section id="kpis" class="kpis" aria-label="خلاصهٔ سیگنال‌های فیلترشده"></section>
+<div class="layout">
+<aside><div class="bar itemsHead"><h2>سیگنال‌ها</h2><button id="reset">پاک‌کردن فیلترها</button></div>
+<div class="toolbar">
+<label>تایم‌فریم<select id="tf"><option value="all">هر سه تایم‌فریم</option><option value="M1">۱ دقیقه</option><option value="M5">۵ دقیقه</option><option value="M15">۱۵ دقیقه</option></select></label>
+<label>نمای ورود<select id="profile"><option value="ALL_BTM">همهٔ سیگنال‌ها</option><option value="CORE_4_ONLY">چهار شرط اصلی</option><option value="CORE_4_PLUS_BASE">پایه با فیلترهای ورود</option><option value="CORE_4_PLUS_M15">پایه با تأیید پانزده‌دقیقه‌ای</option></select></label>
+<label>وضعیت<select id="status"><option value="all">همهٔ وضعیت‌ها</option><option value="ACCEPTED">پذیرفته</option><option value="REJECTED">مردود</option><option value="FILTERED">فیلترشده</option><option value="UNKNOWN">نامعلوم</option></select></label>
+<label>جهت<select id="side"><option value="all">خرید و فروش</option><option value="BUY">خرید</option><option value="SELL">فروش</option></select></label>
+<label>از تاریخ<input id="from" type="date"></label>
+<label>تا تاریخ<input id="to" type="date"></label>
+</div><p class="note" id="count"></p><div class="items" id="items" aria-label="انتخاب سیگنال"></div></aside>
+<section class="stack">
+<p id="empty" class="box" hidden>سیگنالی با این فیلترها وجود ندارد. فیلترها را پاک کنید.</p>
+<div id="review" class="stack">
+<article class="box"><div class="bar"><div><div class="signalTitle"><h2 id="instrumentTitle"></h2><span id="direction" class="pill"></span></div><p class="info" id="timing"></p></div><div class="modes"><button id="signalTab">کندل سیگنال</button><button id="decisionTab">لحظهٔ تصمیم</button></div></div>
+<div class="bar"><div class="tags" id="flags"></div><div class="modes"><button id="baseTf"></button><button id="m15">۱۵ دقیقه</button></div></div>
+<figure><svg id="price" class="chart" viewBox="0 0 900 320" role="img" aria-label="نمودار کندلی و ایچیموکو تا زمان برش" tabindex="0"></svg><figcaption>زمان از چپ به راست است. ناحیهٔ سمت راستِ خط نقطه‌چین، ابر پیشروی محاسبه‌شده در زمان برش است و کندل آینده ندارد.</figcaption></figure>
+<div class="readout" id="candle"></div><div class="legend"><span style="--sw:var(--ten)">تنکان</span><span style="--sw:var(--kij)">کیجون</span><span style="--sw:var(--cloud)">ابر</span><span style="--sw:var(--lag)">چیکو</span></div><div class="factGrid" id="facts"></div></article>
+<article class="box"><div class="bar"><h2>دلیل تصمیم</h2><span class="pill" id="gate"></span></div><div class="scroll"><table><thead><tr><th id="checkHead">شرط</th><th>مقایسه</th><th>مرجع</th><th>فاصله به ریسک</th><th>وضعیت</th></tr></thead><tbody id="checks"></tbody></table></div><div id="context" class="factGrid"></div><details><summary>سطوح ثبت‌شده و وضعیت نمای‌های ورود</summary><div id="levels" class="tags"></div><div id="verdicts" class="factGrid"></div></details></article>
+<article class="box resultBox"><div class="bar"><div><h2>پس از سیگنال</h2><p class="info">مسیر بعدی بازار و نتیجهٔ خروج فقط با انتخاب شما آشکار می‌شود.</p></div><button id="reveal" aria-expanded="false">نمایش نتیجه</button></div><div id="result" hidden>
+<div class="toolbar"><label>مدل قیمت<select id="mode"><option value="execution_simulated">اجرای شبیه‌سازی‌شده</option><option value="chart">فرض ورود روی خط نمودار</option></select></label><label>سیاست خروج<select id="policy"></select></label></div>
+<p id="execution" class="note"></p><div id="resultFacts" class="factGrid"></div>
+<section aria-labelledby="resultChartTitle"><div class="bar"><h3 id="resultChartTitle">نمودار کندلی پس از سیگنال</h3><div class="modes"><button id="outBase"></button><button id="outM15">۱۵ دقیقه</button></div></div>
+<figure><svg id="outPrice" class="chart" viewBox="0 0 900 320" role="img" aria-label="کندل‌ها و ایچیموکو پس از سیگنال" tabindex="0"></svg><figcaption id="outCaption"></figcaption></figure>
+<div id="outCandle" class="readout"></div><div class="legend"><span style="--sw:var(--ten)">تنکان</span><span style="--sw:var(--kij)">کیجون</span><span style="--sw:var(--cloud)">ابر</span><span style="--sw:var(--lag)">چیکو</span></div>
+<label id="outRangeLabel" class="field" hidden>جابجایی بازهٔ کندل‌ها<input id="outRange" type="range" min="0" step="1" dir="ltr"></label></section>
+<figure><svg class="chart" id="path" viewBox="0 0 900 180" role="img" aria-label="مسیر قیمت پایانی پس از سیگنال"></svg><figcaption id="pathCaption"></figcaption></figure><details><summary>برخورد سطوح و رویدادهای خروج</summary><div id="events" class="scroll"></div></details></div></article>
+<article class="box" id="portfolio" hidden><div class="bar"><h2>آمار سیگنال‌های فیلترشده</h2><span class="pill">واحد ریسک اولیه</span></div><div id="aggregate" class="factGrid"></div><p class="note" id="sampleNote"></p><svg id="equity" class="line" viewBox="0 0 900 200" role="img" aria-label="ریسک تجمعی و افت سرمایه" tabindex="0"></svg><div class="readout" id="equityReadout"></div><details><summary>اثر الزام تأیید پانزده‌دقیقه‌ای روی همین نماد</summary><div id="paired"></div></details></article>
+</div></section></div>
+<footer id="foot"></footer></main>
+<script type="text/plain" id="payload">__DATA__</script>
+<script>/*__COMMON_JS__*/</script>
+<script>
+(async()=>{
+if(!('DecompressionStream' in window)){document.body.querySelector('main').prepend(elem('p','این صفحه دادهٔ خود را فشرده نگه می‌دارد و به مرورگر سال ۲۰۲۳ یا جدیدتر نیاز دارد.','box'));return;}
+const DATA=await inflate('payload');
+ORIGIN=DATA.origin;PRICE_DIGITS=DATA.digits;const ICH=DATA.ichimoku,store=DATA.candles,STUDY=DATA.study;
+const cases=DATA.cases.map(c=>({...c,symbol:DATA.symbol,open:c.signal_bar_open,side:c.direction}));
+bindTheme();
+document.title=`کاوشگر سیگنال‌های ${name(DATA.symbol)}`;
+$('instrument').textContent=DATA.symbol;$('instrument').title=name(DATA.symbol);
+for(const [target,file] of Object.entries(DATA.pages)){const a=elem('a',target==='overview'?'نمای کلان':name(target));a.href=file;if(target===DATA.symbol)a.setAttribute('aria-current','page');$('nav').append(a);}
+const month=t=>`${digits(t.slice(8,10))} ${MONTHS[Number(t.slice(5,7))]} ${digits(t.slice(0,4))}`;
+$('intro').textContent=`بازهٔ پژوهش از ${month(STUDY.start)} تا ${month(STUDY.until)} · زمان سرور کارگزار ${STUDY.server} · ${digits(cases.length)} سیگنال در ${digits(new Set(cases.map(c=>c.tf)).size)} تایم‌فریم`;
+for(const policy of DATA.policies){const o=elem('option',tr(policy));o.value=policy;$('policy').append(o);}
+for(const id of ['from','to']){$(id).min=STUDY.start.slice(0,10);$(id).max=STUDY.until.slice(0,10);}
+$('foot').textContent='نتایج از بازپخش تیک واقعی و شبیه‌سازی‌اند، نه معاملهٔ واقعی. «نامعلوم» جدا از رد و پذیرش است و در میانگین‌ها نمی‌آید. افق نگهداری ۴۸ ساعت برای هر سه تایم‌فریم است. شناسهٔ تنظیمات '+STUDY.config;
+const state={id:null,tab:'decision',tf:null,revealed:false,cursor:-1};
+const cache=new Map();
+const viewKey=()=>$('profile').value==='ALL_BTM'?'CORE_4_ONLY':$('profile').value;
+function filtered(){const tf=$('tf').value,side=$('side').value,st=$('status').value,from=$('from').value,to=$('to').value;
+ return cases.filter(c=>(tf==='all'||c.tf===tf)&&(side==='all'||c.side===side)&&(!from||c.open.slice(0,10)>=from)&&(!to||c.open.slice(0,10)<=to)&&(st==='all'||c.profiles[viewKey()].status===st));}
+function inspect(id){if(id!==state.id)cache.clear();state.id=id;state.revealed=false;state.cursor=-1;mark();draw();}
+function mark(){for(const b of $('items').children)b.setAttribute('aria-current',String(b.dataset.id===state.id));}
+function pressed(id,on){$(id).setAttribute('aria-pressed',String(on));}
+function renderList(){const list=filtered();if(!list.some(c=>c.id===state.id)){state.id=list[0]?.id;cache.clear();}
+ $('empty').hidden=!!list.length;$('review').hidden=!list.length;
+ $('kpis').replaceChildren(...kpis([['سیگنال در این نما',list.length],['چهار شرط تأیید در لحظهٔ تصمیم',list.filter(r=>r.decision.core_status==='PASS').length],['پذیرفته در نمای انتخابی',list.filter(r=>r.profiles[viewKey()].status==='ACCEPTED').length],['زمان تصمیم نامعلوم',list.filter(r=>!r.decision.decision_time).length]]));
+ $('items').replaceChildren(...list.map(r=>{const b=elem('button',null,'item');b.dataset.id=r.id;b.append(elem('bdi',`${TF_LABEL[r.tf]} · ${clock(r.open)}`),elem('b',num(r.score,0)),elem('small',`${date(r.open)} · ${tr(r.side)} · ${tr(r.profiles[viewKey()].status)}`));b.onclick=()=>inspect(r.id);return b;}));
+ $('count').textContent=`${digits(list.length)} سیگنال. در هر ردیف: تایم‌فریم و ساعت، امتیاز BTM، تاریخ، جهت و وضعیتِ نمای انتخابی.`;
+ mark();draw();}
+const chartOf=(c,s,key)=>{const cutoff=minute(s.as_of,ORIGIN);const frame=key==='M15'&&c.tf!=='M15'?higherFrame(store[c.tf],store.M15,cutoff,15):sliceBars(store[c.tf],closedBars(store[c.tf],cutoff));return frame.t.length?chartData(frame,ICH,58):null;};
+function outcomeOf(c,key){
+ const end=minute(c.outcome.coverage.end,ORIGIN),boundary=minute(c.decision.as_of||c.signal.as_of,ORIGIN);
+ if(!(end>boundary))return null;
+ const tf=key==='M15'?15:store[c.tf].tf;
+ const frame=key==='M15'&&c.tf!=='M15'?higherFrame(store[c.tf],store.M15,end,15):sliceBars(store[c.tf],closedBars(store[c.tf],end));
+ const first=Math.max(0,lowerBound(frame.t,Math.floor(boundary/tf)*tf)-26);
+ if(first>=frame.t.length||frame.t.at(-1)+tf<=boundary)return null;
+ const visible=sliceBars(frame,frame.t.length,first),data=chartData(visible,ICH,frame.t.length-first);
+ const pos=Math.max(0,lowerBound(visible.t,boundary+1)-1);
+ data.boundary=pos+Math.min(1,(boundary-visible.t[pos])/tf);
+ return data;}
+function outcomeGraph(c){
+ const slider=$('outRange'),key=slider.dataset.caseId===c.id?slider.dataset.key:(slider.dataset.caseId=c.id,slider.dataset.key=c.tf,slider.value=0,c.tf);
+ const data=cache.get(key)||outcomeOf(c,key);cache.set(key,data);
+ pressed('outBase',key===c.tf);pressed('outM15',key!==c.tf);
+ const size=58,start=Number(slider.value),maxStart=Math.max(0,(data?.bars.length||0)-size);
+ slider.max=maxStart;$('outRangeLabel').hidden=maxStart===0;
+ const bars=data?.bars.slice(start,start+size)||[],end=start+bars.length;
+ if(!bars.length){priceGraph(null,$('outPrice'),$('outCandle'));$('outCaption').textContent='پس از زمان مرجع، کندل کامل در پوشش ثبت‌شده موجود نیست.';return;}
+ const lines={};
+ for(const [k,points] of Object.entries(data.lines)){const shift={a:data.future,b:data.future,chikou:-data.future}[k]||0;lines[k]=points.filter(([i])=>i>=start&&i<end+shift).map(([i,v])=>[i-start,v]);}
+ const label=c.decision.as_of?'تصمیم':'کلوز سیگنال';
+ priceGraph({bars,lines,future:data.future,boundary:data.boundary-start},$('outPrice'),$('outCandle'),-1,null,label);
+ $('outCaption').textContent=`${date(bars[0][0])} تا ${date(bars.at(-1)[0])} · ${label} ${clock(c.decision.as_of||c.signal.as_of)} · پایان پوشش ${date(c.outcome.coverage.end)}`;}
+function closePlot(c){const g=$('path');g.replaceChildren();const base=store[c.tf],from=lowerBound(base.t,minute(c.open,ORIGIN)),to=closedBars(base,minute(c.outcome.coverage.end,ORIGIN));
+ if(to<=from){$('pathCaption').textContent='پوشش قیمت بعد از سیگنال موجود نیست.';return;}
+ const pts=base.c.slice(from,to),lo=Math.min(...pts),hi=Math.max(...pts),x=i=>12+780*i/Math.max(1,pts.length-1),y=v=>146-120*(v-lo)/(hi-lo||1);
+ for(const v of [lo,(lo+hi)/2,hi]){svg(g,'line',{x1:12,x2:800,y1:y(v),y2:y(v),stroke:'var(--grid)'});svg(g,'text',{x:809,y:y(v)+4,'font-size':13},num(v,PRICE_DIGITS));}
+ const d=pts.map((v,i)=>(i?'L':'M')+x(i)+','+y(v)).join(' ');svg(g,'path',{d:d+` L${x(pts.length-1)},150 L12,150 Z`,fill:'var(--cloud)',opacity:.13});svg(g,'path',{d,stroke:'var(--good)','stroke-width':2,fill:'none'});
+ svg(g,'text',{x:12,y:173,'font-size':13},clock(stamp(base.t[from],ORIGIN)));svg(g,'text',{x:755,y:173,'font-size':13},clock(stamp(base.t[to-1],ORIGIN)));
+ $('pathCaption').textContent=`مسیر کلوز کندل‌های ${TF_LABEL[c.tf]} تا انتهای پوشش ثبت‌شده؛ زمان خروج سیاست ممکن است زودتر باشد.`;}
+function paired(c,mode,policy){
+ const report=DATA.paired?.[c.tf]?.[mode]?.[policy],box=$('paired');box.replaceChildren();
+ if(!report){box.append(elem('p','برای سیگنال‌های پانزده‌دقیقه‌ای تایم‌فریم بالاتری تعریف نشده است؛ این مقایسه معنا ندارد.','note'));return;}
+ const {groups,coverage,drawdown,removed_losses,missed_profits,breakevens,low_sample}=report;
+ const eligible=Object.values(groups).reduce((n,g)=>n+g.n_signals,0);
+ box.append(elem('p',`سیگنال‌های ${TF_LABEL[c.tf]} همین نماد با پذیرش قطعی پایه: ${num(eligible)} · پایهٔ نامعلوم: ${num(coverage.unknown_base)} · نتیجهٔ ناتمام یا ناموجود: ${num(coverage.missing_outcomes)}. مدل قیمت و سیاست خروج همان انتخاب بالا است.`,'note'));
+ const body=elem('tbody');
+ for(const status of ['PASS','FAIL','UNKNOWN']){const g=groups[status];body.append(tableRow([term(status),ltr(num(g.n_signals)),ltr(num(g.n_outcomes)),ltr(g.win_rate==null?'—':pct(g.win_rate)),ltr(num(g.mean_net_r)),ltr(num(g.total_net_r))]));}
+ box.append(scroll(dataTable(['تأیید پانزده‌دقیقه‌ای','سیگنال','نتیجهٔ کامل','نرخ برد','میانگین ریسک خالص','مجموع ریسک خالص'],[...body.children])));
+ const measured=eligible>0&&(groups.FAIL.n_signals===0||groups.FAIL.n_outcomes>0);
+ box.append(factGrid([['بیشینهٔ افت سرمایه · پایه',num(drawdown.CORE_4_PLUS_BASE)],['بیشینهٔ افت سرمایه · با تأیید پانزده‌دقیقه‌ای',num(drawdown.CORE_4_PLUS_M15)],
+   ['زیان حذف‌شده',measured?`${num(removed_losses.count)} مورد · ${num(removed_losses.sum_net_r)} واحد ریسک`:'—'],['سود ازدست‌رفته',measured?`${num(missed_profits.count)} مورد · ${num(missed_profits.sum_net_r)} واحد ریسک`:'—'],['سربه‌سر حذف‌شده',measured?`${num(breakevens.count)} مورد · ${num(breakevens.sum_net_r)} واحد ریسک`:'—']]));
+ if(!eligible)box.append(elem('p','پذیرش قطعی پایه ثبت نشده است؛ اثر الزام تأیید پانزده‌دقیقه‌ای در این مجموعه قابل برآورد نیست.','note'));
+ else if(low_sample||Object.values(groups).some(g=>g.low_sample))box.append(elem('p',`تعداد نتایج کامل برای مقایسهٔ آماری گروه‌ها کم است (آستانه ${digits(DATA.min_n)}).`,'note'));}
+function outcomes(c,list){
+ const mode=$('mode').value,p=$('policy').value,r=c.outcome.policies[mode][p],available=r.status==='CLOSED'&&finite(r.result_r);
+ $('execution').textContent=(c.profiles.CORE_4_ONLY.status==='REJECTED'?'اگر وارد می‌شدیم · سیگنال مردود. ':'')+(mode==='chart'?'فرض ورود روی خط نمودار. ':'نتیجهٔ شبیه‌سازی با سمت خرید و فروش قیمت. ')+(r.status==='UNAVAILABLE'?'شواهد لازم برای محاسبهٔ این اجرا موجود نیست: '+tr(r.reason)+'.':r.ambiguous?'ترتیب برخورد مبهم است.':'');
+ if(r.status==='INCOMPLETE'){const coverage=c.outcome.coverage;$('execution').append(` علت ناتمامی: ${tr(String(r.reason||coverage.reason||'').toUpperCase())} (${num(coverage.observed_bars)} از ${num(coverage.requested_bars)} کندل ${TF_LABEL[c.tf]}).`);}
+ $('resultFacts').replaceChildren(factGrid([['وضعیت سیاست',tr(r.status)],['نتیجهٔ تحقق‌یافته به ریسک',available?num(r.result_r):'—'],['ورود شبیه‌سازی',r.entry_price!=null?`${num(r.entry_price,5)} · ${clock(r.entry_time)}`:'—'],['خروج سیاست',r.status==='CLOSED'?`${tr(r.exit_reason)} · ${clock(r.exit_time)}`:'—'],['بیشترین حرکت موافق',num(r.mfe_r)],['بیشترین حرکت مخالف',num(r.mae_r)]]));
+ outcomeGraph(c);closePlot(c);
+ const body=elem('tbody');
+ const ev=[...c.outcome.market_path.touches.map(v=>({key:v.role,...v})),...Object.entries(c.outcome.events).filter(([k,v])=>!k.startsWith('_')&&v?.time).map(([k,v])=>({key:k,...v}))].sort((a,b)=>a.time.localeCompare(b.time));
+ for(const v of ev)body.append(tableRow([ltr(digits(v.time.slice(0,16))),term(v.key),ltr(num(v.price)),v.key==='SL'?'برخورد با حد ضرر':v.before_sl===true?'پیش از برخورد':v.before_sl===false?'پس از برخورد':'نامشخص']));
+ $('events').replaceChildren(dataTable(['زمان سرور','رویداد','قیمت','موقعیت نسبت به حد ضرر'],[...body.children]));
+ const s=statsOf(list,mode,p);
+ $('aggregate').replaceChildren(factGrid([['نتایج کامل',`${num(s.closed)} از ${num(s.signals)}`],['نرخ برد',pct(s.winRate)],['میانگین ریسک',num(s.mean)],['مجموع ریسک',num(s.total)],['بیشینهٔ افت سرمایه',num(s.dd)],['ضریب سود',num(s.profitFactor,2)],['میانگین زمان نگهداری (دقیقه)',num(s.hold,0)],['برخورد مبهم',num(s.ambiguous)]]));
+ $('sampleNote').textContent=s.closed<DATA.min_n?`تعداد نتایج کامل (${digits(s.closed)}) برای تعمیم آماری کم است؛ آستانه ${digits(DATA.min_n)} است.`:`آمار روی ${digits(s.closed)} نتیجهٔ کامل محاسبه شده است. موارد نامعلوم یا ناتمام در میانگین و نرخ برد نیامده‌اند.`;
+ equityChart(s.curve,$('equity'),$('equityReadout'));
+ paired(c,mode,p);}
+function draw(){
+ const list=filtered(),c=list.find(r=>r.id===state.id);if(!c)return;
+ const raw=c[state.tab],fallback=!raw.as_of,s=fallback?c.signal:raw,key=state.tf||c.tf;
+ $('instrumentTitle').replaceChildren(elem('bdi',DATA.symbol));$('direction').textContent=tr(c.side);$('direction').className='pill '+cls(c.side);
+ $('timing').textContent=`کندل ${TF_LABEL[c.tf]} ${date(c.open)}   |   زمان تصمیم ${clock(c.decision.decision_time)}`+(fallback?' · زمان انتشار ثبت نشده؛ این نما بازسازی کلوز کندل است.':'');
+ $('flags').replaceChildren(pill(`امتیاز ${num(c.score,0)}`),pill(TF_LABEL[c.tf]),pill(c.source==='retrospective_chart'?'برداشت گذشته‌نگر':'بازپخش تستر'));
+ for(const [id,on] of [['signalTab',state.tab==='signal'],['decisionTab',state.tab==='decision'],['baseTf',key===c.tf],['m15',key==='M15']])pressed(id,on);
+ $('baseTf').textContent=TF_LABEL[c.tf];$('m15').hidden=c.tf==='M15';$('outBase').textContent=TF_LABEL[c.tf];$('outM15').hidden=c.tf==='M15';
+ priceGraph(chartOf(c,s,key),$('price'),$('candle'),state.cursor,i=>{state.cursor=i;});
+ $('facts').replaceChildren(factGrid([['برش نمودار',date(s.as_of)],['ورود معلوم در برش',num(s.levels.entry,5)],['حد ضرر معلوم در برش',num(s.levels.sl,5)],['ریسک به واحد قیمت',num(s.levels.risk,5)]]));
+ $('gate').textContent=(fallback?'بازسازی کندل · ':'')+tr(s.core_status);$('gate').className='pill '+cls(s.core_status);
+ $('checkHead').textContent=`شرط ${TF_LABEL[c.tf]}`;
+ const condNames={C1:'کلوز نسبت به ابر فعلی',C2:'ترتیب تنکان و کیجون',C3:'چیکو نسبت به کندل مرجع',C4:'جهت ابر پیشرو'};
+ $('checks').replaceChildren(...Object.entries(s.conditions).map(([k,v])=>{const math=elem('bdi',`${num(v.lhs,5)} ${v.comparator||'—'} ${num(v.rhs,5)}`,'num');return tableRow([`${digits(k.slice(1))}. ${condNames[k]}`,math,ltr(clock(v.reference_time)),ltr(num(v.margin_r)),term(v.status)]);}));
+ const m=s.mtf,cluster=c.profiles.CORE_4_PLUS_BASE.cluster||{};
+ $('context').replaceChildren(factGrid(m.defined===false?[
+   ['تأیید تایم‌فریم بالاتر','برای سیگنال پانزده‌دقیقه‌ای تعریف‌نشده'],['پانزده‌دقیقه‌ای در تشکیل','—']]:[
+   ['پانزده‌دقیقه‌ای بسته',`${tr(m.last_closed.status)} · ${clock(m.last_closed.bar_time)}`],['پانزده‌دقیقه‌ای در تشکیل',tr(m.forming.status)]].concat([
+   ['مسیر ماژور تا هدف اول',tr(s.path_major.status)],['فاصلهٔ مانع تا ریسک',num(s.path_major.nearest_obstacle_r)],['فضای آزاد چیکو',tr(s.chikou_free.status)],['اسپرد به درصد ریسک',num(s.spread.pct_of_risk,1)+'٪'],
+   ['فیلتر رول‌اوور',s.rollover.in_window==null?'نامعلوم':s.rollover.in_window?'داخل پنجره':'بیرون پنجره'],['وضعیت خوشه',tr(cluster.status)]])));
+ $('levels').replaceChildren(...Object.entries(s.levels.tps).map(([k,v])=>pill(`هدف ${digits(k)} · ${num(v,5)}`)));
+ if(!Object.keys(s.levels.tps).length)$('levels').textContent='در این برش، هدف مشاهده‌شده در دسترس نیست.';
+ $('verdicts').replaceChildren(...Object.entries(c.profiles).map(([k,v])=>fact(tr(k),tr(v.status)+(v.reason?' · '+tr(v.reason):''))));
+ $('result').hidden=$('portfolio').hidden=!state.revealed;$('reveal').textContent=state.revealed?'پنهان‌کردن نتیجه':'نمایش نتیجه';$('reveal').setAttribute('aria-expanded',String(state.revealed));
+ if(state.revealed)outcomes(c,list);}
+for(const k of ['tf','profile','status','side','from','to'])$(k).onchange=()=>{if(k==='profile'&&$('profile').value==='ALL_BTM')$('status').value='all';state.revealed=false;state.cursor=-1;renderList();};
+$('reset').onclick=()=>{for(const k of ['tf','status','side'])$(k).value='all';for(const k of ['from','to'])$(k).value='';$('profile').value='ALL_BTM';state.revealed=false;state.cursor=-1;renderList();};
+for(const [k,tab] of [['signalTab','signal'],['decisionTab','decision']])$(k).onclick=()=>{state.tab=tab;state.revealed=false;state.cursor=-1;draw();};
+$('baseTf').onclick=()=>{state.tf=null;state.cursor=-1;draw();};
+$('m15').onclick=()=>{state.tf='M15';state.cursor=-1;draw();};
+$('reveal').onclick=()=>{state.revealed=!state.revealed;draw();};
+$('mode').onchange=$('policy').onchange=()=>{$('outRange').value=0;draw();};
+renderList();
+// Kept reachable so the charts can be compared with the engine's own output.
+window.BTM_CHARTS={chartData,higherFrame,sliceBars,closedBars,store,ICH,ORIGIN,minute};
+})();
+</script></body></html>

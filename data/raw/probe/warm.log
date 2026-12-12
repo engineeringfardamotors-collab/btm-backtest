@@ -1,0 +1,29 @@
+EURUSD.st: round 1, 7/7 months served
+EURUSD.st earliest served month 2026-06-01
+GBPUSD.st: round 1, 7/7 months served
+GBPUSD.st earliest served month 2026-06-01
+USDJPY.st: round 1, 5/7 months served
+USDJPY.st: round 2, 7/7 months served
+USDJPY.st earliest served month 2026-06-01
+USDCHF.st: round 1, 6/7 months served
+USDCHF.st: round 2, 7/7 months served
+USDCHF.st earliest served month 2026-06-01
+USDCAD.st: round 1, 5/7 months served
+USDCAD.st: round 2, 7/7 months served
+USDCAD.st earliest served month 2026-06-01
+AUDUSD.st: round 1, 6/7 months served
+AUDUSD.st: round 2, 7/7 months served
+AUDUSD.st earliest served month 2026-06-01
+NZDUSD.st: round 1, 5/7 months served
+NZDUSD.st: round 2, 7/7 months served
+NZDUSD.st earliest served month 2026-06-01
+XAUUSD.st: round 1, 7/7 months served
+XAUUSD.st earliest served month 2026-06-01
+WTISPOT.st: round 1, 7/7 months served
+WTISPOT.st earliest served month 2026-06-01
+BRENTSPOT.st: round 1, 7/7 months served
+BRENTSPOT.st earliest served month 2026-06-01
+DowJones.st: round 1, 7/7 months served
+DowJones.st earliest served month 2026-06-01
+report -> C:\Users\Ehsan\.zcode\workspace\draft-8b886d42-9661-4e42-a77d-b20705802a09\btm-backtest\data\raw\probe\tick_history.json
+exit=0

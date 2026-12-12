@@ -187,3 +187,22 @@ def test_orphaned_agents_are_stopped_only_under_a_dead_parent(monkeypatch):
     assert '$_.ParentProcessId -eq $env:BTM_PARENT' in script and '$_.ExecutablePath -ieq $env:BTM_AGENT' in script
     assert options['env']['BTM_PARENT'] == '4242'
     assert options['env']['BTM_AGENT'] == str(Path('C:/Program Files/Terminal/metatester64.exe'))
+
+
+def test_archived_journals_are_packed_and_checked_against_the_recorded_hash(tmp_path, capture, capsys):
+    batch, job, journal, _ = capture
+    hb.finish(tmp_path, batch, job)
+    hb.save(tmp_path / 'queue.json', batch)
+    archived, packed = tmp_path / 'unique' / journal.name, tmp_path / 'unique' / (journal.name + '.gz')
+    hb.main(['pack', '--batch', str(tmp_path)])
+    assert not archived.exists() and packed.read_bytes()[:2] == b'\x1f\x8b'
+    hb.main(['pack', '--batch', str(tmp_path)])
+    assert capsys.readouterr().out.splitlines()[-1] == '0 journals packed, 0.0 MB to 0.0 MB'
+    assert hb.load_archive([archived], batch['server']) == hb.load_archive([journal], batch['server'])
+    hb.main(['verify', '--batch', str(tmp_path)])
+    assert capsys.readouterr().out.splitlines()[-1] == '1 journals intact'
+    packed.write_bytes(packed.read_bytes()[:-4])
+    with pytest.raises(SystemExit) as stopped:
+        hb.main(['verify', '--batch', str(tmp_path)])
+    assert stopped.value.code == 1
+    assert capsys.readouterr().err.strip().endswith('1 of 1 journals are not intact')

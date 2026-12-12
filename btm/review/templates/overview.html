@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-zcode-design data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نمای کلان سیگنال‌های BTM PRO</title>
+<style>/*__COMMON_CSS__*/</style></head>
+<body><main>
+<header class="mast bar"><div class="flex"><span class="brand">BTM</span><strong>دفتر بازبینی معاملات</strong></div><button id="theme">نمای روشن</button></header>
+<nav class="nav" id="nav" aria-label="صفحات داشبورد"></nav>
+<h1>نمای کلان سیگنال‌های <bdi>BTM PRO</bdi></h1><p class="intro muted" id="intro"></p>
+<section id="kpis" class="kpis" aria-label="خلاصهٔ مطالعه"></section>
+<div class="box toolbar"><label>نمای ورود<select id="profile"></select></label><label>مدل قیمت<select id="mode"><option value="execution_simulated">اجرای شبیه‌سازی‌شده</option><option value="chart">فرض ورود روی خط نمودار</option></select></label><label>سیاست خروج<select id="policy"></select></label><p class="note" id="scopenote"></p></div>
+<section class="box"><h2>پوشش برداشت</h2><p class="note">هر ترکیب یک بازپخش جداگانهٔ تستر با تیک واقعی است. «تأییدشده» یعنی شمار تیک اجرا با تاریخچهٔ بروکر برابر بوده و برداشت سالم بوده است.</p><div id="coverage" class="scroll"></div></section>
+<section class="box"><h2>آمار هر نماد و تایم‌فریم</h2><p class="note" id="groupnote"></p><div id="groups" class="scroll"></div></section>
+<section class="box"><details><summary>خلاصهٔ هر نماد در هر سه تایم‌فریم</summary><div id="symbols" class="scroll"></div></details></section>
+<div class="cols">
+<section class="box"><h2>ریسک تجمعی به تفکیک تایم‌فریم</h2><p class="note">سیگنال‌ها به ترتیب زمان تصمیمچیده شده‌اند. نوار پایین هر نمودار، افت سرمایه از سقف را نشان می‌دهد.</p><div id="equities" class="stack"></div></section>
+<section class="box"><h2>مقایسهٔ سیاست‌های خروج</h2><p class="note">روی سیگنال‌های پذیرفته‌شده در نمای «پایه با فیلترهای ورود» از همهٔ نمادها، با مدل قیمت انتخابی.</p><div id="exit" class="scroll"></div></section>
+</div>
+<section class="box"><h2>اثر الزام تأیید پانزده‌دقیقه‌ای</h2><p class="note">سیگنال‌های پذیرفته‌شده در نمای پایه به سه گروه تأیید، رد و نامعلومِ تایم‌فریم بالاتر تقسیم می‌شوند و نتیجهٔ همان سیاست خروج در هر گروه دیده می‌شود.</p><div id="paired" class="cols"></div></section>
+<div class="cols">
+<section class="box"><h2>امتیاز BTM و نتیجه</h2><p class="note">نتایج کامل سیگنال‌های پذیرفته‌شده در نمای پایه، مدل اجرای شبیه‌سازی‌شده.</p><div id="score"></div></section>
+<section class="box"><h2>جهت سیگنال</h2><p class="note">همان مبنای جدول امتیاز.</p><div id="direction"></div></section>
+</div>
+<section class="box"><h2>ساعت سرور و روز هفته</h2><p class="note">زمان تصمیم به ساعت سرور کارگزار. ستون‌های کم‌شمار را جدا بازبینی کنید.</p><div id="hour" class="cols"></div><div id="weekday" class="cols"></div></section>
+<section class="box"><h2>کیفیت ثبت و وضعیت ورود</h2><p class="note">دلیل‌های پذیرفتن‌نشدن در نمای پایه و وضعیت پوشش نتیجه برای هر ترکیب.</p><div id="quality" class="scroll"></div></section>
+<section class="box"><h2>روش و محدودیت‌ها</h2><ul id="notes"></ul></section>
+<footer id="foot"></footer></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>/*__COMMON_JS__*/</script>
+<script>
+(()=>{
+const DATA=JSON.parse($('data').textContent),S=DATA.study,groups=Object.values(DATA.groups);
+bindTheme();
+ORIGIN=S.start;
+const month=t=>`${digits(t.slice(8,10))} ${MONTHS[Number(t.slice(5,7))]} ${digits(t.slice(0,4))}`;
+const pair=s=>{const span=elem('span');span.append(name(s)+' ',elem('bdi',s));return span;};
+const codes=text=>text?String(text).split(';').filter(Boolean).map(tr).join('، '):'';
+for(const [target,file] of Object.entries(DATA.symbol_pages)){const a=elem('a',name(target));a.href=file;$('nav').append(a);}
+for(const view of DATA.views){const o=elem('option',tr(view));o.value=view;$('profile').append(o);}
+for(const policy of DATA.main){const o=elem('option',tr(policy));o.value=policy;$('policy').append(o);}
+$('profile').value='CORE_4_PLUS_BASE';$('policy').value='BASE';
+$('intro').textContent=`بازهٔ پژوهش از ${month(S.start)} تا ${month(S.until)} · زمان سرور کارگزار ${S.server} · ${digits(groups.length)} ترکیبِ نماد و تایم‌فریم`;
+const total=groups.reduce((n,g)=>n+g.signals,0),done=DATA.coverage.filter(r=>r.status==='complete').length;
+$('kpis').replaceChildren();
+for(const [label,value] of [['سیگنال ارزیابی‌شده',num(total)],['نماد',num(new Set(groups.map(g=>g.symbol)).size)],['ترکیب تأییدشده از کل برداشت',`${digits(done)} از ${digits(DATA.coverage.length)}`],['سیگنال بدون زمان آمادگی',num(groups.reduce((n,g)=>n+g.signals-g.ready,0))]]){const box=elem('div',null,'kpi');box.append(elem('strong',value),elem('span',label));$('kpis').append(box);}
+const doneSignals=()=>groups.reduce((n,g)=>n+g.stats.CORE_4_PLUS_BASE.execution_simulated.BASE.signals,0);
+function coverage(){
+ const rows=DATA.coverage.map(r=>tableRow([pair(r.symbol),TF_LABEL[r.tf]||r.tf,term(r.status),ltr(num(r.anchors)),ltr(num(r.ready)),ltr(num(r.incomplete)),ltr(num(r.ticks)),ltr(num(r.broker_ticks)),ltr(num(r.gaps)),r.issues?elem('bdi',codes(r.issues)):elem('span','—')]));
+ $('coverage').replaceChildren(scroll(dataTable(['نماد','تایم‌فریم','وضعیت برداشت','سیگنال','آماده','ناقص','تیک اجرا','تیک بروکر','شکاف','یادداشت'],rows)));}
+function statColumns(){return ['نتیجهٔ کامل','نرخ برد','میانگین ریسک','مجموع ریسک','بیشینهٔ افت','ضریب سود','نگهداری (دقیقه)'];}
+function statCells(s){return [ltr(num(s.closed)),ltr(pct(s.win_rate)),ltr(num(s.mean_r)),ltr(num(s.total_r)),ltr(num(s.max_dd)),ltr(num(s.profit_factor,2)),ltr(num(s.avg_hold_min,0)),s.low_sample?pill('نمونهٔ کم','FAIL'):pill('نمونهٔ کافی','PASS')];}
+function tables(){
+ const view=$('profile').value,mode=$('mode').value,p=$('policy').value;
+ $('scopenote').textContent=`انتخاب فعلی: نمای «${tr(view)}»، ${tr(mode)}، سیاست «${tr(p)}». آمار فقط روی سیگنال‌های پذیرفته‌شده در این نما حساب می‌شود و سیگنال نامعلوم یا ناتمام وارد میانگین نمی‌شود.`;
+ $('groups').replaceChildren(scroll(dataTable(['نماد','تایم‌فریم','سیگنال','چهار شرط تأیید','پذیرفته در نما',...statColumns(),'برآورد'],
+   groups.map(g=>tableRow([pair(g.symbol),TF_LABEL[g.tf]||g.tf,ltr(num(g.signals)),ltr(pct((g.core.PASS||0)/g.signals)),ltr(num(g.stats[view][mode][p].signals)),...statCells(g.stats[view][mode][p])])))));
+ $('groupnote').textContent=`ستون «چهار شرط تأیید» سهم سیگنال‌هایی است که در لحظهٔ تصمیم هر چهار شرط ایچیموکو را دارند. «نمونهٔ کم» یعنی کمتر از ${digits(DATA.min_n)} نتیجهٔ کامل.`;
+ const symbols=Object.entries(DATA.symbols).map(([symbol,s])=>tableRow([pair(symbol),ltr(num(s.signals)),ltr(num(s[view][mode][p].signals)),...statCells(s[view][mode][p])]));
+ $('symbols').replaceChildren(scroll(dataTable(['نماد','سیگنال','پذیرفته در نما',...statColumns()],symbols)));
+}
+function equities(){
+ const view=$('profile').value,mode=$('mode').value,p=$('policy').value,box=$('equities');box.replaceChildren();
+ for(const [tf,t] of Object.entries(DATA.timeframes)){
+   const series=t.equity[view][mode][p],part=elem('section'),title=elem('div',null,'bar');
+   title.append(elem('h3',`تایم‌فریم ${TF_LABEL[tf]||tf}`),pill(`ریسک تجمعی ${num(series.at(-1)?.[1],2)}`,'NEUTRAL'));
+   const readout=elem('div',null,'readout');
+   part.append(title,readout);box.append(part);
+   equityChart(series,svg(part,'svg',{class:'line',viewBox:'0 0 900 200',role:'img',tabindex:0,'aria-label':`ریسک تجمعی تایم‌فریم ${tf}`}),readout);}}
+function exits(){
+ const mode=$('mode').value,rows=[];
+ for(const [tf,t] of Object.entries(DATA.timeframes))for(const policy of Object.keys(S.strategies))rows.push(tableRow([TF_LABEL[tf]||tf,term(policy),...statCells(t.exit[mode][policy])]));
+ $('exit').replaceChildren(scroll(dataTable(['تایم‌فریم','سیاست خروج',...statColumns()],rows)));}
+function paired(){
+ const mode=$('mode').value,p=$('policy').value,box=$('paired');box.replaceChildren();
+ for(const [tf,byMode] of Object.entries(DATA.paired)){const report=byMode[mode][p],part=elem('section'),{groups,coverage,drawdown,removed_losses,missed_profits,breakevens,low_sample}=report;
+  const eligible=Object.values(groups).reduce((n,g)=>n+g.n_signals,0);
+  const head=elem('div',null,'bar');head.append(elem('h3',`تایم‌فریم ${TF_LABEL[tf]||tf}`),pill(`${num(eligible)} سیگنال با پایهٔ قطعی`,'NEUTRAL'));
+  const body=elem('tbody');
+  for(const status of ['PASS','FAIL','UNKNOWN']){const g=groups[status];body.append(tableRow([term(status),ltr(num(g.n_signals)),ltr(num(g.n_outcomes)),ltr(g.win_rate==null?'—':pct(g.win_rate)),ltr(num(g.mean_net_r)),ltr(num(g.total_net_r))]));}
+  const measured=eligible>0&&(groups.FAIL.n_signals===0||groups.FAIL.n_outcomes>0);
+  part.append(head,elem('p',`پایهٔ نامعلوم: ${num(coverage.unknown_base)} · نتیجهٔ ناتمام یا ناموجود: ${num(coverage.missing_outcomes)} · ${tr(mode)}، ${tr(p)}`,'note'),
+    scroll(dataTable(['تأیید پانزده‌دقیقه‌ای','سیگنال','نتیجهٔ کامل','نرخ برد','میانگین ریسک خالص','مجموع ریسک خالص'],[...body.children])),
+    factGrid([['بیشینهٔ افت سرمایه · پایه',num(drawdown.CORE_4_PLUS_BASE)],['بیشینهٔ افت سرمایه · با تأیید پانزده‌دقیقه‌ای',num(drawdown.CORE_4_PLUS_M15)],
+      ['زیان حذف‌شده',measured?`${num(removed_losses.count)} مورد · ${num(removed_losses.sum_net_r)} ریسک`:'—'],['سود ازدست‌رفته',measured?`${num(missed_profits.count)} مورد · ${num(missed_profits.sum_net_r)} ریسک`:'—'],['سربه‌سر حذف‌شده',measured?`${num(breakevens.count)} مورد · ${num(breakevens.sum_net_r)} ریسک`:'—']]));
+  if(!eligible)part.append(elem('p','پذیرش قطعی پایه ثبت نشده است؛ اثر الزام در این مجموعه قابل برآورد نیست.','note'));
+  else if(low_sample||Object.values(groups).some(g=>g.low_sample))part.append(elem('p',`تعداد نتایج کامل برای مقایسهٔ آماری گروه‌ها کم است (آستانه ${digits(DATA.min_n)}).`,'note'));
+  box.append(part);}}
+function breakdowns(){
+ const p=$('policy').value;
+ const table=(data,order,label)=>{const body=elem('tbody');for(const key of order){const b=data[key];if(!b)continue;body.append(tableRow([WEEKDAYS[key]||(labels[key]?term(key):digits(key)),ltr(num(b.n)),ltr(pct(b.win_rate)),ltr(num(b.mean_r)),ltr(num(b.total_r))]));}
+   return dataTable([label,'نتیجهٔ کامل','نرخ برد','میانگین ریسک','مجموع ریسک'],[...body.children]);};
+ $('score').replaceChildren();$('direction').replaceChildren();$('hour').replaceChildren();$('weekday').replaceChildren();
+ for(const [tf,t] of Object.entries(DATA.timeframes)){
+   const part=elem('section');part.append(elem('h3',TF_LABEL[tf]||tf),scroll(table(t.score[p],['0–59','60–69','70–79','80–89','90–100','نامعلوم'],'امتیاز BTM')));$('score').append(part);
+   const d=elem('section');d.append(elem('h3',TF_LABEL[tf]||tf),scroll(table(t.direction[p],['BUY','SELL'],'جهت')));$('direction').append(d);
+   const h=elem('section');h.append(elem('h3',TF_LABEL[tf]||tf),scroll(table(t.hour[p],[...Array(24).keys()].map(String),'ساعت سرور')));$('hour').append(h);
+   const w=elem('section');w.append(elem('h3',TF_LABEL[tf]||tf),scroll(table(t.weekday[p],Object.keys(WEEKDAYS),'روز هفته')));$('weekday').append(w);}}
+function quality(){
+ const rows=[];
+ for(const g of groups){const take=(object,keys)=>keys.map(k=>`${tr(k)} ${num(object[k]||0)}`).join(' · ');
+  rows.push(tableRow([pair(g.symbol),TF_LABEL[g.tf]||g.tf,elem('span',take(g.execution,['READY','REEVALUATED','PENDING_LATE_POLICY','REJECTED_LATE','UNKNOWN'])),
+    elem('span',take(g.coverage,['COMPLETE','INCOMPLETE','UNAVAILABLE'])),elem('span',take(g.confirmation,['PASS','MARGINAL','FAIL','UNKNOWN','UNDEFINED'])),
+    g.reasons.CORE_4_PLUS_BASE?elem('span',Object.entries(g.reasons.CORE_4_PLUS_BASE).map(([k,v])=>`${tr(k)} ${num(v)}`).join(' · ')):elem('span','—')]));}
+ $('quality').replaceChildren(scroll(dataTable(['نماد','تایم‌فریم','وضعیت ورود','پوشش نتیجه','تأیید تایم‌فریم بالاتر','دلیل وضعیت در نمای پایه'],rows)));}
+function notes(){
+ const windows=Object.entries(S.session_windows||{}).map(([symbol,[from,to]])=>`${name(symbol)} ${digits(from.slice(0,5))} تا ${digits(to.slice(0,5))}`).join('؛ ');
+ const items=[
+  'منبع داده: قیمت‌ها از ترمینال کارگزار و سیگنال‌ها از بازپخش بصری اندیکاتور روی تیک واقعی. شمار تیک هر اجرا با تاریخچهٔ بروکر برابر است.',
+  'لحظهٔ تصمیم، اولین تیک بعد از بسته‌شدن کندل سیگنال در همان تایم‌فریم است. هر تصمیم فقط از دادهٔ قبل از خودش استفاده می‌کند و آزمون‌های خودکار این را بررسی می‌کنند.',
+  'چهار شرط اصلی روی کندل‌های خودِ سیگنال محاسبه می‌شود (۹، ۲۶، ۵۲ و جابه‌جایی ۲۶).',
+  `نمای پایه یعنی چهار شرط تأییدشده، بیرون از پنجرهٔ رول‌اوور و بدون تکرار خوشه (${digits(S.cluster_minutes)} دقیقه).`,
+  `تأیید تایم‌فریم بالاتر روی کندل بستهٔ پانزده‌دقیقه‌ای است. برای سیگنال‌های پانزده‌دقیقه‌ای تایم‌فریم بالاتری تعریف نشده و آن نمای «نامعلوم» است.`,
+  `پنجرهٔ رول‌اوور نمادهای بدون شکاف روزانه: ${digits(S.default_window[0])} تا ${digits(S.default_window[1])} سرور.${windows?' بقیه از شکاف روزانهٔ دادهٔ قیمت خوانده شده‌اند: '+windows+'.':''}`,
+  'گروه‌های همبستگی فقط نمادهای همین مطالعه را در بر می‌گیرند؛ سیگنال‌های نمادهای هم‌گروه دیگر دیده نشده‌اند.',
+  `افق نگهداری ${digits(S.holding_hours)} ساعت برای هر سه تایم‌فریم است؛ قوانین خروج بر حسب کندلِ همان تایم‌فریم شمرده می‌شوند.`,
+  `در اجرای شبیه‌سازی‌شده ورود با اسپرد لحظهٔ تصمیم انجام می‌شود و ترتیب برخورد مبهم به صورت ${S.intrabar_rule==='pessimistic'?'بدبینانه (اول حد ضرر)':'خوش‌بینانه'} فرض می‌شود.`,
+  'سیاست سیگنال دیررس تعیین نشده است؛ چنین سیگنالی در نمای پایه «نامعلوم» می‌ماند.',
+  'سیاست «خروج کامل» به شرط B3 نیاز دارد که هنوز تعریف نشده و نتیجه‌ای تولید نمی‌کند.',
+  `کمتر از ${digits(DATA.min_n)} نتیجهٔ کامل «نمونهٔ کم» است و برای نتیجه‌گیری آماری کافی نیست.`,
+  'همهٔ نتایج بازپخش و شبیه‌سازی‌اند، نه معاملهٔ واقعی.'];
+ $('notes').replaceChildren(...items.map(text=>elem('li',text)));
+ $('foot').textContent='ساخته‌شده در '+S.built.replace('T',' ')+' · شناسهٔ تنظیمات '+S.config+' · موتور ارزیابی نسخهٔ '+S.engine;}
+coverage();tables();equities();exits();breakdowns();quality();notes();
+for(const id of ['profile','mode','policy'])$(id).onchange=()=>{tables();equities();exits();paired();breakdowns();};
+paired();
+})();
+</script></body></html>

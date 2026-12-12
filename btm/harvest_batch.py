@@ -17,7 +17,8 @@ from pathlib import Path
 import pandas as pd
 
 from btm.data.loaders import load_symbol
-from btm.review.archive import load_archive, load_coverage
+from btm.review.archive import digest as journal_digest
+from btm.review.archive import journal_path, load_archive, load_coverage, pack as pack_journal
 
 ROOT = Path(__file__).resolve().parents[1]
 PRICES = ROOT / 'data/raw/eplanet-2026-11-01_to_2026-12-12'
@@ -384,6 +385,58 @@ def exports(folder, batch):
     save(folder / 'signals.json', list(signals.values()))
 
 
+def archived(folder, batch):
+    """The journal of every finished attempt, raw or packed."""
+    for job in batch['jobs']:
+        attempt = job['attempts'][-1] if job['attempts'] else {}
+        if attempt.get('journal') and job['status'] != 'running':
+            yield attempt, journal_path(folder / attempt['tag'] / attempt['journal'])
+
+
+def journal_state(path, recorded) -> str | None:
+    """None when a journal holds what its capture recorded, else what is wrong with it."""
+    if not recorded:
+        return 'has no hash recorded for its capture'
+    if not path.is_file():
+        return 'missing'
+    try:
+        return None if journal_digest(path) == recorded else 'differs from the hash recorded for its capture'
+    except (OSError, EOFError) as exc:
+        return f'cannot be read ({type(exc).__name__})'
+
+
+def pack(args):
+    """Gzip every archived journal: git would rewrite the line endings of the raw text."""
+    folder = args.batch.resolve()
+    batch = read(folder / 'queue.json')
+    sizes, done = [0, 0], 0
+    for attempt, path in archived(folder, batch):
+        problem = journal_state(path, attempt.get('sha256'))
+        if problem:
+            raise ValueError(f"{attempt['journal']}: {problem}")
+        if path.name.endswith('.gz'):
+            continue
+        sizes[0] += path.stat().st_size
+        sizes[1] += pack_journal(path).stat().st_size
+        done += 1
+    print(f'{done} journals packed, {sizes[0] / 2**20:.1f} MB to {sizes[1] / 2**20:.1f} MB', flush=True)
+
+
+def verify(args):
+    """Read every archived journal and compare it with the hash its capture recorded."""
+    folder = args.batch.resolve()
+    batch = read(folder / 'queue.json')
+    count = broken = 0
+    for attempt, path in archived(folder, batch):
+        problem = journal_state(path, attempt.get('sha256'))
+        count += 1
+        broken += bool(problem)
+        print(attempt['journal'], problem or 'ok', flush=True)
+    if broken:
+        raise ValueError(f'{broken} of {count} journals are not intact')
+    print(f'{count} journals intact', flush=True)
+
+
 def run(args):
     folder = args.batch.resolve()
     path = folder / 'queue.json'
@@ -470,7 +523,9 @@ def main(argv=None):
                          help='Pause after this many captures in a row need review')
     execute.add_argument('--retry', action='store_true', help='Repeat a job marked for review with a fresh tag')
     status = commands.add_parser('status')
-    for cmd in (prep, execute, status):
+    store = commands.add_parser('pack', help='Gzip the archived journals; readers accept both forms')
+    check = commands.add_parser('verify', help='Compare every archived journal with its recorded hash')
+    for cmd in (prep, execute, status, store, check):
         cmd.add_argument('--batch', type=Path, required=True)
     args = parser.parse_args(argv)
     try:
@@ -480,6 +535,10 @@ def main(argv=None):
             batch = read(args.batch / 'queue.json')
             for job in batch['jobs']:
                 print(job['symbol'], job['tf'], job['status'], len(job['attempts']))
+        elif args.action == 'pack':
+            pack(args)
+        elif args.action == 'verify':
+            verify(args)
         else:
             run(args)
     except KeyboardInterrupt:

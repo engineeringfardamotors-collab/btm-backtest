@@ -22,6 +22,16 @@ data/out/review-smoke-v1/
 data/results.sqlite
 data/results.sqlite-*
 
+# Batch journals are stored gzip-packed (`py -3.12 -m btm.harvest_batch pack`):
+# git would rewrite the line endings of the raw text.
+data/out/harvest-*/**/observations_*.jsonl
+
+# Dashboards are rebuilt from the study in seconds (`py -3.12 -m btm.review.study_dash build`).
+data/out/dashboards/
+
+# Deferred six-month window: its M1 bars are incomplete until pulled in short chunks.
+data/raw/eplanet-2026-06-12_to_2026-12-12/
+
 # OS / editor
 Thumbs.db
 desktop.ini

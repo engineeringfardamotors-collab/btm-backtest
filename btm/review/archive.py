@@ -4,12 +4,15 @@ load_archive accepts capture JSONL, SignalExporter object CSV and legacy harvest
 Each revision is a full snapshot, not a patch. Frames contain every BTM object on
 one chart, including unmatched objects. Only a level's first time anchor identifies
 its signal. A chart dump's object creation timestamps are *not* observation times.
+A journal is read raw (`*.jsonl`) or gzip-packed (`*.jsonl.gz`); pack() turns the
+first into the second without changing a byte of its content.
 """
 from __future__ import annotations
 
 import csv
 from collections import defaultdict
 from datetime import datetime
+import gzip
 import hashlib
 import io
 import json
@@ -17,6 +20,7 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 from urllib.parse import quote
 
 
@@ -170,12 +174,61 @@ def _ready(row):
 def _paths(paths):
     if isinstance(paths, (str, Path)):
         paths = [paths]
-    return sorted({Path(path).resolve() for path in paths})
+    return sorted({journal_path(Path(path).resolve()) for path in paths})
+
+
+def journal_path(path) -> Path:
+    """The journal itself, or its packed copy once the raw file has been removed."""
+    path = Path(path)
+    packed = path.with_name(path.name + '.gz')
+    return packed if not path.is_file() and packed.is_file() else path
+
+
+def open_journal(path):
+    """Open a journal for reading, raw or gzip-packed."""
+    path = journal_path(path)
+    return gzip.open(path, 'rb') if path.name.endswith('.gz') else path.open('rb')
+
+
+def digest(path) -> str:
+    """SHA-256 of the content a journal holds, whatever its storage."""
+    with open_journal(path) as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def _zipped_digest(path) -> str:
+    with gzip.open(path, 'rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def pack(path) -> Path:
+    """Replace a raw journal with a byte-exact gzip copy, for storage in git.
+
+    git rewrites the line endings of a text file; a compressed copy keeps the
+    bytes the capture wrote. The header names no file and no time, so the same
+    journal always packs to the same bytes. The copy is read back and compared
+    with the original before the original is removed.
+    """
+    path = Path(path)
+    target = path.with_name(path.name + '.gz')
+    if not target.is_file():
+        temp = target.with_name(target.name + '.copying')
+        with path.open('rb') as source, temp.open('wb') as sink:
+            with gzip.GzipFile(filename='', mode='wb', fileobj=sink, mtime=0, compresslevel=9) as zipped:
+                shutil.copyfileobj(source, zipped, 1 << 20)
+        if _zipped_digest(temp) != digest(path):
+            temp.unlink()
+            raise ValueError(f'{path}: the packed copy does not read back as the original')
+        os.replace(temp, target)
+    if _zipped_digest(target) != digest(path):
+        raise ValueError(f'{path}: an older packed copy differs from the journal')
+    path.unlink()
+    return target
 
 
 def _events(path, server):
     last = None
-    with path.open('rb') as stream:
+    with open_journal(path) as stream:
         for line_no, line in enumerate(stream, 1):
             if not line.strip():
                 continue
@@ -216,7 +269,7 @@ def _revision(state, source, kind, when=None, run=None, revision=None, spread=No
 def _collect(paths, server):
     records, frames = defaultdict(list), defaultdict(dict)
     for path in _paths(paths):
-        if path.suffix.lower() == '.jsonl':
+        if path.name.endswith(('.jsonl', '.jsonl.gz')):
             for e in _events(path, server):
                 if e['kind'] == 'frame':
                     batch = frames[_run_key(e)]
@@ -321,7 +374,7 @@ def load_coverage(paths, server) -> list[dict]:
     """
     groups, bounds, legacy = defaultdict(dict), {}, []
     for path in _paths(paths):
-        if path.suffix.lower() != '.jsonl':
+        if not path.name.endswith(('.jsonl', '.jsonl.gz')):
             legacy.append(dict(path=str(path), data_quality='unknown', status='unknown',
                                requested_start=None, requested_end=None, observed_start=None, observed_end=None))
             continue
