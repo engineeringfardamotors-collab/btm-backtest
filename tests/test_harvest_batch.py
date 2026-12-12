@@ -1,5 +1,6 @@
 import json
 from contextlib import nullcontext
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -114,3 +115,75 @@ def test_ini_uses_visual_archive_and_real_ticks(capture):
     ini = hb.tester_ini(batch, job, 'tag123').splitlines()
     assert 'Expert=btm\\SignalHarvesterFast.ex5' in ini
     assert 'InpLegacyCsv=false||true||false||true||N' in ini
+
+
+@pytest.fixture
+def terminal_api(monkeypatch):
+    """A fake MetaTrader5 package that starts one terminal on initialize, as the real package does."""
+    import sys
+    import types
+
+    import pandas as pd
+
+    state = {'pids': [11], 'closes': [], 'stuck': None}
+    api = types.ModuleType('MetaTrader5')
+    api.COPY_TICKS_ALL = 1
+
+    def initialize(path, timeout=0):
+        state['pids'].append(22)
+        return True
+
+    api.initialize, api.shutdown = initialize, lambda: None
+    api.copy_ticks_range = lambda symbol, start, stop, mode: [1, 2, 3, 4, 5]
+    monkeypatch.setitem(sys.modules, 'MetaTrader5', api)
+    monkeypatch.setattr(hb, 'terminal_pids', lambda terminal: list(state['pids']))
+
+    def close(pid):
+        state['closes'].append(pid)
+        if pid == state['stuck']:
+            return False
+        state['pids'].remove(pid)
+        return True
+
+    monkeypatch.setattr(hb, 'close_terminal', close)
+    state['count'] = lambda: hb.broker_tick_count(
+        'EURUSD.st', pd.Timestamp('2026-11-02 10:00'), pd.Timestamp('2026-11-02 11:00'))
+    return state
+
+
+def test_tick_validation_closes_only_the_terminal_it_started(terminal_api):
+    state = terminal_api
+    assert state['count']() == 5
+    # The user's terminal (11) stays open; the one started for the query (22) is closed.
+    assert state['closes'] == [22] and state['pids'] == [11]
+
+
+def test_tick_validation_reports_a_terminal_that_will_not_close(terminal_api):
+    state = terminal_api
+    state['stuck'] = 22
+    with pytest.raises(ValueError, match='did not close'):
+        state['count']()
+
+
+def test_running_terminals_are_found_for_either_path_spelling(monkeypatch):
+    calls = []
+    monkeypatch.setattr(hb.subprocess, 'run',
+                        lambda *a, **kw: calls.append(kw['env']['BTM_TESTER_EXE']) or SimpleNamespace(stdout='5\n'))
+    assert hb.terminal_pids('C:/Program Files/Terminal/terminal64.exe') == [5]
+    assert hb.terminal_pids(Path('C:/Program Files/Terminal/terminal64.exe')) == [5]
+    assert calls == [str(Path('C:/Program Files/Terminal/terminal64.exe'))] * 2
+
+
+def test_orphaned_agents_are_stopped_only_under_a_dead_parent(monkeypatch):
+    from pathlib import Path
+
+    calls = []
+    monkeypatch.setattr(hb.subprocess, 'run',
+                        lambda *a, **kw: calls.append((a, kw)) or SimpleNamespace(stdout=''))
+    hb.reap_agents(Path('C:/Program Files/Terminal/terminal64.exe'), 4242)
+    (command,), options = calls[0]
+    script = command[-1]
+    assert 'if (!(Get-Process -Id $env:BTM_PARENT' in script and 'Stop-Process' in script
+    assert '$_.ParentProcessId -eq $env:BTM_PARENT' in script and '$_.ExecutablePath -ieq $env:BTM_AGENT' in script
+    assert options['env']['BTM_PARENT'] == '4242'
+    assert options['env']['BTM_AGENT'] == str(Path('C:/Program Files/Terminal/metatester64.exe'))

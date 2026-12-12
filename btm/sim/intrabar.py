@@ -49,13 +49,27 @@ def load_ticks(path):
 
 
 def _matches_ohlc(values, row, tolerance):
-    return np.allclose(values, row[:4], rtol=0, atol=tolerance)
+    # A NaN never matches: the comparison is False, as with allclose.
+    return bool((np.abs(np.asarray(values, float) - row[:4]) <= tolerance).all())
+
+
+def _valid_ohlc_rows(rows):
+    """Validity of each OHLC row: finite, low <= min(open, close), high >= max(open, close)."""
+    o, h, l, c = rows[:, 0], rows[:, 1], rows[:, 2], rows[:, 3]
+    return np.isfinite(rows[:, :4]).all(axis=1) & (l <= np.minimum(o, c)) & (h >= np.maximum(o, c))
 
 
 def _valid_ohlc(rows):
-    o, h, l, c = rows[:, :4].T
-    return (np.isfinite(rows[:, :4]).all() and (l <= np.minimum(o, c)).all()
-            and (h >= np.maximum(o, c)).all())
+    return bool(_valid_ohlc_rows(np.atleast_2d(rows)).all())
+
+
+def _stamps(market, name, index):
+    """Timestamps of an index, built once per market; building them per bar is the slow part."""
+    cached = getattr(market, name, None)
+    if cached is None or len(cached) != len(index) or cached[0] != index[0] or cached[-1] != index[-1]:
+        cached = index.to_numpy(dtype=object)
+        setattr(market, name, cached)
+    return cached
 
 
 def _quote(t, row, precision):
@@ -63,62 +77,93 @@ def _quote(t, row, precision):
     return QuoteBar(t, o, h, l, c, spread if isfinite(spread) and spread >= 0 else None, precision)
 
 
+def holding_bars(market, cfg) -> int:
+    """Bars of the market's own timeframe that cover the configured holding time.
+
+    `sim.max_holding_bars` is counted on the config base timeframe (576 M5 bars
+    = 48 hours). Every timeframe gets the same length of time, so results of M1,
+    M5 and M15 signals are comparable.
+    """
+    base = int(cfg.get('time.base_tf_minutes', 5))
+    tf = int(getattr(market, 'base_minutes', base))
+    return max(1, int(cfg.get('sim.max_holding_bars', 576)) * base // tf)
+
+
+def bar_minutes(market, cfg) -> int:
+    """Length of one base bar of the market, in minutes."""
+    return int(getattr(market, 'base_minutes', cfg.get('time.base_tf_minutes', 5)))
+
+
 def price_path(market, cfg, opened, *, strict=True):
-    """Finest verified sequence per M5 bar. Gaps censor a strict review.
+    """Finest verified sequence per base bar. Gaps censor a strict review.
 
     Lower-resolution fallbacks include the whole parent interval. Partial ticks
-    or incomplete M1 bars cannot establish ordering across missing prices.
+    or incomplete finer bars cannot establish ordering across missing prices.
     """
     m5 = market.m5
     t0 = market.pos(opened)
-    tf = int(cfg.get('time.base_tf_minutes', 5))
+    tf = bar_minutes(market, cfg)
     delta = pd.Timedelta(minutes=tf)
-    limit = int(cfg.get('sim.max_holding_bars', 576))
+    limit = holding_bars(market, cfg)
     cols = ['open', 'high', 'low', 'close', 'spread_price']
     rows = m5[cols].to_numpy(float)
     m1 = market.m1 if cfg.get('sim.use_m1', True) else None
     minute_rows = m1[cols].to_numpy(float) if m1 is not None else None
+    # Length of the finer bars held in the `m1` slot (M1 under M5, M5 under M15).
+    step = int(getattr(market, 'finer_minutes', 1))
+    sub_label, base_label = f'M{step}', f'M{tf}'
     ticks = getattr(market, 'ticks', None)
     tick_rows = ticks[['bid','ask']].to_numpy(float) if ticks is not None else None
     volume = m5['tick_volume'].to_numpy(float) if 'tick_volume' in m5 else None
-    counts = {'tick':0, 'M1':0, 'M5':0}
+    # Raw arrays: searching and slicing them per bar is far cheaper than pandas objects.
+    base_times = m5.index.values
+    base_stamps = _stamps(market, '_base_stamps', m5.index)
+    sub_times = m1.index.values if m1 is not None else None
+    sub_stamps = _stamps(market, '_sub_stamps', m1.index) if m1 is not None else None
+    tick_times = ticks.index.values if ticks is not None else None
+    tick_stamps = _stamps(market, '_tick_stamps', ticks.index) if ticks is not None else None
+    delta64, step64, per = np.timedelta64(tf, 'm'), np.timedelta64(step, 'm'), tf // step
+    counts = {'tick':0, sub_label:0, base_label:0}
     fallback = {'incomplete_ticks':0, 'incomplete_m1':0}
     path = PricePath()
     expected = opened + delta
     reason = 'end_of_data'
     tolerance = max(float(market.point) * .01, 1e-12)
-    for i in range(t0 + 1, min(t0 + limit + 1, len(rows))):
-        t, row = m5.index[i], rows[i]
-        end = t + delta
+    first, last = t0 + 1, min(t0 + limit + 1, len(rows))
+    valid = _valid_ohlc_rows(rows[first:last])
+    for k, i in enumerate(range(first, last)):
+        start64 = base_times[i]
+        t, row = base_stamps[i], rows[i]
+        end64, end = start64 + delta64, t + delta
         if strict and t != expected:
             reason = 'bar_gap'
             break
-        if not _valid_ohlc(rows[i:i+1]):
+        if not valid[k]:
             reason = 'invalid_ohlc'
             break
         quotes = None
         if ticks is not None:
-            a, b = ticks.index.searchsorted([t, end])
+            a, b = np.searchsorted(tick_times, [start64, end64])
             chunk = tick_rows[a:b]
             enough_ticks = volume is None or not np.isfinite(volume[i]) or len(chunk) >= volume[i]
             if len(chunk) and enough_ticks and np.isfinite(chunk).all() and (chunk[:, 0] > 0).all() and (chunk[:, 1] >= chunk[:, 0]).all():
                 bid = chunk[:, 0]
                 if _matches_ohlc([bid[0], max(bid), min(bid), bid[-1]], row, tolerance):
                     quotes = [QuoteBar(ts, x, x, x, x, y-x, 'tick')
-                              for ts, (x, y) in zip(ticks.index[a:b], chunk)]
+                              for ts, (x, y) in zip(tick_stamps[a:b], chunk)]
             if quotes is None:
                 fallback['incomplete_ticks'] += 1
         if quotes is None and m1 is not None:
-            a, b = m1.index.searchsorted([t, end])
+            a, b = int(np.searchsorted(sub_times, start64)), int(np.searchsorted(sub_times, end64))
             chunk = minute_rows[a:b]
-            stamps = m1.index[a:b]
-            if (b-a == tf and stamps[0] == t and (stamps[1:] - stamps[:-1] == pd.Timedelta(minutes=1)).all()
+            stamps = sub_times[a:b]
+            if (b-a == per and stamps[0] == start64 and (np.diff(stamps) == step64).all()
                     and _valid_ohlc(chunk) and _matches_ohlc([chunk[0,0], max(chunk[:,1]), min(chunk[:,2]), chunk[-1,3]], row, tolerance)):
-                quotes = [_quote(ts, v, 'M1') for ts, v in zip(stamps, chunk)]
+                quotes = [_quote(ts, v, sub_label) for ts, v in zip(sub_stamps[a:b], chunk)]
             if quotes is None:
                 fallback['incomplete_m1'] += 1
         if quotes is None:
-            quotes = [_quote(t, row, 'M5')]
+            quotes = [_quote(t, row, base_label)]
         counts[quotes[0].precision] += 1
         path.bars.append(PathBar(i, end, quotes))
         expected = end

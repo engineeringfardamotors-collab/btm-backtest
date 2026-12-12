@@ -123,14 +123,43 @@ def tester_ini(batch, job, tag):
 
 
 def terminal_pids(terminal):
+    """PIDs of the terminals running from this installation, whatever the path spelling."""
     command = ("$ErrorActionPreference='Stop'; @(Get-CimInstance Win32_Process "
                "-Filter \"Name='terminal64.exe'\") | ForEach-Object { "
                "if (!$_.ExecutablePath) { throw 'Cannot identify a running terminal' }; "
                "if ($_.ExecutablePath -ieq $env:BTM_TESTER_EXE) { $_.ProcessId } }")
     result = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', command],
-                            env={**os.environ, 'BTM_TESTER_EXE': str(terminal)}, capture_output=True,
+                            # Windows reports backslashes; the MetaTrader5 package is given forward ones.
+                            env={**os.environ, 'BTM_TESTER_EXE': str(Path(terminal))}, capture_output=True,
                             check=True, text=True, timeout=30)
     return [int(line) for line in result.stdout.splitlines() if line.strip()]
+
+
+def close_terminal(pid):
+    """Ask one terminal to exit normally; True once its process is gone."""
+    command = (f"$p = Get-Process -Id {int(pid)} -ErrorAction SilentlyContinue; "
+               "if ($p) { [void]$p.CloseMainWindow(); if ($p.WaitForExit(20000)) { 'closed' } else { 'open' } } "
+               "else { 'closed' }")
+    result = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', command],
+                            capture_output=True, check=True, text=True, timeout=60)
+    return 'closed' in result.stdout
+
+
+def reap_agents(terminal, parent):
+    """Stop local tester agents orphaned by a terminal this queue launched (`parent` is its PID).
+
+    Agents normally exit with their terminal. A leftover one keeps memory and a
+    testing port; it is stopped only when its parent is gone and it belongs to
+    this installation.
+    """
+    command = ("$ErrorActionPreference='Stop'; if (!(Get-Process -Id $env:BTM_PARENT -ErrorAction SilentlyContinue)) { "
+               "@(Get-CimInstance Win32_Process -Filter \"Name='metatester64.exe'\") | ForEach-Object { "
+               "if ($_.ParentProcessId -eq $env:BTM_PARENT -and $_.ExecutablePath -ieq $env:BTM_AGENT) { "
+               "Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } } }")
+    subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', command],
+                   env={**os.environ, 'BTM_PARENT': str(int(parent)),
+                        'BTM_AGENT': str(Path(terminal).parent / 'metatester64.exe')},
+                   capture_output=True, check=True, timeout=60)
 
 
 @contextmanager
@@ -181,9 +210,22 @@ def signal_rows(path, batch, job):
 
 
 def broker_tick_count(symbol, first_tick, last_tick):
-    """Ticks in the broker's real tick history for the replayed interval, or None if unavailable."""
+    """Ticks in the broker's real tick history for the replayed interval, or None if unavailable.
+
+    The MetaTrader5 package starts a terminal when none is running and leaves it
+    open. That terminal holds the installation, so the next job would wait for it
+    as if the user had opened it. A terminal started here is closed again; one
+    that was already open is left alone.
+    """
     import MetaTrader5 as mt
+    running = terminal_pids(TERMINAL)
+    def release():
+        leftover = set(terminal_pids(TERMINAL)) - set(running)
+        if not all(close_terminal(pid) for pid in leftover):
+            raise ValueError('The terminal started for tick validation did not close. '
+                             'Close it normally, then resume the queue.')
     if not mt.initialize(str(TERMINAL), timeout=20000):
+        release()
         return None
     try:
         start = datetime.fromisoformat(first_tick.isoformat()).replace(tzinfo=timezone.utc)
@@ -192,6 +234,7 @@ def broker_tick_count(symbol, first_tick, last_tick):
         return None if ticks is None else len(ticks)
     finally:
         mt.shutdown()
+        release()
 
 
 def validate(path, batch, job, tag):
@@ -399,6 +442,7 @@ def run(args):
             attempt['exit_code'] = proc.returncode
             attempt['finished'] = datetime.now().isoformat(timespec='seconds')
             wait_for_exit(terminal)
+            reap_agents(terminal, attempt['pid'])
             finish(folder, batch, job)
             consecutive_review = consecutive_review + 1 if job['status'] == 'review' else 0
         remaining = sum(job['status'] != 'complete' for job in batch['jobs'])

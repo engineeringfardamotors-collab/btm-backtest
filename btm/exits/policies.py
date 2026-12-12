@@ -42,9 +42,9 @@ def rule_arrays(sig: Signal, mkt: Market, cfg) -> RuleArrays:
     eps = cfg.get("exits.tenkan_flat_eps_atr", 0.0) * atr
     dtk = np.abs(np.diff(tk, prepend=np.nan))
     flat = np.nan_to_num(dtk, nan=np.inf) <= eps
-    flat_count = np.zeros(len(c), dtype=int)
-    for i in range(1, len(c)):
-        flat_count[i] = flat_count[i - 1] + 1 if flat[i] else 0
+    # Consecutive flat bars ending at each bar; a non-flat bar (always bar 0) resets the count.
+    index = np.arange(len(flat))
+    flat_count = np.where(flat, index - np.maximum.accumulate(np.where(flat, -1, index)), 0).astype(int)
 
     gap = np.abs(tk - kj)
     g0 = gap[t0]
@@ -64,12 +64,10 @@ def rule_arrays(sig: Signal, mkt: Market, cfg) -> RuleArrays:
     relative = (tk - kj) * s
     # Equality is neutral. Carry the previous nonzero side through a tie so
     # returning to the same side after touching is not counted as a cross.
-    previous = np.nan
-    b6 = np.zeros(len(c), dtype=bool)
-    for i, side in enumerate(relative):
-        b6[i] = side < 0 and previous > 0
-        if side != 0:
-            previous = side
+    positions = np.flatnonzero(relative != 0)
+    previous = np.full(len(c), np.nan)
+    previous[positions[1:]] = relative[positions[:-1]]
+    b6 = (relative < 0) & (previous > 0)
     return RuleArrays(c, tk, kj, flat_count, gap_ratio, a1, a2, against_kj, b2, b3, b6)
 
 

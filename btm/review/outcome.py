@@ -9,7 +9,7 @@ from __future__ import annotations
 import pandas as pd
 
 from btm.exits.policies import rule_arrays
-from btm.review.evaluator import _json, _number, _state_at, _time
+from btm.review.evaluator import _json, _number, _state_at, _time, bar_minutes_of, matches_tf
 from btm.signals.loader import Signal
 from btm.sim.engine import simulate
 from btm.sim.events import scan_events
@@ -94,10 +94,9 @@ def outcome(case: dict, market, cfg, snapshot: dict) -> dict:
                   coverage={'status':'UNAVAILABLE'},
                   policies={'chart':chart, 'indicator':chart, 'execution_simulated':execution})
     opened = _time(case.get('signal_bar_open'))
-    if (market is None or case.get('symbol') != market.symbol or opened not in market.m5.index
-            or str(case.get('tf', 'M5')).upper() not in ('M5','5','PERIOD_M5')):
+    if not matches_tf(case, market, cfg) or opened not in market.m5.index:
         return _json(result)
-    delta = pd.Timedelta(minutes=cfg.get('time.base_tf_minutes', 5))
+    delta = pd.Timedelta(minutes=bar_minutes_of(market, cfg))
     closed = opened + delta
     path = price_path(market, cfg, opened)
     result['coverage'] = path.coverage

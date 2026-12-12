@@ -8,7 +8,7 @@ import pandas as pd
 from btm.config import parse_hhmm
 from btm.exits.policies import a4_condition, b4_condition, rule_arrays
 from btm.sim.fills import entry_fill
-from btm.sim.intrabar import price_path
+from btm.sim.intrabar import bar_minutes, price_path
 
 
 @dataclass
@@ -80,7 +80,7 @@ def simulate(sig, mkt, cfg, codes, mode='indicator', strategy='', *, path=None, 
     use the actual close timestamp. Reviews censor an unresolved end of data.
     Gross/net R use the observed setup risk as their common denominator.
     """
-    tf = pd.Timedelta(minutes=cfg.get('time.base_tf_minutes', 5))
+    tf = pd.Timedelta(minutes=bar_minutes(mkt, cfg))
     start = sig.signal_time + tf if start is None else start
     path = price_path(mkt, cfg, sig.signal_time, strict=censor) if path is None else path
     s = sig.sign

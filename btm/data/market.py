@@ -30,6 +30,8 @@ class Market:
     piv_major: pd.DataFrame
     piv_normal: pd.DataFrame
     native_m15: pd.DataFrame | None = None  # Optional broker export for point-in-time review.
+    base_minutes: int = 5                  # Length of one base bar (`m5` holds the base bars).
+    finer_minutes: int = 1                 # Length of the finer bars in the `m1` slot.
 
     def pos(self, t: pd.Timestamp) -> int:
         """Positional index of the M5 bar opening at t (KeyError if missing)."""
@@ -68,3 +70,38 @@ def load_market(data_dir: str | Path, symbol: str, cfg, specs: dict | None = Non
     if specs and symbol in specs:
         point = float(specs[symbol]["point"])
     return build_market(symbol, m5, cfg, m1=m1, point=point)
+
+
+BAR_MINUTES = {'M1': 1, 'M5': 5, 'M15': 15, 'M30': 30, 'H1': 60}
+
+
+def bar_minutes(tf: str | None, default: int = 5) -> int:
+    """Length of one bar of a timeframe label, in minutes."""
+    label = str(tf or 'M5').upper().replace('PERIOD_', '')
+    if label not in BAR_MINUTES:
+        raise ValueError(f'unsupported timeframe: {tf!r}')
+    return BAR_MINUTES[label]
+
+
+def load_tf_market(data_dir: str | Path, symbol: str, tf: str, cfg,
+                   specs: dict | None = None) -> Market | None:
+    """A Market whose base bars are the bars of `tf` (M1, M5 or M15).
+
+    The evaluator reads base bars from `Market.m5` and derives every higher timeframe
+    from them, so one object per (symbol, timeframe) reuses the whole engine unchanged.
+    A bar one step finer than the base is loaded for intrabar exit simulation.
+    """
+    minutes = bar_minutes(tf)
+    base = load_symbol(data_dir, symbol, tf)
+    if base is None:
+        return None
+    finer = {'M15': 'M5', 'M5': 'M1'}.get(tf)
+    detail = load_symbol(data_dir, symbol, finer) if finer and cfg.get("sim.use_m1", True) else None
+    point = float(specs[symbol]["point"]) if specs and symbol in specs else None
+    market = build_market(symbol, base, cfg, m1=detail, point=point)
+    market.base_minutes = minutes
+    market.finer_minutes = bar_minutes(finer) if detail is not None else 1
+    market.native_m15 = None
+    if tf != 'M15':
+        market.native_m15 = load_symbol(data_dir, symbol, 'M15')
+    return market

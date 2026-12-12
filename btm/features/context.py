@@ -13,7 +13,9 @@ from btm.structure.swings import known_pivots
 
 def context_features(sig: Signal, mkt: Market, cfg) -> dict:
     tf = cfg.get("recording.mtf.tf_minutes", 15)
-    dt = sig.decision_time(cfg.get("time.base_tf_minutes", 5))
+    # The decision is the close of the signal bar on its own timeframe. A fixed
+    # five-minute offset would let M1 signals see an M15 bar closed after it.
+    dt = sig.decision_time(int(getattr(mkt, "base_minutes", cfg.get("time.base_tf_minutes", 5))))
     sell = sig.direction == "SELL"
     out: dict = {
         "hour_of_day": sig.signal_time.hour,

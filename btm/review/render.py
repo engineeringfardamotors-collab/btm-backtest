@@ -40,7 +40,7 @@ def _number(value):
 
 def _history(market, cutoff, cfg):
     """Drop unfinished bars and *all* cached indicators before any calculation."""
-    tf = cfg.get('time.base_tf_minutes', 5)
+    tf = int(getattr(market, 'base_minutes', cfg.get('time.base_tf_minutes', 5)))
     end = market.m5.index.searchsorted(cutoff - pd.Timedelta(minutes=tf), side='right')
     m5 = market.m5.iloc[:end][OHLC_COLS]
     if m5.empty:
@@ -301,12 +301,12 @@ def _path_chart(fig, market, case, cfg, snap, outcome, mode, policy, cutoff, lev
     ax = fig.add_axes([.069, .574, .495, .265])
     path = pd.DataFrame(columns=OHLC_COLS, index=pd.DatetimeIndex([]))
     if market is not None and end is not None and opened is not None:
-        size = pd.Timedelta(minutes=cfg.get('time.base_tf_minutes', 5))
+        size = pd.Timedelta(minutes=int(getattr(market, 'base_minutes', cfg.get('time.base_tf_minutes', 5))))
         path = market.m5.loc[:end-size, OHLC_COLS]
     count = len(path) - path.index.searchsorted(opened) + 10 if len(path) else 52
     marks = _marks(path, case, snap, cutoff, cfg['ichimoku']['displacement']) if cutoff is not None else {}
     _chart(ax, path, cfg, count=count, markers=marks, levels=levels)
-    subtitles = 'M5     Retrospective Bid path'
+    subtitles = f"{str(case.get('tf', 'M5')).replace('PERIOD_', '')}     Retrospective Bid path"
     if end is not None:
         subtitles += f'   /   through {_stamp(end)}'
     _label(fig, .069, .876, subtitles, bold=True)

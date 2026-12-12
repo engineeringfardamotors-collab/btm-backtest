@@ -11,7 +11,7 @@ import pandas as pd
 
 from btm.analytics.metrics import max_drawdown
 from btm.data.loaders import OHLC_COLS, in_window
-from btm.data.market import Market
+from btm.data.market import Market, bar_minutes
 from btm.features.context import context_features
 from btm.features.recording_checks import chikou_free, path_check
 from btm.indicators.atr import atr
@@ -93,6 +93,29 @@ def _status(conditions):
     return 'FAIL' if 'FAIL' in values else 'PASS'
 
 
+def matches_tf(case, market, cfg) -> bool:
+    """True when the market's base bars are the bars of the case's own timeframe."""
+    if market is None or market.symbol != case['symbol']:
+        return False
+    try:
+        return bar_minutes(case.get('tf')) == bar_minutes_of(market, cfg)
+    except ValueError:
+        return False
+
+
+def case_minutes(case) -> int:
+    """Length of one bar of the case's timeframe; an unknown label keeps the M5 default."""
+    try:
+        return bar_minutes(case.get('tf'))
+    except ValueError:
+        return 5
+
+
+def bar_minutes_of(market, cfg) -> int:
+    """Length of one base bar of the market, in minutes."""
+    return int(getattr(market, 'base_minutes', cfg.get('time.base_tf_minutes', 5)))
+
+
 def _m5_buckets(bars, base, minutes, last_open):
     """Validate every constituent, including the expected prefix of the final bucket."""
     keys = bars.index.floor(f'{minutes}min')
@@ -109,11 +132,14 @@ def _m5_buckets(bars, base, minutes, last_open):
 
 
 def _htf_frames(market, bar_open, cfg):
-    base = cfg.get('time.base_tf_minutes', 5)
+    base = bar_minutes_of(market, cfg)
     minutes = cfg.get('recording.mtf.tf_minutes', 15)
     empty = pd.DataFrame(columns=OHLC_COLS, index=pd.DatetimeIndex([]), dtype=float)
     if market is None or bar_open is None:
         return empty, empty, None
+    if minutes <= base:
+        # The confirmation timeframe is not higher than the signal's own chart.
+        return empty, empty, 'undefined'
     current = bar_open.floor(f'{minutes}min')
     end = bar_open + pd.Timedelta(minutes=base)
     latest_closed = end.floor(f'{minutes}min') - pd.Timedelta(minutes=minutes)
@@ -240,7 +266,8 @@ def snapshot(case: dict, market: Market | None, cfg, at='signal_bar', *, late_po
     late_policy = late_policy or cfg.get('review.late_policy')
     if late_policy not in (None, 'reject_late', 'reevaluate_at_ready_time'):
         raise ValueError('invalid late_policy')
-    base = cfg.get('time.base_tf_minutes', 5)
+    # One bar of the case's own timeframe; the market holds that timeframe's base bars.
+    base = bar_minutes_of(market, cfg)
     delta = pd.Timedelta(minutes=base)
     opened = _time(case.get('signal_bar_open'))
     closed = opened + delta if opened is not None else None
@@ -266,7 +293,9 @@ def snapshot(case: dict, market: Market | None, cfg, at='signal_bar', *, late_po
         execution = 'READY' if decision == closed else {
             None: 'PENDING_LATE_POLICY', 'reject_late': 'REJECTED_LATE',
             'reevaluate_at_ready_time': 'REEVALUATED'}[late_policy]
-    tf_ok = str(case.get('tf', 'M5')).upper() in ('M5', '5', 'PERIOD_M5')
+    # The market must hold the bars of the case's own timeframe; an M5 market
+    # must not silently stand in for an M1 or M15 signal.
+    tf_ok = matches_tf(case, market, cfg)
     bar_open = cutoff.floor(f'{base}min') - delta if cutoff is not None and tf_ok else None
     available = (market is not None and market.symbol == case['symbol'] and bar_open is not None
                  and bar_open in market.m5.index)
@@ -296,7 +325,7 @@ def snapshot(case: dict, market: Market | None, cfg, at='signal_bar', *, late_po
     opposite_known = (opposite_time is not None and cutoff is not None and opposite_time <= cutoff
                       and opposite.get('direction') in ('BUY', 'SELL') and sign
                       and opposite['direction'] != direction and opposite.get('source'))
-    matched_market = market if tf_ok and market is not None and market.symbol == case['symbol'] else None
+    matched_market = market if tf_ok else None
     closed_htf, forming_htf, htf_source = _htf_frames(matched_market, bar_open, cfg)
     closed_htf = _enrich(closed_htf, cfg)
     forming_source = 'native_m15+m5_prefix' if htf_source == 'native_m15' else htf_source
@@ -316,7 +345,9 @@ def snapshot(case: dict, market: Market | None, cfg, at='signal_bar', *, late_po
                   'levels': {'entry': entry, 'sl': sl, 'tps': tps, 'lines': [line for line in (state.get('levels') or []) if line.get('source', 'observed') == 'observed'],
                              'observed_at': observed, 'risk': risk, 'risk_reason': risk_reason}, 'indicators': indicators,
                   'conditions': conditions, 'core_status': _status(conditions.values()),
-                  'mtf': {'last_closed': _mtf_row(closed_htf, direction, risk, cfg, htf_source),
+                  'mtf': {'tf_minutes': cfg.get('recording.mtf.tf_minutes', 15), 'base_minutes': base,
+                          'defined': htf_source != 'undefined',
+                          'last_closed': _mtf_row(closed_htf, direction, risk, cfg, htf_source),
                           'forming': _mtf_row(_enrich(forming_htf, cfg), direction, risk, cfg, forming_source)},
                   'context': _context(sig, market, closed_htf, htf_source, cfg),
                   'rollover': _rollover(case['symbol'], cutoff, cfg),
@@ -412,9 +443,13 @@ def apply_profiles(cases, snapshots, cfg, *, coverage=None, session_windows=None
                 uncertain[group or symbol, d] = when
         higher = base
         if base['status'] == 'ACCEPTED':
-            status = snap.get('mtf', {}).get('last_closed', {}).get('status', 'UNKNOWN')
-            outcome = {'PASS': 'ACCEPTED', 'MARGINAL': 'ACCEPTED', 'FAIL': 'REJECTED'}.get(status, 'UNKNOWN')
-            higher = verdict(outcome, 'm15_' + status.lower(), base['cluster_leader_id'])
+            mtf = snap.get('mtf', {})
+            if not mtf.get('defined', True):
+                higher = verdict('UNKNOWN', 'htf_undefined', base['cluster_leader_id'])
+            else:
+                status = mtf.get('last_closed', {}).get('status', 'UNKNOWN')
+                outcome = {'PASS': 'ACCEPTED', 'MARGINAL': 'ACCEPTED', 'FAIL': 'REJECTED'}.get(status, 'UNKNOWN')
+                higher = verdict(outcome, 'm15_' + status.lower(), base['cluster_leader_id'])
         result[cid] = dict(zip(PROFILES, [verdict('ACCEPTED', 'archived'), core_view,
                                          {**base, 'cluster': cluster, 'rollover': ro},
                                          {**higher, 'cluster': cluster, 'rollover': ro}]))
@@ -435,7 +470,7 @@ def compare_m15(cases, profiles, outcomes, *, min_n=30):
     seen = set()
     def chronological(case):
         ready, opened = _time(case.get('ready_time')), _time(case.get('signal_bar_open'))
-        closed = opened + pd.Timedelta(minutes=5) if opened is not None else None
+        closed = opened + pd.Timedelta(minutes=case_minutes(case)) if opened is not None else None
         return (max([t for t in (ready, closed) if t is not None], default=pd.Timestamp.max), case['id'])
     for case in sorted(cases, key=chronological):
         cid = case['id']

@@ -14,6 +14,7 @@ from btm.data.loaders import in_window
 from btm.data.market import Market
 from btm.exits.policies import a4_condition, b4_condition, cloud_location, rule_arrays
 from btm.signals.loader import Signal
+from btm.sim.intrabar import bar_minutes, holding_bars
 
 
 def baseline_sl_pos(sig: Signal, mkt: Market, t0: int, last: int) -> int | None:
@@ -36,7 +37,7 @@ def tp1_pos(sig: Signal, mkt: Market, t0: int, last: int) -> int | None:
 def scan_events(sig: Signal, mkt: Market, cfg, *, numbered_tps=None, path=None, rules=None) -> dict:
     t0 = mkt.pos(sig.signal_time)
     last = (path.bars[-1].pos if path and path.bars else t0) if path is not None else min(
-        len(mkt.m5) - 1, t0 + cfg.get('sim.max_holding_bars', 576))
+        len(mkt.m5) - 1, t0 + holding_bars(mkt, cfg))
     ra = rules if rules is not None else rule_arrays(sig, mkt, cfg)
     sl_known = np.isfinite(sig.sl)
     sl_i = baseline_sl_pos(sig, mkt, t0, last) if sl_known else None
@@ -45,7 +46,7 @@ def scan_events(sig: Signal, mkt: Market, cfg, *, numbered_tps=None, path=None, 
     if tp1 is not None:
         side = mkt.m5['high' if sig.sign > 0 else 'low'].to_numpy(float)
         tp_i = next((i for i in range(t0+1, last+1) if (side[i]-tp1)*sig.sign >= 0), None)
-    delta = pd.Timedelta(minutes=cfg.get('time.base_tf_minutes', 5))
+    delta = pd.Timedelta(minutes=bar_minutes(mkt, cfg))
     times = mkt.m5.index
     flat_n = cfg.get("exits.a1_flat_bars", 3)
     a4n = cfg.get("exits.a4_bars", 12)
@@ -85,10 +86,10 @@ def scan_events(sig: Signal, mkt: Market, cfg, *, numbered_tps=None, path=None, 
 
 def rollover_state(sig: Signal, mkt: Market, cfg, ro_window) -> dict:
     """State at the pre-rollover close and what happened after (Bid path, baseline SL)."""
-    tf = cfg.get("time.base_tf_minutes", 5)
+    tf = bar_minutes(mkt, cfg)
     pre = parse_hhmm(cfg.get("exits.pre_rollover_time", "23:30"))
     t0 = mkt.pos(sig.signal_time)
-    last = min(len(mkt.m5) - 1, t0 + cfg.get("sim.max_holding_bars", 576))
+    last = min(len(mkt.m5) - 1, t0 + holding_bars(mkt, cfg))
     m = mkt.m5
     hi = m["high"].to_numpy(float); lo = m["low"].to_numpy(float); c = m["close"].to_numpy(float)
     s = sig.sign
