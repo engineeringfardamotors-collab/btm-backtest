@@ -51,6 +51,21 @@ py -3.12 -m btm.harvest_batch status --batch data/out/harvest-nov-dec
 
 با `Ctrl+C` صف متوقف می‌شود و اجرای فعال می‌تواند در تستر تمام شود. پس از آن `resume --batch ...` همان تلاش را بررسی می‌کند. بعد از بررسی و رفع علت `review`، دستور `resume --batch ... --retry` فقط کارهای ناتمام را با برچسب تازه اجرا می‌کند. اگر فایل ژورنال پیشرفت نکند، صف پس از ۳۰ دقیقه پیام می‌دهد و متوقف می‌شود؛ این زمان با `--idle-minutes` تنظیم می‌شود.
 
+## Continuing on another machine
+
+The project is versioned in the private repository
+`https://github.com/engineeringfardamotors-collab/btm-backtest`. On the new machine:
+
+```console
+git clone https://github.com/engineeringfardamotors-collab/btm-backtest.git
+py -3.12 -m pip install -r requirements.txt MetaTrader5
+py -3.12 -m pytest -q tests
+```
+
+Read `HANDOFF.md` first: it lists what is not in the repository (the ePlanet terminal with a
+logged-in account, and the purchased `BTM_PRO.ex5` indicator), where the work stands, and the
+rules that must not be broken. Commit and push at the end of every working session.
+
 ## Signal CSV format
 
     id,symbol,direction,arrow_time,label_time,score,entry,sl,tp1,tp2,...
