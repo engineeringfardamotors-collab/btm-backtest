@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "engine": "2",
- "config": "cf03ea4c15cbde30",
+ "config": "98fdfff5700d1762",
  "base_config": "02b330c54677e42d",
  "batch": "C:\\Users\\Ehsan\\.zcode\\workspace\\draft-8b886d42-9661-4e42-a77d-b20705802a09\\btm-backtest\\data\\out\\harvest-nov-dec",
  "server": "ePlanet-MT5",
@@ -11,12 +11,15 @@
  "prices_digest": "06c73af9020a40c1",
  "symbols": [
   "AUDUSD.st",
+  "BRENTSPOT.st",
+  "DowJones.st",
   "EURUSD.st",
   "GBPUSD.st",
   "NZDUSD.st",
   "USDCAD.st",
   "USDCHF.st",
   "USDJPY.st",
+  "WTISPOT.st",
   "XAUUSD.st"
  ],
  "timeframes": [
@@ -24,10 +27,29 @@
   "M5",
   "M15"
  ],
- "correlation_groups": {},
+ "correlation_groups": {
+  "US_INDICES": [
+   "DowJones.st"
+  ],
+  "ENERGY": [
+   "WTISPOT.st"
+  ]
+ },
  "session_windows": {
   "XAUUSD.st": [
    "23:29:00",
+   "01:35:00"
+  ],
+  "BRENTSPOT.st": [
+   "23:30:00",
+   "03:30:00"
+  ],
+  "WTISPOT.st": [
+   "23:30:00",
+   "01:30:00"
+  ],
+  "DowJones.st": [
+   "23:30:00",
    "01:35:00"
   ]
  },
@@ -105,144 +127,210 @@
  "confirmation_minutes": 15,
  "cluster_minutes": 60,
  "accepted": {
-  "ALL_BTM": 10246,
-  "CORE_4_ONLY": 4234,
-  "CORE_4_PLUS_BASE": 2303,
-  "CORE_4_PLUS_M15": 1154
+  "ALL_BTM": 14318,
+  "CORE_4_ONLY": 5913,
+  "CORE_4_PLUS_BASE": 3222,
+  "CORE_4_PLUS_M15": 1685
  },
  "groups": [
   {
    "symbol": "AUDUSD.st",
    "tf": "M1",
    "journal": "observations_AUDUSD.st_M1_btm-896a9c2fe46346ca844075fc46d87a7f_12345_2075608640_324.jsonl.gz",
-   "fingerprint": "0c6e8dc4e7c59947"
+   "fingerprint": "be9a8bc7e4b390ce"
   },
   {
    "symbol": "AUDUSD.st",
    "tf": "M5",
    "journal": "observations_AUDUSD.st_M5_btm-f1b9ba4a540b4663835a17668f760816_12345_2076033218_348.jsonl.gz",
-   "fingerprint": "e14cc679191938b5"
+   "fingerprint": "f3e74836d035a471"
   },
   {
    "symbol": "AUDUSD.st",
    "tf": "M15",
    "journal": "observations_AUDUSD.st_M15_btm-af05b8a3db6d4b5f8b3586473b620598_12345_2076333453_383.jsonl.gz",
-   "fingerprint": "d74b4d411cb9ff7b"
+   "fingerprint": "f64d46c54460b8f5"
+  },
+  {
+   "symbol": "BRENTSPOT.st",
+   "tf": "M1",
+   "journal": "observations_BRENTSPOT.st_M1_btm-6fd768b4e76d4e9fbb4c2997cfb83716_12345_2080703625_438.jsonl.gz",
+   "fingerprint": "1bdab1d514940d98"
+  },
+  {
+   "symbol": "BRENTSPOT.st",
+   "tf": "M5",
+   "journal": "observations_BRENTSPOT.st_M5_btm-6c9f1cdc4d374c86863d078ec0ebb9b2_12345_2081086625_414.jsonl.gz",
+   "fingerprint": "55f13723718dd007"
+  },
+  {
+   "symbol": "BRENTSPOT.st",
+   "tf": "M15",
+   "journal": "observations_BRENTSPOT.st_M15_btm-167706e8ba67422b90ab3fb75bbd2fac_12345_2081295640_162.jsonl.gz",
+   "fingerprint": "270816f3d2882878"
+  },
+  {
+   "symbol": "DowJones.st",
+   "tf": "M1",
+   "journal": "observations_DowJones.st_M1_btm-e97c5db006e948ef95f1ddea26b2cf42_12345_2081488593_237.jsonl.gz",
+   "fingerprint": "7119c0ec7eeeb257"
+  },
+  {
+   "symbol": "DowJones.st",
+   "tf": "M5",
+   "journal": "observations_DowJones.st_M5_btm-80fa0e2aaf104ced9de020cb9b31be32_12345_2081759812_179.jsonl.gz",
+   "fingerprint": "771d8e7e207de1ac"
+  },
+  {
+   "symbol": "DowJones.st",
+   "tf": "M15",
+   "journal": "observations_DowJones.st_M15_btm-2fdaeab743264ceb812d616812814712_12345_2081977546_250.jsonl.gz",
+   "fingerprint": "213ef2752e0af3e7"
   },
   {
    "symbol": "EURUSD.st",
    "tf": "M1",
    "journal": "observations_EURUSD.st_M1_btm-b5f144b1028f4273bd6bc979309f6c2e_12345_2068884890_132.jsonl.gz",
-   "fingerprint": "7664a19f645bf746"
+   "fingerprint": "c2e280f17edf51e3"
   },
   {
    "symbol": "EURUSD.st",
    "tf": "M5",
    "journal": "observations_EURUSD.st_M5_btm-93114e7f44284916b580769289e0335c_12345_2070612453_157.jsonl.gz",
-   "fingerprint": "da80d2f14381fb44"
+   "fingerprint": "b9a4e5b8c02a17b1"
   },
   {
    "symbol": "EURUSD.st",
    "tf": "M15",
    "journal": "observations_EURUSD.st_M15_btm-95723ded531c403392102f40414b1fba_12345_2070994203_192.jsonl.gz",
-   "fingerprint": "0db92b895256c06a"
+   "fingerprint": "2002de9fa9e5a2ca"
   },
   {
    "symbol": "GBPUSD.st",
    "tf": "M1",
    "journal": "observations_GBPUSD.st_M1_btm-4686d04454e54e39a191742fe0b6b90c_12345_2071183359_206.jsonl.gz",
-   "fingerprint": "640f0665788fada3"
+   "fingerprint": "ef2bf3ce9d4a1215"
   },
   {
    "symbol": "GBPUSD.st",
    "tf": "M5",
    "journal": "observations_GBPUSD.st_M5_btm-861da56bfc764416ad76e224c4026261_12345_2071561781_337.jsonl.gz",
-   "fingerprint": "621f713aad5ebb1b"
+   "fingerprint": "c4b9a223096b93f0"
   },
   {
    "symbol": "GBPUSD.st",
    "tf": "M15",
    "journal": "observations_GBPUSD.st_M15_btm-990fae35a16042e4aabc383de68cb1be_12345_2071854500_253.jsonl.gz",
-   "fingerprint": "be0452e9f18ab17b"
+   "fingerprint": "abe8b2b3f456f35b"
   },
   {
    "symbol": "NZDUSD.st",
    "tf": "M1",
    "journal": "observations_NZDUSD.st_M1_btm-de36744704f242f5a8175438699747d1_12345_2076575250_288.jsonl.gz",
-   "fingerprint": "14bd49854eae7b32"
+   "fingerprint": "6d50c1bc4ede2a6b"
   },
   {
    "symbol": "NZDUSD.st",
    "tf": "M5",
    "journal": "observations_NZDUSD.st_M5_btm-4f9c052514f04ae7a027b75ea142833d_12345_2076879578_329.jsonl.gz",
-   "fingerprint": "e7ab1557640a8666"
+   "fingerprint": "4c780aa25007828a"
   },
   {
    "symbol": "NZDUSD.st",
    "tf": "M15",
    "journal": "observations_NZDUSD.st_M15_btm-3b3768b2fcfa40b1aa31f077bd9710f3_12345_2077132718_339.jsonl.gz",
-   "fingerprint": "c2107998ea30a467"
+   "fingerprint": "3c596ff57ec640d5"
   },
   {
    "symbol": "USDCAD.st",
    "tf": "M1",
    "journal": "observations_USDCAD.st_M1_btm-6a8a9b1e0bce4f368b2ad1715984978d_12345_2074593671_560.jsonl.gz",
-   "fingerprint": "dc211555ca20093d"
+   "fingerprint": "4b599c4d1251bd06"
   },
   {
    "symbol": "USDCAD.st",
    "tf": "M5",
    "journal": "observations_USDCAD.st_M5_btm-b78e77eabe8a405496ef99e1a173b879_12345_2074988296_695.jsonl.gz",
-   "fingerprint": "027dafbb5f404600"
+   "fingerprint": "5412b18b47d381f5"
   },
   {
    "symbol": "USDCAD.st",
    "tf": "M15",
    "journal": "observations_USDCAD.st_M15_btm-61a31157fbf44390b9e177216b1f8899_12345_2075276812_237.jsonl.gz",
-   "fingerprint": "5a5eab3aeebde5e0"
+   "fingerprint": "45fc3acd1e6f5e56"
   },
   {
    "symbol": "USDCHF.st",
    "tf": "M1",
    "journal": "observations_USDCHF.st_M1_btm-b4c8a26741494d52af61179ba4a77497_12345_2073469375_369.jsonl.gz",
-   "fingerprint": "2e7d31fd6af92246"
+   "fingerprint": "15cbade75375450c"
   },
   {
    "symbol": "USDCHF.st",
    "tf": "M5",
    "journal": "observations_USDCHF.st_M5_btm-f0f937f65b0b4d56b777d0814facbf37_12345_2073918234_319.jsonl.gz",
-   "fingerprint": "f65f6ca6321e2088"
+   "fingerprint": "82fe2e460e2640b6"
   },
   {
    "symbol": "USDCHF.st",
    "tf": "M15",
    "journal": "observations_USDCHF.st_M15_btm-b7bea9643e8a4c8f89d3c98f453f1c79_12345_2074291734_437.jsonl.gz",
-   "fingerprint": "bebf478126acd8b8"
+   "fingerprint": "93320d11aa5fa210"
   },
   {
    "symbol": "USDJPY.st",
    "tf": "M1",
    "journal": "observations_USDJPY.st_M1_btm-2643e3661ede4450b6aa7a64023c0dfc_12345_2072197859_375.jsonl.gz",
-   "fingerprint": "4a50d9a1ac7378b0"
+   "fingerprint": "976b695f0a21e365"
   },
   {
    "symbol": "USDJPY.st",
    "tf": "M5",
    "journal": "observations_USDJPY.st_M5_btm-7e84d39ed145441691b15ad43c4ecff8_12345_2072646421_239.jsonl.gz",
-   "fingerprint": "bfc60fd64cedb543"
+   "fingerprint": "140368809530a7d4"
   },
   {
    "symbol": "USDJPY.st",
    "tf": "M15",
    "journal": "observations_USDJPY.st_M15_btm-58c97e6e2bc54ca4a6c4b875e9d85e0b_12345_2073045734_357.jsonl.gz",
-   "fingerprint": "f51bf079ee12d018"
+   "fingerprint": "d99aa09840d69abe"
+  },
+  {
+   "symbol": "WTISPOT.st",
+   "tf": "M1",
+   "journal": "observations_WTISPOT.st_M1_btm-032aec2a55124c3b9c90c211431bd48c_12345_2079615593_378.jsonl.gz",
+   "fingerprint": "15e0ee772807d0bd"
+  },
+  {
+   "symbol": "WTISPOT.st",
+   "tf": "M5",
+   "journal": "observations_WTISPOT.st_M5_btm-2a0ba6eda40f45929a6ec717697eef79_12345_2080082031_413.jsonl.gz",
+   "fingerprint": "cb8234bf63807f24"
+  },
+  {
+   "symbol": "WTISPOT.st",
+   "tf": "M15",
+   "journal": "observations_WTISPOT.st_M15_btm-2e4f142480234210b3e1e5be430759aa_12345_2080393750_847.jsonl.gz",
+   "fingerprint": "ca891403474fff07"
   },
   {
    "symbol": "XAUUSD.st",
    "tf": "M1",
    "journal": "observations_XAUUSD.st_M1_btm-6c62759edc3a435d8d38972594e878dd_12345_2077332625_154.jsonl.gz",
-   "fingerprint": "f9a9aef886aece1c"
+   "fingerprint": "a5a9884d13c21c4c"
+  },
+  {
+   "symbol": "XAUUSD.st",
+   "tf": "M5",
+   "journal": "observations_XAUUSD.st_M5_btm-186623e07ebe4ee4b9bb7a35a7635919_12345_2077935062_287.jsonl.gz",
+   "fingerprint": "9d3cc16048974762"
+  },
+  {
+   "symbol": "XAUUSD.st",
+   "tf": "M15",
+   "journal": "observations_XAUUSD.st_M15_btm-29801adeac854694933e3de949956b08_12345_2078719921_275.jsonl.gz",
+   "fingerprint": "da648aa229e47713"
   }
  ],
- "built": "2026-12-13T03:05:42"
+ "built": "2026-12-13T04:17:40"
 }
