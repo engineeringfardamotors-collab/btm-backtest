@@ -1,0 +1,25 @@
+; Unconfigured: the EA must refuse capture until the evidence is filled and verified.
+InpRun=
+InpEvidence=
+InpServer=
+InpGold=
+InpDecemberDay=7
+InpServerOffsetMinutes=9999
+InpTickEpochIsUtc=false
+InpFirstLevelField=
+InpFirstLevelLabel=
+InpFirstLevelValue=
+InpLevelParameterIndex=-1
+InpIntegerInputs=
+InpIdentityObject=
+InpDirectionObject=
+InpBarTimeObject=
+InpBuyText=BUY
+InpSellText=SELL
+InpArrowPattern=
+InpEnPattern=
+InpSlPattern=
+InpTpPattern=
+InpMaxObservedTargets=20
+InpHasVerifiedBoundaryWitness=false
+InpBoundaryObject=
